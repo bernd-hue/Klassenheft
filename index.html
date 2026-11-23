@@ -755,7 +755,11 @@
   .pr-sign{margin-top:12mm; display:flex; gap:12mm; font-size:9pt;}
   .pr-sign div{flex:1; border-top:1px solid #000000; padding-top:1.5mm;}
   @media print{
-    body{background:#ffffff !important; margin:0;}
+    body{background:#ffffff !important; color:#000000 !important; margin:0; color-scheme:light;}
+    /* Der Ausdruck ist immer schwarz auf weiß, egal welche Farbwelt am
+       Bildschirm eingestellt ist (17.12: bei Salbei/Terrakotta kam vorher
+       cremeweiße Schrift aufs weiße Papier). */
+    #printArea{color:#000000 !important; background:#ffffff !important;}
     /* Der farbige Glasgrund gehört nur auf den Bildschirm, nie aufs Papier. */
     body::before{display:none !important;}
     #frame{display:none !important;}
@@ -806,7 +810,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.11";
+const APP_FASSUNG = "17.12";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -2777,7 +2781,7 @@ function tendenz(sub, studentId, sem){
 /* Gedeckte Farbe für die große Tendenzkachel. Bewusst nicht grell:
    das Feld ist groß, ein kräftiger Ton würde den ganzen Bildschirm dominieren. */
 function tendenzFarbe(v){
-  if(document.body && document.body.classList.contains("farbe-dunkel")){
+  if(dunkleAnzeige()){
     if(v === null) return { fg:"#C9D3D4", bg:"rgba(255,255,255,0.08)" };
     if(v < 2.5) return { fg:"#B5E0AE", bg:"rgba(150,210,140,0.14)" };
     if(v < 3.5) return { fg:"#E6DA9A", bg:"rgba(230,218,154,0.12)" };
@@ -3504,7 +3508,7 @@ function fmtPct(n){
 function fmtW(n){ return "×" + Number(n).toFixed(1).replace(".", ","); }
 
 function gradeColor(v){
-  if(document.body && document.body.classList.contains("farbe-dunkel")){
+  if(dunkleAnzeige()){
     if(v <= 2) return { fg:"#B5E0AE", bg:"rgba(150,210,140,0.16)" };
     if(v >= 4) return { fg:"#FFB3A8", bg:"rgba(255,120,100,0.16)" };
     return { fg:"#F5EFE2", bg:"rgba(255,255,255,0.08)" };
@@ -7950,7 +7954,7 @@ function printAlleArbeiten(classId, subjectId, cat){
   const cls = getClass(classId);
   const sub = getSubject(cls, subjectId);
   if(!cls || !sub) return;
-  const blatt = blattAlleArbeiten(cls, sub, cat);
+  const blatt = fuerPapier(() => blattAlleArbeiten(cls, sub, cat));
   if(!blatt){ alert("Für diese Beurteilungsart gibt es noch keine Einträge."); return; }
   document.getElementById("printArea").innerHTML = blatt;
   window.print();
@@ -7960,7 +7964,7 @@ function printArbeit(classId, subjectId, cat, kennung){
   const cls = getClass(classId);
   const sub = getSubject(cls, subjectId);
   if(!cls || !sub) return;
-  const blatt = blattArbeit(cls, sub, cat, kennung);
+  const blatt = fuerPapier(() => blattArbeit(cls, sub, cat, kennung));
   /* Leeres Blatt nicht drucken: das passiert, wenn zu dieser Arbeit gar
      keine Note steht, etwa wenn alle entschuldigt gefehlt haben. */
   if(!blatt){
@@ -8063,6 +8067,17 @@ function blattKlasse(cls, sub){
     "Fotos " + cls.name + " " + sub.fach);
 }
 
+/* Solange ein Blatt gebaut wird, gelten die hellen Papierfarben, auch wenn
+   am Bildschirm Schiefer eingestellt ist. */
+let druckBau = 0;
+function dunkleAnzeige(){
+  return druckBau === 0 && !!document.body && document.body.classList.contains("farbe-dunkel");
+}
+function fuerPapier(fn){
+  druckBau++;
+  try { return fn(); } finally { druckBau--; }
+}
+
 function drucken(html){
   const bereich = document.getElementById("printArea");
   bereich.innerHTML = html;
@@ -8074,14 +8089,14 @@ function printSchueler(classId, studentId, subjectId){
   const s = getStudent(cls, studentId);
   if(!cls || !s) return;
   const sub = subjectId ? getSubject(cls, subjectId) : null;
-  drucken(blattSchueler(cls, s, sub));
+  drucken(fuerPapier(() => blattSchueler(cls, s, sub)));
 }
 
 function printKlasse(classId, subjectId){
   const cls = getClass(classId);
   const sub = getSubject(cls, subjectId);
   if(!cls || !sub) return;
-  drucken(blattKlasse(cls, sub));
+  drucken(fuerPapier(() => blattKlasse(cls, sub)));
 }
 
 /* Alle Blätter einer Klasse auf einmal, ein Blatt je Schüler:in.
@@ -8094,7 +8109,7 @@ function printAlleSchueler(classId, subjectId){
     return;
   }
   const sub = subjectId ? getSubject(cls, subjectId) : null;
-  drucken(cls.students.map(s => blattSchueler(cls, s, sub)).join(""));
+  drucken(fuerPapier(() => cls.students.map(s => blattSchueler(cls, s, sub)).join("")));
 }
 
 /* ---------- STATISTIK ---------- */
