@@ -727,6 +727,47 @@
   /* ---------- AUSDRUCK ELTERNSPRECHTAG ----------
      Am Bildschirm unsichtbar, beim Drucken wird nur dieser Bereich ausgegeben. */
   #printArea{display:none;}
+  @media print{
+    body{background:#ffffff !important; color:#000000 !important; margin:0; color-scheme:light;}
+    /* Der Ausdruck ist immer schwarz auf weiß, egal welche Farbwelt am
+       Bildschirm eingestellt ist (17.12: bei Salbei/Terrakotta kam vorher
+       cremeweiße Schrift aufs weiße Papier). */
+    #printArea{color:#000000 !important; background:#ffffff !important;}
+    /* Der farbige Glasgrund gehört nur auf den Bildschirm, nie aufs Papier. */
+    body::before{display:none !important;}
+    #frame{display:none !important;}
+    #printArea{display:block !important;}
+    #druckVorschau{display:none !important;}
+    @page{ size:A4; margin:16mm 14mm; }
+  }
+
+  /* ---------- DRUCKANSICHT AM BILDSCHIRM (seit 17.13) ----------
+     Das Blatt erscheint zuerst groß am Bildschirm, schwarz auf weiß. Von hier
+     aus wird gedruckt oder als PDF gesichert. So ist das Blatt auch dann da,
+     wenn eine Web-App am iPhone oder Mac den Druckdialog nicht öffnet. */
+  #druckVorschau{display:none; position:fixed; inset:0; z-index:100000; background:#E9EBEE;
+    color:#000000; overflow:auto; -webkit-overflow-scrolling:touch; color-scheme:light;
+    font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;}
+  #druckVorschau.offen{display:block;}
+  body.vorschau-offen{overflow:hidden;}
+  .dv-leiste{position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    padding:calc(10px + env(safe-area-inset-top)) 12px 10px; background:rgba(255,255,255,0.96);
+    border-bottom:1px solid #C8CCD2; box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+  .dv-leiste .dv-titel{flex:1 1 100%; font-size:15px; font-weight:700; color:#000000;}
+  .dv-leiste button{min-height:44px; padding:0 16px; border-radius:12px; border:1px solid #9AA1AA;
+    background:#FFFFFF; color:#000000; font-size:16px; font-weight:600; font-family:inherit; cursor:pointer;}
+  .dv-leiste button.dv-haupt{background:#1F4E8C; border-color:#1F4E8C; color:#FFFFFF;}
+  .dv-hinweis{flex:1 1 100%; font-size:12px; color:#3F454B; line-height:1.4;}
+  .dv-papier{background:#FFFFFF; color:#000000; max-width:190mm; margin:14px auto 40px; padding:14mm 12mm;
+    box-shadow:0 4px 24px rgba(0,0,0,0.15); font-size:13px; line-height:1.35;}
+  @media (max-width:600px){ .dv-papier{margin:8px 6px 30px; padding:16px 12px;} }
+  .dv-papier .pr-page{page-break-after:auto; border-bottom:2px dashed #C8CCD2; padding-bottom:10mm; margin-bottom:10mm;}
+  .dv-papier .pr-page:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .dv-fehler{background:#FBEAEA; border:1px solid #B3241C; color:#8E1C16; padding:12px; border-radius:10px; font-size:14px; white-space:pre-wrap;}
+</style>
+<style id="blattStil">
+  /* Aussehen der gedruckten Blätter. Eigenes Element, damit dieselben Regeln
+     auch im eigenen Fenster „In Safari öffnen“ gelten. */
   .pr-page{page-break-after:always;}
   .pr-page:last-child{page-break-after:auto;}
   .pr-head{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #000000; padding-bottom:4mm; margin-bottom:5mm;}
@@ -754,18 +795,6 @@
   .pr-foto .bu{font-size:8pt; margin-top:1.5mm;}
   .pr-sign{margin-top:12mm; display:flex; gap:12mm; font-size:9pt;}
   .pr-sign div{flex:1; border-top:1px solid #000000; padding-top:1.5mm;}
-  @media print{
-    body{background:#ffffff !important; color:#000000 !important; margin:0; color-scheme:light;}
-    /* Der Ausdruck ist immer schwarz auf weiß, egal welche Farbwelt am
-       Bildschirm eingestellt ist (17.12: bei Salbei/Terrakotta kam vorher
-       cremeweiße Schrift aufs weiße Papier). */
-    #printArea{color:#000000 !important; background:#ffffff !important;}
-    /* Der farbige Glasgrund gehört nur auf den Bildschirm, nie aufs Papier. */
-    body::before{display:none !important;}
-    #frame{display:none !important;}
-    #printArea{display:block !important;}
-    @page{ size:A4; margin:16mm 14mm; }
-  }
 </style>
 </head>
 <body>
@@ -778,6 +807,16 @@
 <input type="file" id="avatarCamInput" accept="image/*" capture="user" style="display:none">
 <input type="file" id="avatarLibInput" accept="image/*" style="display:none">
 <div id="printArea"></div>
+<div id="druckVorschau" role="dialog" aria-modal="true" aria-label="Druckansicht">
+  <div class="dv-leiste">
+    <div class="dv-titel" id="dvTitel">Druckansicht</div>
+    <button type="button" class="dv-haupt" onclick="vorschauDrucken()">Drucken oder PDF</button>
+    <button type="button" onclick="vorschauFenster()">In eigenem Fenster</button>
+    <button type="button" onclick="vorschauSchliessen()">Schlie&szlig;en</button>
+    <div class="dv-hinweis">Erscheint beim Drucken kein Dialog: „In eigenem Fenster“ wählen und dort über Teilen › Drucken oder Ablage › Drucken gehen. Dort lässt sich das Blatt auch als PDF sichern.</div>
+  </div>
+  <div class="dv-papier" id="dvPapier"></div>
+</div>
 
 <script>
 /* ==========================================================================
@@ -810,7 +849,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.12";
+const APP_FASSUNG = "17.13";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -7956,8 +7995,7 @@ function printAlleArbeiten(classId, subjectId, cat){
   if(!cls || !sub) return;
   const blatt = fuerPapier(() => blattAlleArbeiten(cls, sub, cat));
   if(!blatt){ alert("Für diese Beurteilungsart gibt es noch keine Einträge."); return; }
-  document.getElementById("printArea").innerHTML = blatt;
-  window.print();
+  drucken(blatt, catLabel(sub, cat) + " · alle auf einem Blatt");
 }
 
 function printArbeit(classId, subjectId, cat, kennung){
@@ -7971,8 +8009,7 @@ function printArbeit(classId, subjectId, cat, kennung){
     alert("Zu dieser " + catLabel(sub, cat) + " gibt es im gewählten Zeitraum keine Noten zum Drucken.");
     return;
   }
-  document.getElementById("printArea").innerHTML = blatt;
-  window.print();
+  drucken(blatt, catLabel(sub, cat) + " drucken");
 }
 
 function blattKlasse(cls, sub){
@@ -8078,10 +8115,57 @@ function fuerPapier(fn){
   try { return fn(); } finally { druckBau--; }
 }
 
-function drucken(html){
+function drucken(html, titel){
   const bereich = document.getElementById("printArea");
   bereich.innerHTML = html;
-  window.print();
+  vorschauOeffnen(html, titel);
+}
+
+/* Druckansicht am Bildschirm (seit 17.13). */
+let vorschauTitel = "Klassenheft";
+function vorschauOeffnen(html, titel){
+  vorschauTitel = titel || "Klassenheft";
+  document.getElementById("dvTitel").textContent = vorschauTitel;
+  document.getElementById("dvPapier").innerHTML = html;
+  const v = document.getElementById("druckVorschau");
+  v.classList.add("offen");
+  v.scrollTop = 0;
+  document.body.classList.add("vorschau-offen");
+}
+function vorschauSchliessen(){
+  document.getElementById("druckVorschau").classList.remove("offen");
+  document.body.classList.remove("vorschau-offen");
+  document.getElementById("dvPapier").innerHTML = "";
+}
+function vorschauDrucken(){
+  try { window.print(); }
+  catch(err){ vorschauFenster(); }
+}
+function vorschauDokument(){
+  const stil = (document.getElementById("blattStil") || {}).textContent || "";
+  return '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>' + esc(vorschauTitel) + '</title><style>'
+    + 'body{margin:0; padding:12mm 10mm; background:#ffffff; color:#000000; font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size:13px; line-height:1.35;}'
+    + '@page{size:A4; margin:16mm 14mm;} @media print{body{padding:0;}}'
+    + stil + '</style></head><body>' + document.getElementById("printArea").innerHTML + '</body></html>';
+}
+function vorschauFenster(){
+  const doc = vorschauDokument();
+  let url = null;
+  try { url = URL.createObjectURL(new Blob([doc], { type: "text/html" })); } catch(e){ url = null; }
+  let w = null;
+  if(url) w = window.open(url, "_blank");
+  if(!w){
+    w = window.open("", "_blank");
+    if(w){ w.document.open(); w.document.write(doc); w.document.close(); }
+  }
+  if(!w) alert("Das eigene Fenster wurde vom Browser blockiert. Bitte „Drucken oder PDF“ verwenden oder Pop-ups für diese Seite erlauben.");
+}
+function druckFehler(err){
+  const t = (err && err.message) ? err.message : String(err);
+  vorschauOeffnen('<div class="dv-fehler">Das Blatt konnte nicht erstellt werden.\n\n'
+    + 'Bitte diesen Text an den Entwickler schicken:\n' + esc(t) + '\n\nFassung ' + esc(APP_FASSUNG) + '</div>', "Fehler beim Blatt");
 }
 
 function printSchueler(classId, studentId, subjectId){
@@ -8089,14 +8173,16 @@ function printSchueler(classId, studentId, subjectId){
   const s = getStudent(cls, studentId);
   if(!cls || !s) return;
   const sub = subjectId ? getSubject(cls, subjectId) : null;
-  drucken(fuerPapier(() => blattSchueler(cls, s, sub)));
+  try { drucken(fuerPapier(() => blattSchueler(cls, s, sub)), "Elternsprechtag-Blatt · " + (s.name || "")); }
+  catch(err){ druckFehler(err); }
 }
 
 function printKlasse(classId, subjectId){
   const cls = getClass(classId);
   const sub = getSubject(cls, subjectId);
   if(!cls || !sub) return;
-  drucken(fuerPapier(() => blattKlasse(cls, sub)));
+  try { drucken(fuerPapier(() => blattKlasse(cls, sub)), "Klassenübersicht " + cls.name); }
+  catch(err){ druckFehler(err); }
 }
 
 /* Alle Blätter einer Klasse auf einmal, ein Blatt je Schüler:in.
@@ -8109,7 +8195,8 @@ function printAlleSchueler(classId, subjectId){
     return;
   }
   const sub = subjectId ? getSubject(cls, subjectId) : null;
-  drucken(fuerPapier(() => cls.students.map(s => blattSchueler(cls, s, sub)).join("")));
+  try { drucken(fuerPapier(() => cls.students.map(s => blattSchueler(cls, s, sub)).join("")), "Alle Einzelblätter " + cls.name); }
+  catch(err){ druckFehler(err); }
 }
 
 /* ---------- STATISTIK ---------- */
