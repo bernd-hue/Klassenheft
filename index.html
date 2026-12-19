@@ -161,6 +161,18 @@
   /* Schnellerfassung: eine Zeile je Schüler:in */
   .schnell-zeile{display:flex; align-items:center; gap:8px; padding:8px 16px; border-bottom:1px solid #000000;}
   .schnell-name{flex:1; min-width:0; font-size:13px; font-weight:bold; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .schnell-name .niveau-tag{margin-top:3px;}
+  /* Leistungsniveau beim Bewerten (seit 17.14). Der Name steht immer als
+     Text daneben, die Farbe hilft nur beim schnellen Hinsehen. */
+  .niveau-tag{display:inline-block; font-size:11px; font-weight:bold; line-height:1.2;
+    border:1.5px solid #2F5A78; color:#2F5A78; background:#EAF1F6;
+    border-radius:5px; padding:1px 6px; white-space:nowrap; max-width:100%;
+    overflow:hidden; text-overflow:ellipsis; vertical-align:middle;}
+  .niveau-tag.standard{border-color:#8A5A12; color:#7A4F0E; background:#FBF1E1;}
+  .niveau-zeile{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 16px 2px; font-size:13px;}
+  .niveau-zeile .niveau-tag{font-size:14px; padding:3px 10px;}
+  body.farbe-dunkel #frame .niveau-tag{background:rgba(255,255,255,0.10); color:#BFD8EA; border-color:#BFD8EA;}
+  body.farbe-dunkel #frame .niveau-tag.standard{color:#F0C98A; border-color:#F0C98A;}
   .schnell-tiles{display:flex; gap:4px; flex-shrink:0;}
   .schnell-tile{
     width:31px; height:31px; border-radius:6px; border:1.5px solid #000000;
@@ -849,7 +861,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.13";
+const APP_FASSUNG = "17.14";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -1185,6 +1197,21 @@ function niveauLabel(sub, key){
     return eigen[i].trim();
   }
   return IST_FREI ? (i === 0 ? "Niveau 1" : "Niveau 2") : NIVEAU_LABELS[key === "standard" ? "standard" : "ahs"];
+}
+
+/* Leistungsniveau als kleines Schild, für die Bewertungsansichten (17.14).
+   Leer, wenn die Klasse oder das Fach keine Niveaus führt. */
+function zeigtNiveau(cls, sub){
+  return !!cls && (cls.stufe || 2) !== 1 && hatNiveaus(sub);
+}
+function niveauTag(cls, sub, s){
+  if(!zeigtNiveau(cls, sub) || !s) return "";
+  const k = s.niveau === "standard" ? "standard" : "ahs";
+  return `<span class="niveau-tag ${k}">${esc(niveauLabel(sub, k))}</span>`;
+}
+function niveauZeile(cls, sub, s){
+  const tag = niveauTag(cls, sub, s);
+  return tag ? `<div class="niveau-zeile"><span>Leistungsniveau</span>${tag}</div>` : "";
 }
 
 function hatEigeneNiveauNamen(sub){
@@ -4960,6 +4987,7 @@ function renderNewNote(){
         <span class="title" style="${titleStyle("home")}">${catLabel(sub, cat)} eintragen</span>
         <div class="sub">${esc(s.name)} &middot; ${esc(sub.fach)} &middot; ${SEM_LABELS[semesterFuerNeu()]}</div>
       </div>
+      ${niveauZeile(cls, sub, s)}
       <div class="chips">${chips}</div>
       ${datumZeile(neuDatum(), "setNoteDatum", "Der Tag, an dem die Leistung erbracht wurde. Vorbelegt ist heute.")}
       ${themaFeld("themaInput", homeView.thema, themaVorschlag(cat))}
@@ -4983,6 +5011,7 @@ function renderNewNote(){
         <span class="title" style="${titleStyle("home")}">Note eintragen</span>
         <div class="sub">${esc(s.name)} &middot; ${esc(sub.fach)}</div>
       </div>
+      ${niveauZeile(cls, sub, s)}
       <div class="chips">${chips}</div>
       ${datumZeile(neuDatum(), "setNoteDatum", "Der Tag, an dem die Leistung erbracht wurde. Vorbelegt ist heute.")}
       ${themaFeld("themaInput", homeView.thema, themaVorschlag("kompetenz"))}
@@ -5049,8 +5078,9 @@ function renderNewNote(){
     <div class="header" style="${headerStyle("home")}">
       <span class="back" style="${titleStyle("home")}" onclick="goHome('student')">&lsaquo;</span>
       <span class="title" style="${titleStyle("home")}">Note eintragen</span>
-      <div class="sub">${esc(s.name)} &middot; ${esc(sub.fach)}${(cls.stufe === 1 || !hatNiveaus(sub)) ? "" : " &middot; " + esc(niveauLabel(sub, s.niveau))} &middot; ${SEM_LABELS[semesterFuerNeu()]}</div>
+      <div class="sub">${esc(s.name)} &middot; ${esc(sub.fach)} &middot; ${SEM_LABELS[semesterFuerNeu()]}</div>
     </div>
+    ${niveauZeile(cls, sub, s)}
     <div class="chips">${chips}</div>
       ${datumZeile(neuDatum(), "setNoteDatum", "Der Tag, an dem die Leistung erbracht wurde. Vorbelegt ist heute.")}
     ${nummeriert(sub, cat) ? arbeitWahl(sub, cat, homeView.arbeitNr, "setArbeitNr") : ""}
@@ -5564,7 +5594,7 @@ function renderSchnell(){
 
     const zurueck = eintrag ? `<button class="ghost small" title="Eintrag wieder entfernen" onclick="schnellLoeschen('${s.id}')">&times;</button>` : "";
     return `<div class="schnell-zeile">
-      <div class="schnell-name">${esc(s.name)}</div>
+      <div class="schnell-name">${esc(s.name)}${zeigtNiveau(cls, sub) ? "<br>" + niveauTag(cls, sub, s) : ""}</div>
       ${felder}${fehltFeld}${zurueck}
     </div>`;
   }).join("");
@@ -5655,6 +5685,16 @@ function renderSchnell(){
       <button onclick="goSchnell()">Neue Runde beginnen</button>
     </div>`;
 
+  /* Wie viele in welchem Niveau (17.14), damit beim Bewerten klar ist,
+     welcher Schlüssel für wen gilt. */
+  const nAhs = cls.students.filter(x => x.niveau !== "standard").length;
+  const niveauUeberblick = (!zeigtNiveau(cls, sub) || !cls.students.length) ? "" : `
+    <div class="niveau-zeile" style="padding-bottom:6px;">
+      <span>Leistungsniveaus:</span>
+      <span style="white-space:nowrap;"><span class="niveau-tag ahs">${esc(niveauLabel(sub, "ahs"))}</span> ${nAhs}</span>
+      <span style="white-space:nowrap;"><span class="niveau-tag standard">${esc(niveauLabel(sub, "standard"))}</span> ${cls.students.length - nAhs}</span>
+    </div>`;
+
   return `
     <div class="header" style="${headerStyle("home")}">
       <span class="back" style="${titleStyle("home")}" onclick="goHome('roster')">&lsaquo;</span>
@@ -5671,6 +5711,7 @@ function renderSchnell(){
     ${sammelZeile}
     ${gewichtZeile}
     ${punkteZeile}
+    ${niveauUeberblick}
     ${zeilen || '<div class="helptext">Noch keine Schüler:innen in dieser Klasse.</div>'}
     <div class="footer">
       <button onclick="goHome('roster')">Fertig${gesetzt ? " (" + gesetzt + " eingetragen)" : ""}</button>
