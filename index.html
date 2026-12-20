@@ -547,54 +547,95 @@
   body.stil-freundlich #frame .prog-satz{ padding:6px 20px 4px; }
 
 
-  /* ---------- KOMPETENZRASTER (seit 17.15) ----------
-     Klasse mal Teilbereich, je Zelle der letzte Stand. Das Zeichen trägt die
-     Aussage, die Farbe verstärkt sie nur. */
-  .kr-karte{margin:8px 16px 12px; padding:14px 14px 12px; border-radius:16px;
+  /* ---------- KOMPETENZRASTER (seit 17.15, neu gestaltet in 17.16) ----------
+     Teilbereiche sind nummeriert; die Nummer steht im Kopf des Rasters, der
+     Name in der Liste darüber. So bleibt das Raster ruhig und schmal genug
+     für das Handy. Das Zeichen trägt die Aussage, die Farbe verstärkt sie. */
+  .kr-karte{
+    --kr0-bg:#DCEFD8; --kr0-fg:#24622A; --kr1-bg:#ECF3D6; --kr1-fg:#4D6512;
+    --kr2-bg:#FBEBD0; --kr2-fg:#8A5A0B; --kr3-bg:#F8DCD8; --kr3-fg:#A3261D;
+    --kr0:#5E9E58; --kr1:#A8C25C; --kr2:#E0A94F; --kr3:#D35D50;
+    --kr-leise:rgba(60,70,80,0.62); --kr-linie:rgba(60,70,80,0.12); --kr-warn:#8A5A0B; --kr-rot:#A3261D;
+    margin:8px 16px 14px; padding:16px 16px 14px; border-radius:18px;
     border:1px solid var(--kante, #D9D6CE); background:var(--glas-fest, #fff); box-shadow:var(--schatten-klein, none);}
-  .kr-titel{font-size:13px; font-weight:bold; margin:0 0 10px; display:flex; justify-content:space-between; gap:8px; align-items:baseline;}
-  .kr-titel span{font-weight:normal; font-size:12px; opacity:0.8;}
-  .kr-zeile{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; align-items:center; margin:10px 0; font-size:13px;}
-  .kr-thema{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:bold;}
-  .kr-zeile .kr-balken{grid-column:1 / -1; order:3;}
+  body.farbe-dunkel #frame .kr-karte{
+    --kr0-bg:rgba(143,199,136,0.26); --kr0-fg:#CDEFC6; --kr1-bg:rgba(194,214,126,0.18); --kr1-fg:#E2EDB6;
+    --kr2-bg:rgba(227,184,106,0.20); --kr2-fg:#F4D59C; --kr3-bg:rgba(240,138,122,0.24); --kr3-fg:#FFC4BA;
+    --kr0:#8FC788; --kr1:#C2D67E; --kr2:#E3B86A; --kr3:#F08A7A;
+    --kr-leise:rgba(245,239,226,0.62); --kr-linie:rgba(255,255,255,0.10); --kr-warn:#F4D59C; --kr-rot:#FFB3A8;
+    color:var(--tinte);}
+  .kr-kopf{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:0 0 12px;}
+  .kr-kopf h3{margin:0; font-size:15px; font-weight:700; letter-spacing:0.01em;}
+  .kr-kopf .kr-meta{font-size:12px; color:var(--kr-leise); white-space:nowrap;}
+  .kr-knopf{font:inherit; font-size:12px; font-weight:600; border:1px solid var(--kr-linie); background:transparent; color:inherit;
+    border-radius:999px; padding:5px 12px; cursor:pointer; white-space:nowrap;}
+  .kr-knopf.warn{color:var(--kr-rot); border-color:currentColor;}
+  body #frame button.kr-knopf{min-height:0; border-radius:999px; padding:5px 13px; font-size:12px; font-weight:600;
+    background:transparent; border:1px solid var(--kr-linie); color:inherit; box-shadow:none;}
+  body #frame button.kr-knopf.warn{color:var(--kr-rot); border-color:currentColor;}
+  .kr-nr{display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 5px; box-sizing:border-box;
+    border-radius:7px; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; border:1px solid var(--kr-linie); background:rgba(127,127,127,0.10);}
+  /* Teilbereiche mit Klassenstand */
+  .kr-tb{display:grid; grid-template-columns:22px minmax(0,1fr) auto; grid-template-areas:"nr name foe" "nr bar bar";
+    column-gap:12px; row-gap:7px; align-items:center; padding:11px 0; border-top:1px solid var(--kr-linie);}
+  .kr-tb:first-of-type{border-top:none; padding-top:2px;}
+  .kr-tb .kr-nr{grid-area:nr; align-self:start; margin-top:1px;}
+  .kr-tb-name{grid-area:name; min-width:0;}
+  .kr-tb-name b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; font-weight:600; line-height:1.3;}
+  .kr-tb-name span{display:block; font-size:11.5px; color:var(--kr-leise); margin-top:2px;}
+  .kr-tb-name span.kr-hinweis{color:var(--kr-warn);}
+  .kr-tb .kr-balken{grid-area:bar;}
+  .kr-tb-foe{grid-area:foe; text-align:right; line-height:1.15; white-space:nowrap;}
+  .kr-tb-foe b{font-size:16px; font-weight:700; font-variant-numeric:tabular-nums;}
+  .kr-tb-foe span{display:block; font-size:10.5px; color:var(--kr-leise);}
+  .kr-tb-foe.hoch b{color:var(--kr-rot);}
+  .kr-tb-aktion{grid-column:2 / -1; display:flex; gap:8px; flex-wrap:wrap;}
   @media (min-width:700px){
-    .kr-zeile{grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) 70px; gap:12px; margin:8px 0;}
-    .kr-zeile .kr-balken{grid-column:auto; order:0;}
+    .kr-tb{grid-template-columns:22px minmax(0,1.15fr) minmax(0,1.6fr) 92px; grid-template-areas:"nr name bar foe";}
   }
-  .kr-balken{display:flex; height:14px; border-radius:7px; overflow:hidden; background:rgba(127,127,127,0.15);}
+  .kr-balken{display:flex; gap:2px; height:9px; border-radius:5px; overflow:hidden; background:rgba(127,127,127,0.14);}
   .kr-balken i{display:block; height:100%;}
-  .kr-balken i.kr-s0{background:#5FA35A;} .kr-balken i.kr-s1{background:#A9C35A;}
-  .kr-balken i.kr-s2{background:#E2AB4E;} .kr-balken i.kr-s3{background:#D9574C;}
-  .kr-foerder{font-size:11px; text-align:right; white-space:nowrap;}
-  .kr-foerder.hoch{font-weight:bold; color:#B3241C;}
-  .kr-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -14px; padding:0 14px;}
-  .kr-tab{border-collapse:separate; border-spacing:4px; font-size:12px; min-width:100%;}
-  .kr-tab th{font-weight:bold; font-size:11px; line-height:1.2; text-align:center; vertical-align:bottom; padding:0 2px 4px; min-width:58px; max-width:84px; word-break:break-word; hyphens:auto;}
-  .kr-tab th.kr-n, .kr-tab td.kr-n{position:sticky; left:0; z-index:1; text-align:left; min-width:118px; max-width:150px;
-    background:var(--kr-namegrund, #fff); padding:0 8px 0 4px; border-radius:8px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .kr-balken i:first-child{border-radius:5px 0 0 5px;} .kr-balken i:last-child{border-radius:0 5px 5px 0;}
+  .kr-balken i.kr-s0{background:var(--kr0);} .kr-balken i.kr-s1{background:var(--kr1);}
+  .kr-balken i.kr-s2{background:var(--kr2);} .kr-balken i.kr-s3{background:var(--kr3);}
+  /* Raster */
+  .kr-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -16px; padding:0 16px;}
+  .kr-tab{border-collapse:separate; border-spacing:0; font-size:13px; min-width:100%;}
+  .kr-tab th{font-weight:600; font-size:11px; text-align:center; vertical-align:bottom; padding:0 3px 8px; color:var(--kr-leise);}
+  .kr-tab th .kr-nr{color:var(--tinte, inherit);}
+  .kr-tab th small{display:none;}
+  .kr-tab td{padding:3px; border-top:1px solid var(--kr-linie);}
+  .kr-tab tbody tr:first-child td{border-top:none;}
+  .kr-tab th.kr-n, .kr-tab td.kr-n{position:sticky; left:0; z-index:1; text-align:left; background:var(--kr-namegrund, #fff);
+    padding:3px 8px 3px 0; min-width:100px; max-width:124px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13.5px;}
   .kr-tab td.kr-n{cursor:pointer;}
-  .kr-zelle{height:38px; border-radius:10px; text-align:center; font-size:15px; font-weight:bold; position:relative; letter-spacing:-0.02em;}
-  .kr-zelle small{position:absolute; top:2px; right:5px; font-size:10px; font-weight:bold;}
-  .kr-leer{background:rgba(127,127,127,0.10); color:rgba(127,127,127,0.8); font-weight:normal;}
-  .kr-fuss td{font-size:11px; text-align:center; padding-top:4px;}
-  .kr-legende{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; margin-top:10px;}
-  .kr-legende b{display:inline-block; min-width:26px; text-align:center; border-radius:6px; padding:1px 5px; margin-right:4px;}
+  .kr-tab td.kr-n:hover{text-decoration:underline;}
+  .kr-zelle{min-width:34px; height:30px; box-sizing:border-box; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700; position:relative; letter-spacing:-0.02em;}
+  .kr-zelle sup{position:absolute; top:1px; right:3px; font-size:9px; font-weight:700; opacity:0.85;}
+  .kr-zelle.kr-s0{background:var(--kr0-bg); color:var(--kr0-fg);} .kr-zelle.kr-s1{background:var(--kr1-bg); color:var(--kr1-fg);}
+  .kr-zelle.kr-s2{background:var(--kr2-bg); color:var(--kr2-fg);} .kr-zelle.kr-s3{background:var(--kr3-bg); color:var(--kr3-fg);}
+  .kr-zelle.kr-leer{background:none; color:var(--kr-leise); font-weight:400; opacity:0.55;}
+  .kr-tab td.kr-f, .kr-tab th.kr-f{text-align:center; min-width:44px; padding-left:8px;}
+  .kr-fp{display:inline-block; min-width:22px; padding:2px 6px; border-radius:999px; font-size:12px; font-weight:700;
+    background:var(--kr3-bg); color:var(--kr3-fg); font-variant-numeric:tabular-nums;}
+  .kr-fuss td{font-size:11px; text-align:center; color:var(--kr-leise); padding-top:8px; font-variant-numeric:tabular-nums;}
+  .kr-fuss td.kr-n{font-size:11px; color:var(--kr-leise);}
+  @media (min-width:700px){
+    .kr-tab th small{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; margin-top:5px;
+      font-size:10.5px; font-weight:500; line-height:1.25; width:70px; margin-left:auto; margin-right:auto; hyphens:auto; -webkit-hyphens:auto;}
+    .kr-tab th:not(.kr-n):not(.kr-f), .kr-tab td:not(.kr-n):not(.kr-f){width:74px;}
+    .kr-tab{min-width:0;}
+    .kr-tab th.kr-n, .kr-tab td.kr-n{min-width:130px; max-width:190px;}
+  }
+  .kr-legende{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; margin-top:14px; padding-top:10px; border-top:1px solid var(--kr-linie); color:var(--kr-leise);}
+  .kr-legende span{display:inline-flex; align-items:center; gap:5px;}
+  .kr-legende .kr-zelle{display:inline-flex; min-width:26px; height:20px; font-size:11px; border-radius:6px;}
   .kr-kachel{flex:1; min-width:132px; border:2px solid #6B4FA0; border-radius:8px; padding:10px; background:#F0EBFA; cursor:pointer;}
   body.stil-freundlich #frame .kr-kachel{border-radius:16px; border-width:1px;}
-  body.farbe-dunkel{ --kr-namegrund:#4D606C; }
-  body.farbe-dunkel #frame .kr-leer{background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.45);}
-  body.farbe-dunkel #frame .kr-karte{color:var(--tinte);}
-  body.farbe-dunkel #frame .kr-foerder.hoch{color:#FFB3A8;}
+  body.farbe-dunkel{ --kr-namegrund:#4A5D69; }
   body.farbe-dunkel #frame .kr-kachel{background:rgba(190,170,240,0.14); border-color:rgba(205,190,245,0.55); color:var(--tinte);}
-  body.farbe-dunkel #frame .kr-s0{background:rgba(150,210,140,0.30) !important; color:#D3F0CC !important;}
-  body.farbe-dunkel #frame .kr-s1{background:rgba(195,220,120,0.20) !important; color:#E1EDB4 !important;}
-  body.farbe-dunkel #frame .kr-s2{background:rgba(240,200,130,0.20) !important; color:#F3D49A !important;}
-  body.farbe-dunkel #frame .kr-s3{background:rgba(255,120,100,0.24) !important; color:#FFC0B6 !important;}
-  body.farbe-dunkel #frame i.kr-s0{background:#8FC788 !important;} body.farbe-dunkel #frame i.kr-s1{background:#C2D67E !important;}
-  body.farbe-dunkel #frame i.kr-s2{background:#E3B86A !important;} body.farbe-dunkel #frame i.kr-s3{background:#F08A7A !important;}
-  .kr-tab th.kr-n{background:none;}
-  @media (min-width:700px){ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static; background:none;} }
-  @media print{ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static;} }
+  @media print{ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static;} .kr-knopf{display:none;} }
 
   /* ---------- FARBWELT „SCHIEFER“ (seit 17.11) ----------
      Dunkler, graugrüner Grund, cremeweiße Schrift, ein einziger weicher
@@ -695,6 +736,8 @@
   body.farbe-dunkel #frame .chip[style*="background:#000"]{
     background:var(--akzent) !important; color:var(--akzent-text) !important; border-color:var(--akzent) !important;
   }
+  /* Der gewählte Zeitraum muss auch im Schiefer zu sehen sein (17.16). */
+  body.farbe-dunkel #frame .chip.semester-chip.an{ background:var(--akzent) !important; color:var(--akzent-text) !important; border-color:var(--akzent) !important; }
   body.farbe-dunkel #frame .chip.datum-kurz{ background:rgba(255,255,255,0.10) !important; color:var(--tinte) !important; border-color:var(--linie-fest) !important; }
   body.farbe-dunkel #frame .chip.datum-kurz.an{ background:var(--akzent) !important; color:var(--akzent-text) !important; border-color:var(--akzent) !important; }
   body.farbe-dunkel #frame .banner{ background:rgba(255,255,255,0.10); border-color:var(--linie-fest); color:var(--tinte); }
@@ -911,7 +954,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.15";
+const APP_FASSUNG = "17.16";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -2425,8 +2468,56 @@ let letzterGuterStand = null;
    Bildschirm war er da, im Speicher nicht, und nach dem nächsten Öffnen
    war er weg. Deshalb wird der Stand jetzt zurückgerollt: Was du siehst,
    ist das, was wirklich gespeichert ist. */
+/* ---------- LÖSCHVERMERKE (seit 17.16) ----------
+   Beim Zusammenführen zweier Geräte kam ein gelöschter Eintrag zurück,
+   solange das andere Gerät ihn noch hatte: Es wurde nur ergänzt, nie
+   gelöscht. Deshalb merkt sich jedes Fach jetzt, welche Einträge wann
+   entfernt wurden, und das Zusammenführen hält sich daran.
+
+   Die App erkennt das Entfernen beim Speichern selbst, durch einen Vergleich
+   mit dem zuletzt gespeicherten Stand. So kann keine Stelle, an der etwas
+   gelöscht wird, den Vermerk vergessen. Ein Eintrag, der später wieder
+   auftaucht (etwa durch Rückgängig), verliert seinen Vermerk. */
+let letzteEintragIds = null;
+const LOESCHVERMERK_TAGE = 400;
+
+function eintragIdsJeFach(){
+  const m = {};
+  (state.classes || []).forEach(c => (c.subjects || []).forEach(sub => {
+    const ids = {};
+    (sub.entries || []).forEach(e => { if(e && e.id) ids[e.id] = true; });
+    m[sub.id] = ids;
+  }));
+  return m;
+}
+
+function loeschVermerkeStart(){ letzteEintragIds = eintragIdsJeFach(); }
+
+function loeschVermerkeSetzen(){
+  const jetzt = eintragIdsJeFach();
+  const zeit = Date.now();
+  const grenze = zeit - LOESCHVERMERK_TAGE * 86400000;
+  (state.classes || []).forEach(c => (c.subjects || []).forEach(sub => {
+    const vorher = letzteEintragIds ? letzteEintragIds[sub.id] : null;
+    const da = jetzt[sub.id] || {};
+    if(vorher){
+      Object.keys(vorher).forEach(id => {
+        if(!da[id]){ if(!sub.geloescht) sub.geloescht = {}; sub.geloescht[id] = zeit; }
+      });
+    }
+    if(sub.geloescht){
+      Object.keys(sub.geloescht).forEach(id => {
+        if(da[id] || !(sub.geloescht[id] > grenze)) delete sub.geloescht[id];
+      });
+      if(!Object.keys(sub.geloescht).length) delete sub.geloescht;
+    }
+  }));
+  letzteEintragIds = jetzt;
+}
+
 function save(){
   einstellungsStempel();
+  loeschVermerkeSetzen();
   const text = JSON.stringify({ version: 4, classes: state.classes, settings: state.settings });
   try{
     localStorage.setItem(STORAGE_KEY, text);
@@ -2439,6 +2530,7 @@ function save(){
         const alt = JSON.parse(letzterGuterStand);
         state.classes = alt.classes;
         state.settings = alt.settings;
+        loeschVermerkeStart();
         hergestellt = true;
       }catch(e2){}
     }
@@ -2493,6 +2585,8 @@ let state = load();
    neuen Zeitstempel, und beim Zusammenführen hätte immer das zuletzt geöffnete
    Gerät recht. Genau so sind Einstellungen hin und her gesprungen. */
 signaturenFesthalten();
+loeschVermerkeStart();
+loeschVermerkeStart();
 /* Der Stand, auf den bei vollem Speicher zurückgerollt wird, muss der
    gelesene und nachgezogene sein, nicht der rohe Text aus dem Speicher.
    Sonst landet beim Zurückrollen ein alter Datenstand im Programm, und die
@@ -3694,7 +3788,7 @@ function semesterLeiste(reiter){
     const style = an
       ? `background:${farbe.fg}; border-color:${farbe.fg}; color:#fff;`
       : `background:#fff; border-color:${farbe.fg}; color:${farbe.fg};`;
-    return `<div class="chip" style="${style}" onclick="setSemester('${k}')">${lbl}</div>`;
+    return `<div class="chip semester-chip${an ? " an" : ""}" style="${style}" onclick="setSemester('${k}')">${lbl}</div>`;
   }).join("");
   return `<div class="chips" style="border-bottom:1px solid #000000; padding-bottom:8px;">${chips}</div>`;
 }
@@ -5279,6 +5373,23 @@ function schnellKorrigieren(classId, subjectId, cat, sem, nr){
 
 function schnellCat(cat){
   const sub = getSubject(getClass(homeView.classId), homeView.subjectId);
+  /* Seit 17.16: Wer mitten in einer Runde die Beurteilungsart wechselt, hat
+     meist die falsche erwischt. Die schon getippten Zeilen blieben bisher
+     unter der alten Art stehen, etwa als Kompetenz-Check, obwohl es die
+     Hausübung war, und tauchten später im Kompetenzraster auf. Jetzt wird
+     gefragt und die angefangene Runde wieder entfernt. Eine geöffnete,
+     bestehende Arbeit wird dabei nie angetastet. */
+  const angefangen = (!homeView.schnellKorrektur && sub && cat !== homeView.newNoteCat)
+    ? Object.keys(homeView.schnellIds || {}).map(sid => homeView.schnellIds[sid]).filter(id => sub.entries.some(e => e.id === id))
+    : [];
+  if(angefangen.length){
+    if(!confirm("In dieser Runde " + (angefangen.length === 1 ? "steht schon 1 Eintrag" : "stehen schon " + angefangen.length + " Einträge")
+      + " unter " + catLabel(sub, homeView.newNoteCat) + ".\n\nBeim Wechsel zu " + catLabel(sub, cat)
+      + " " + (angefangen.length === 1 ? "wird er" : "werden sie") + " wieder entfernt. Wechseln?")){ render(); return; }
+    const weg = {}; angefangen.forEach(id => weg[id] = true);
+    sub.entries = sub.entries.filter(e => !weg[e.id]);
+    save();
+  }
   homeView.newNoteCat = cat;
   homeView.noteWeight = startWeight(sub, cat);
   homeView.schnellIds = {};
@@ -6965,6 +7076,9 @@ function mergeNachsatz(bericht){
     t += "\n\nBei " + bericht.fest
       + " Fach/Fächern sind die Einstellungen festgeschrieben. Dort wurde nichts geändert.";
   }
+  if(bericht.geloescht){
+    t += "\n\n" + bericht.geloescht + " Eintrag/Einträge waren auf einem der Geräte gelöscht und sind jetzt auf beiden weg.";
+  }
   return t;
 }
 
@@ -7032,6 +7146,10 @@ function mergeState(basis, fremd){
         if(typeof fsub.einstellungenTs === "number") bsub.einstellungenTs = fsub.einstellungenTs;
         if(fsub.einstellungenFest){ bsub.einstellungenFest = true; bsub.festSeit = fsub.festSeit || today(); }
         bc.subjects.push(bsub);
+        /* Für das neue Fach gilt es noch nicht als "vorher da": sonst hielte
+           das nächste Speichern alles, was hier nicht übernommen wird, für
+           gelöscht. */
+        if(letzteEintragIds && !letzteEintragIds[bsub.id]) letzteEintragIds[bsub.id] = {};
         bericht.faecher++;
       } else {
         /* Eigene Beurteilungsarten werden immer zusammengelegt, nie ersetzt:
@@ -7109,7 +7227,19 @@ function mergeState(basis, fremd){
         }
       }
 
+      /* Löschvermerke beider Seiten gelten (seit 17.16). Ein Eintrag, der
+         nach dem Löschen noch einmal geändert wurde, bleibt. */
+      if(fsub.geloescht && typeof fsub.geloescht === "object"){
+        if(!bsub.geloescht) bsub.geloescht = {};
+        Object.keys(fsub.geloescht).forEach(id => {
+          const t = fsub.geloescht[id];
+          if(typeof t === "number" && !(bsub.geloescht[id] >= t)) bsub.geloescht[id] = t;
+        });
+      }
+      const weg = bsub.geloescht || {};
+      const istWeg = e => typeof weg[e.id] === "number" && (e.ts || 0) <= weg[e.id];
       (fsub.entries || []).forEach(fe => {
+        if(istWeg(fe)) return;
         const ziel = idMap[fe.studentId] || fe.studentId;
         const vorhanden = bsub.entries.find(e => e.id === fe.id);
         if(!vorhanden){
@@ -7120,6 +7250,16 @@ function mergeState(basis, fremd){
           Object.assign(vorhanden, fe, { studentId: ziel });
         }
       });
+      /* Was auf dem anderen Gerät gelöscht wurde, geht auch hier. Der
+         Vermerk behält dabei seinen ursprünglichen Zeitpunkt. */
+      const vorherIds = letzteEintragIds ? letzteEintragIds[bsub.id] : null;
+      bsub.entries = bsub.entries.filter(e => {
+        if(!istWeg(e)) return true;
+        if(vorherIds) delete vorherIds[e.id];
+        bericht.geloescht = (bericht.geloescht || 0) + 1;
+        return false;
+      });
+      if(bsub.geloescht && !Object.keys(bsub.geloescht).length) delete bsub.geloescht;
     });
   });
 
@@ -7309,6 +7449,8 @@ document.getElementById("importInput").addEventListener("change", function(ev){
          && !confirm("Die Sicherheitskopie konnte nicht angelegt werden, der Speicher ist voll.\n\n"
             + "Trotzdem ersetzen? Der jetzige Stand auf diesem Gerät ist danach weg.")) return;
       state = fremd;
+      /* Was in der Sicherung fehlt, wurde nicht gelöscht, sondern ersetzt. */
+      loeschVermerkeStart();
       state.settings = normaliseSettings(state.settings);
       geraetAnwenden();
       if(!save()){
@@ -8426,35 +8568,44 @@ function renderStatList(){
    die Note. */
 function themaSchluessel(t){ return String(t || "").trim().toLowerCase().replace(/\s+/g, " "); }
 
+/* Seit 17.16 streng: Ins Raster kommen ausschließlich Einstufungen der
+   Beurteilungsart Kompetenz-Check, mit Thema, von Personen, die in der Klasse
+   stehen. Die Reihenfolge der Spalten folgt dem Schuljahr (vorher nach dem
+   Datumstext, wodurch der 3.12. vor dem 5.11. stand). */
 function kompetenzRaster(cls, sub){
   if(!cls || !sub || !istStufenCat(sub, "kompetenz")) return null;
   const sem = aktivesSemester();
   const stufen = stufenListe(sub, "kompetenz");
   const n = stufen.length;
+  const inKlasse = {}; cls.students.forEach(s => inKlasse[s.id] = true);
   const alle = sub.entries.filter(e => e.type === "stufe" && e.cat === "kompetenz" &&
-    typeof e.stufe === "number" && (sem === "alle" || eintragSemester(e) === sem));
+    typeof e.stufe === "number" && inKlasse[e.studentId] &&
+    (sem === "alle" || eintragSemester(e) === sem));
   if(!alle.length) return null;
-  const zeit = e => (e.date || "") + "|" + String(e.ts || 0).padStart(15, "0");
-  const sortiert = alle.slice().sort((a, b) => zeit(a) < zeit(b) ? -1 : (zeit(a) > zeit(b) ? 1 : 0));
+  const sortiert = nachDatum(alle);
   const themen = []; const themaIndex = {};
   let ohneThema = 0;
   sortiert.forEach(e => {
     const k = themaSchluessel(e.thema);
     if(!k){ ohneThema++; return; }
-    if(!(k in themaIndex)){ themaIndex[k] = themen.length; themen.push({ key:k, name:String(e.thema).trim() }); }
+    if(!(k in themaIndex)){ themaIndex[k] = themen.length; themen.push({ key:k, name:String(e.thema).trim(), eintraege:[] }); }
+    themen[themaIndex[k]].eintraege.push(e);
   });
   /* Angezeigt wird die häufigste Schreibweise, bei Gleichstand die neueste. */
   themen.forEach(t => {
     const zaehl = {};
-    sortiert.forEach(e => { if(themaSchluessel(e.thema) === t.key){ const w = String(e.thema).trim().replace(/\s+/g, " "); zaehl[w] = (zaehl[w] || 0) + 1; } });
+    t.eintraege.forEach(e => { const w = String(e.thema).trim().replace(/\s+/g, " "); zaehl[w] = (zaehl[w] || 0) + 1; });
     let best = t.name, bestN = -1;
     Object.keys(zaehl).forEach(w => { if(zaehl[w] >= bestN){ best = w; bestN = zaehl[w]; } });
     t.name = best;
+    const tage = [];
+    t.eintraege.forEach(e => { if(e.date && tage.indexOf(e.date) === -1) tage.push(e.date); });
+    t.tage = tage;
+    t.zugleich = kompetenzZugleich(sub, t.eintraege);
   });
   if(!themen.length) return { themen:[], zeilen:[], stufen:stufen, n:n, ohneThema:ohneThema };
-  const ids = {}; cls.students.forEach(s => ids[s.id] = true);
   const zeilen = cls.students.map(s => ({ s:s, zellen: themen.map(t => {
-    const liste = sortiert.filter(e => e.studentId === s.id && themaSchluessel(e.thema) === t.key);
+    const liste = t.eintraege.filter(e => e.studentId === s.id);
     if(!liste.length) return null;
     const jetzt = liste[liste.length - 1];
     const vorher = liste.length > 1 ? liste[liste.length - 2] : null;
@@ -8468,12 +8619,81 @@ function kompetenzRaster(cls, sub){
   return { themen:themen, zeilen:zeilen, stufen:stufen, n:n, ohneThema:ohneThema };
 }
 
+/* Wurde zur selben Zeit (gleicher Tag, höchstens 30 Minuten Abstand) für
+   dieselben Personen auch etwas anderes eingetragen? Das ist das typische
+   Bild einer angefangenen Runde, die unter der falschen Beurteilungsart
+   begonnen wurde. Die App entscheidet das nicht selbst, sie sagt es nur. */
+function kompetenzZugleich(sub, eintraege){
+  const fenster = 30 * 60000;
+  const personen = {}; eintraege.forEach(e => personen[e.studentId] = true);
+  const arten = {};
+  sub.entries.forEach(x => {
+    if(x.cat === "kompetenz" || !personen[x.studentId]) return;
+    if(eintraege.some(e => e.date === x.date && Math.abs((x.ts || 0) - (e.ts || 0)) <= fenster)){
+      if(!arten[x.cat]) arten[x.cat] = {};
+      arten[x.cat][x.studentId] = true;
+    }
+  });
+  /* Ein einzelnes Mitarbeitsplus in derselben Stunde zählt nicht: gemeint
+     ist eine ganze Runde, also mindestens die Hälfte derselben Personen. */
+  const noetig = Math.max(3, Math.ceil(Object.keys(personen).length / 2));
+  return Object.keys(arten).filter(k => Object.keys(arten[k]).length >= noetig).map(k => catLabel(sub, k));
+}
+
 /* Untere Hälfte der Skala gilt als Förderbedarf: bei vier Stufen also
    "teilweise" und "noch nicht". */
 function kompetenzFoerder(stufe, n){ return stufe >= Math.ceil(n / 2); }
 function krKlasse(stufe, n){
   const anteil = n < 2 ? 0.5 : stufe / (n - 1);
   return "kr-s" + Math.min(3, Math.max(0, Math.round(anteil * 3)));
+}
+
+function krAufzaehlung(liste){
+  if(liste.length <= 1) return liste.join("");
+  return liste.slice(0, -1).join(", ") + " und " + liste[liste.length - 1];
+}
+
+function krBearbeiten(){ statView.krBearbeiten = !statView.krBearbeiten; render(); }
+
+function krThema(j){
+  const cls = getClass(statView.classId);
+  const sub = getSubject(cls, statView.subjectId);
+  const r = kompetenzRaster(cls, sub);
+  return (r && r.themen[j]) ? { cls:cls, sub:sub, t:r.themen[j] } : null;
+}
+
+/* Umbenennen gilt für alle Kompetenz-Checks mit diesem Teilbereich, über das
+   ganze Jahr. Heißt der neue Name wie ein anderer Teilbereich, werden die
+   beiden zusammengelegt, zum Beispiel "Ganzen Zahlen" in "Ganze Zahlen". */
+function krUmbenennen(j){
+  const x = krThema(j); if(!x) return;
+  const neu = prompt("Neuer Name für den Teilbereich „" + x.t.name + "“:\n\nHeißt er wie ein anderer Teilbereich, werden beide zusammengelegt.", x.t.name);
+  if(neu === null) return;
+  const sauber = String(neu).trim().replace(/\s+/g, " ");
+  if(!sauber || sauber === x.t.name) return;
+  const zeit = Date.now();
+  x.sub.entries.forEach(e => {
+    if(e.type === "stufe" && e.cat === "kompetenz" && themaSchluessel(e.thema) === x.t.key){ e.thema = sauber; e.ts = zeit; }
+  });
+  save();
+  render();
+}
+
+/* Entfernt die Kompetenz-Check-Einträge dieses Teilbereichs im gewählten
+   Zeitraum, also genau das, was in der Spalte zu sehen ist. Andere
+   Beurteilungsarten mit demselben Thema bleiben unberührt. */
+function krEntfernen(j){
+  const x = krThema(j); if(!x) return;
+  const anzahl = x.t.eintraege.length;
+  if(!confirm("Teilbereich „" + x.t.name + "“ aus dem Kompetenzraster löschen?\n\n"
+    + anzahl + (anzahl === 1 ? " Kompetenz-Check-Eintrag" : " Kompetenz-Check-Einträge")
+    + " vom " + krAufzaehlung(x.t.tage) + " " + (anzahl === 1 ? "wird" : "werden") + " endgültig gelöscht, "
+    + "beim nächsten Zusammenführen auch auf dem anderen Gerät.\n\n"
+    + "Noten und Einträge anderer Beurteilungsarten bleiben, wie sie sind.")) return;
+  const weg = {}; x.t.eintraege.forEach(e => weg[e.id] = true);
+  x.sub.entries = x.sub.entries.filter(e => !weg[e.id]);
+  save();
+  render();
 }
 
 function renderStatKompetenz(){
@@ -8483,57 +8703,74 @@ function renderStatKompetenz(){
   const r = kompetenzRaster(cls, sub);
   const kopf = `
     <div class="header" style="${headerStyle("statistik")}">
-      <span class="back" style="${titleStyle("statistik")}" onclick="goStat('detail')">&lsaquo;</span>
+      <span class="back" style="${titleStyle("statistik")}" onclick="statView.krBearbeiten=false; goStat('detail')">&lsaquo;</span>
       <span class="title" style="${titleStyle("statistik")}">Kompetenzraster</span>
       <div class="sub">${esc(cls.name)} &middot; ${esc(sub.fach)} &middot; ${SEM_LABELS[aktivesSemester()]}</div>
     </div>
     ${semesterLeiste("statistik")}`;
   if(!r || !r.themen.length){
+    statView.krBearbeiten = false;
     return kopf + `<div class="helptext">In diesem Zeitraum gibt es noch keine Kompetenz-Checks mit Thema. Das Thema beim Eintragen ist der Teilbereich im Raster, zum Beispiel „Bruchrechnung“.</div>`;
   }
   const n = r.n;
+  const bearbeiten = !!statView.krBearbeiten;
   const zeichen = i => stufenZeichen("kompetenz", i, n);
-  const farbe = i => stufenFarbe(i, n);
+  const anzahlS = r.zeilen.length;
 
-  /* Klassenstand je Teilbereich */
+  /* Teilbereiche mit Klassenstand */
   const stand = r.themen.map((t, j) => {
     const zaehl = new Array(n).fill(0);
     r.zeilen.forEach(z => { const c = z.zellen[j]; if(c) zaehl[c.stufe]++; });
     const summe = zaehl.reduce((a, b) => a + b, 0);
     const foerder = zaehl.reduce((a, v, i) => a + (kompetenzFoerder(i, n) ? v : 0), 0);
-    const teile = zaehl.map((v, i) => v ? `<i class="${krKlasse(i, n)}" style="width:${(v * 100 / summe).toFixed(2)}%;" title="${v}\u00d7 ${esc(r.stufen[i])}"></i>` : "").join("");
+    const teile = zaehl.map((v, i) => v ? `<i class="${krKlasse(i, n)}" style="flex:${v} 1 0;" title="${v}\u00d7 ${esc(r.stufen[i])}"></i>` : "").join("");
     const hoch = summe && foerder / summe >= 0.34;
-    return `<div class="kr-zeile">
-      <div class="kr-thema">${esc(t.name)}</div>
+    const meta = (t.tage.length > 3 ? t.tage.slice(0, 3).join(", ") + " …" : t.tage.join(", ")) + " \u00b7 " + summe + " von " + anzahlS + " geschrieben";
+    const hinweis = t.zugleich.length
+      ? `<span class="kr-hinweis">Zur selben Zeit auch unter ${esc(krAufzaehlung(t.zugleich))} eingetragen. Wenn das kein Kompetenz-Check war: Bearbeiten, Löschen.</span>` : "";
+    const aktion = bearbeiten ? `<div class="kr-tb-aktion">
+        <button class="kr-knopf" onclick="krUmbenennen(${j})">Umbenennen</button>
+        <button class="kr-knopf warn" onclick="krEntfernen(${j})">Löschen</button>
+      </div>` : "";
+    return `<div class="kr-tb">
+      <span class="kr-nr">${j + 1}</span>
+      <div class="kr-tb-name"><b title="${esc(t.name)}">${esc(t.name)}</b><span>${esc(meta)}</span>${hinweis}</div>
       <div class="kr-balken" role="img" aria-label="${esc(t.name)}: ${zaehl.map((v, i) => v + " " + r.stufen[i]).join(", ")}">${teile}</div>
-      <div class="kr-foerder${hoch ? " hoch" : ""}">${foerder ? foerder + " mit Förderbedarf" : "kein Förderbedarf"}</div>
+      <div class="kr-tb-foe${hoch ? " hoch" : ""}"><b>${foerder || "–"}</b><span>Förderbedarf</span></div>
+      ${aktion}
     </div>`;
   }).join("");
 
   /* Raster */
-  const kopfZeile = `<tr><th class="kr-n"></th>${r.themen.map(t => `<th title="${esc(t.name)}">${esc(t.name)}</th>`).join("")}</tr>`;
-  const zeilen = r.zeilen.map(z => `<tr>
-      <td class="kr-n" onclick="krSchueler('${cls.id}','${sub.id}','${z.s.id}')">${esc(z.s.name)}</td>
+  const kopfZeile = `<thead><tr><th class="kr-n"></th>${r.themen.map((t, j) =>
+    `<th title="${esc(t.name)}"><span class="kr-nr">${j + 1}</span><small>${esc(t.name)}</small></th>`).join("")}<th class="kr-f" title="Teilbereiche mit Förderbedarf">Förder&shy;bedarf</th></tr></thead>`;
+  const zeilen = r.zeilen.map(z => {
+    const foe = z.zellen.filter(c => c && kompetenzFoerder(c.stufe, n)).length;
+    return `<tr>
+      <td class="kr-n" onclick="krSchueler('${cls.id}','${sub.id}','${z.s.id}')" title="Schüleransicht öffnen">${esc(z.s.name)}</td>
       ${z.zellen.map((c, j) => c
-        ? `<td class="kr-zelle ${krKlasse(c.stufe, n)}" style="background:${farbe(c.stufe).bg}; color:${farbe(c.stufe).fg};" title="${esc(r.themen[j].name)}: ${esc(r.stufen[c.stufe])}${c.anzahl > 1 ? " (" + c.anzahl + " Checks)" : ""}">${zeichen(c.stufe)}${c.pfeil ? "<small>" + c.pfeil + "</small>" : ""}</td>`
-        : `<td class="kr-zelle kr-leer" title="nicht geschrieben">&middot;</td>`).join("")}
-    </tr>`).join("");
-  const fuss = `<tr class="kr-fuss"><td class="kr-n" style="font-size:11px;">geschrieben</td>${r.themen.map((t, j) =>
-    `<td>${r.zeilen.filter(z => z.zellen[j]).length} / ${r.zeilen.length}</td>`).join("")}</tr>`;
-  const legende = r.stufen.map((t, i) => `<span><b class="${krKlasse(i, n)}" style="background:${farbe(i).bg}; color:${farbe(i).fg};">${zeichen(i)}</b>${esc(t)}</span>`).join("")
-    + `<span><b class="kr-leer">&middot;</b>nicht geschrieben</span><span><b style="background:none;">\u2197</b>besser als beim vorigen Check</span>`;
+        ? `<td><div class="kr-zelle ${krKlasse(c.stufe, n)}" title="${esc(r.themen[j].name)}: ${esc(r.stufen[c.stufe])}${c.datum ? ", " + esc(c.datum) : ""}${c.anzahl > 1 ? " (" + c.anzahl + " Checks)" : ""}">${zeichen(c.stufe)}${c.pfeil ? "<sup>" + c.pfeil + "</sup>" : ""}</div></td>`
+        : `<td><div class="kr-zelle kr-leer" title="${esc(r.themen[j].name)}: nicht geschrieben">&middot;</div></td>`).join("")}
+      <td class="kr-f">${foe ? `<span class="kr-fp">${foe}</span>` : ""}</td>
+    </tr>`;
+  }).join("");
+  const fuss = `<tfoot><tr class="kr-fuss"><td class="kr-n">geschrieben</td>${r.themen.map((t, j) =>
+    `<td>${r.zeilen.filter(z => z.zellen[j]).length}</td>`).join("")}<td></td></tr></tfoot>`;
+  const legende = r.stufen.map((t, i) => `<span><b class="kr-zelle ${krKlasse(i, n)}">${zeichen(i)}</b>${esc(t)}</span>`).join("")
+    + `<span><b class="kr-zelle kr-leer">&middot;</b>nicht geschrieben</span><span>\u2197 \u2198 besser oder schwächer als beim vorigen Check</span>`;
 
   return kopf + `
     <div class="kr-karte">
-      <div class="kr-titel">Klassenstand je Teilbereich <span>${r.zeilen.length} Schüler:innen</span></div>
+      <div class="kr-kopf"><h3>Teilbereiche</h3>
+        <button class="kr-knopf" onclick="krBearbeiten()">${bearbeiten ? "Fertig" : "Bearbeiten"}</button></div>
       ${stand}
     </div>
     <div class="kr-karte">
-      <div class="kr-titel">Raster <span>letzter Stand je Teilbereich</span></div>
-      <div class="kr-scroll"><table class="kr-tab">${kopfZeile}${zeilen}${fuss}</table></div>
+      <div class="kr-kopf"><h3>Raster</h3><span class="kr-meta">${anzahlS} Schüler:innen &middot; letzter Stand</span></div>
+      <div class="kr-scroll"><table class="kr-tab">${kopfZeile}<tbody>${zeilen}</tbody>${fuss}</table></div>
       <div class="kr-legende">${legende}</div>
     </div>
-    <div class="helptext">Spalten sind die Themen der Kompetenz-Checks, in der Reihenfolge, in der sie geschrieben wurden. Gleich geschriebene Themen gehören zusammen. Zählt nicht in die Note.${
+    <div class="helptext">Im Raster stehen nur Kompetenz-Checks. Teilbereich ist das Thema beim Eintragen; gleich geschriebene Themen gehören zusammen. Förderbedarf heißt ${esc(krAufzaehlung(r.stufen.filter((s, i) => kompetenzFoerder(i, n))))}. Zählt nicht in die Note.${
       r.ohneThema ? " " + r.ohneThema + " Check" + (r.ohneThema > 1 ? "s" : "") + " ohne Thema " + (r.ohneThema > 1 ? "sind" : "ist") + " hier nicht dabei." : ""}</div>
   `;
 }
