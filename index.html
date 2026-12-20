@@ -546,6 +546,56 @@
   body.stil-freundlich #frame .prog-feld{ border:1px solid var(--kante); border-radius:16px; background:var(--glas-fest); box-shadow:var(--schatten-klein); }
   body.stil-freundlich #frame .prog-satz{ padding:6px 20px 4px; }
 
+
+  /* ---------- KOMPETENZRASTER (seit 17.15) ----------
+     Klasse mal Teilbereich, je Zelle der letzte Stand. Das Zeichen trägt die
+     Aussage, die Farbe verstärkt sie nur. */
+  .kr-karte{margin:8px 16px 12px; padding:14px 14px 12px; border-radius:16px;
+    border:1px solid var(--kante, #D9D6CE); background:var(--glas-fest, #fff); box-shadow:var(--schatten-klein, none);}
+  .kr-titel{font-size:13px; font-weight:bold; margin:0 0 10px; display:flex; justify-content:space-between; gap:8px; align-items:baseline;}
+  .kr-titel span{font-weight:normal; font-size:12px; opacity:0.8;}
+  .kr-zeile{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; align-items:center; margin:10px 0; font-size:13px;}
+  .kr-thema{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:bold;}
+  .kr-zeile .kr-balken{grid-column:1 / -1; order:3;}
+  @media (min-width:700px){
+    .kr-zeile{grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) 70px; gap:12px; margin:8px 0;}
+    .kr-zeile .kr-balken{grid-column:auto; order:0;}
+  }
+  .kr-balken{display:flex; height:14px; border-radius:7px; overflow:hidden; background:rgba(127,127,127,0.15);}
+  .kr-balken i{display:block; height:100%;}
+  .kr-balken i.kr-s0{background:#5FA35A;} .kr-balken i.kr-s1{background:#A9C35A;}
+  .kr-balken i.kr-s2{background:#E2AB4E;} .kr-balken i.kr-s3{background:#D9574C;}
+  .kr-foerder{font-size:11px; text-align:right; white-space:nowrap;}
+  .kr-foerder.hoch{font-weight:bold; color:#B3241C;}
+  .kr-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -14px; padding:0 14px;}
+  .kr-tab{border-collapse:separate; border-spacing:4px; font-size:12px; min-width:100%;}
+  .kr-tab th{font-weight:bold; font-size:11px; line-height:1.2; text-align:center; vertical-align:bottom; padding:0 2px 4px; min-width:58px; max-width:84px; word-break:break-word; hyphens:auto;}
+  .kr-tab th.kr-n, .kr-tab td.kr-n{position:sticky; left:0; z-index:1; text-align:left; min-width:118px; max-width:150px;
+    background:var(--kr-namegrund, #fff); padding:0 8px 0 4px; border-radius:8px; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .kr-tab td.kr-n{cursor:pointer;}
+  .kr-zelle{height:38px; border-radius:10px; text-align:center; font-size:15px; font-weight:bold; position:relative; letter-spacing:-0.02em;}
+  .kr-zelle small{position:absolute; top:2px; right:5px; font-size:10px; font-weight:bold;}
+  .kr-leer{background:rgba(127,127,127,0.10); color:rgba(127,127,127,0.8); font-weight:normal;}
+  .kr-fuss td{font-size:11px; text-align:center; padding-top:4px;}
+  .kr-legende{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; margin-top:10px;}
+  .kr-legende b{display:inline-block; min-width:26px; text-align:center; border-radius:6px; padding:1px 5px; margin-right:4px;}
+  .kr-kachel{flex:1; min-width:132px; border:2px solid #6B4FA0; border-radius:8px; padding:10px; background:#F0EBFA; cursor:pointer;}
+  body.stil-freundlich #frame .kr-kachel{border-radius:16px; border-width:1px;}
+  body.farbe-dunkel{ --kr-namegrund:#4D606C; }
+  body.farbe-dunkel #frame .kr-leer{background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.45);}
+  body.farbe-dunkel #frame .kr-karte{color:var(--tinte);}
+  body.farbe-dunkel #frame .kr-foerder.hoch{color:#FFB3A8;}
+  body.farbe-dunkel #frame .kr-kachel{background:rgba(190,170,240,0.14); border-color:rgba(205,190,245,0.55); color:var(--tinte);}
+  body.farbe-dunkel #frame .kr-s0{background:rgba(150,210,140,0.30) !important; color:#D3F0CC !important;}
+  body.farbe-dunkel #frame .kr-s1{background:rgba(195,220,120,0.20) !important; color:#E1EDB4 !important;}
+  body.farbe-dunkel #frame .kr-s2{background:rgba(240,200,130,0.20) !important; color:#F3D49A !important;}
+  body.farbe-dunkel #frame .kr-s3{background:rgba(255,120,100,0.24) !important; color:#FFC0B6 !important;}
+  body.farbe-dunkel #frame i.kr-s0{background:#8FC788 !important;} body.farbe-dunkel #frame i.kr-s1{background:#C2D67E !important;}
+  body.farbe-dunkel #frame i.kr-s2{background:#E3B86A !important;} body.farbe-dunkel #frame i.kr-s3{background:#F08A7A !important;}
+  .kr-tab th.kr-n{background:none;}
+  @media (min-width:700px){ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static; background:none;} }
+  @media print{ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static;} }
+
   /* ---------- FARBWELT „SCHIEFER“ (seit 17.11) ----------
      Dunkler, graugrüner Grund, cremeweiße Schrift, ein einziger weicher
      Akzent: Salbei oder Terrakotta. Das Glas bleibt eine feine, helle Fläche
@@ -861,7 +911,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.14";
+const APP_FASSUNG = "17.15";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -8251,6 +8301,7 @@ function goStat(screen, classId, subjectId){
 
 function renderStat(){
   if(statView.screen === "arbeit") return renderStatArbeit();
+  if(statView.screen === "kompetenz") return renderStatKompetenz();
   return statView.screen === "detail" ? renderStatDetail() : renderStatList();
 }
 
@@ -8364,6 +8415,134 @@ function renderStatList(){
   `;
 }
 
+
+/* ---------- KOMPETENZRASTER (17.15) ----------
+   Grundlage sind die Kompetenz-Checks, die als Einstufung geführt werden
+   (z. B. sicher, überwiegend, teilweise, noch nicht). Der Teilbereich ist das
+   Thema des Eintrags. Gleich geschriebene Themen gehören zusammen, Groß- und
+   Kleinschreibung und doppelte Leerzeichen zählen nicht. Je Person und
+   Teilbereich gilt der neueste Stand; der Pfeil zeigt, ob er besser oder
+   schlechter ist als der vorige zum selben Teilbereich. Rechnet nichts in
+   die Note. */
+function themaSchluessel(t){ return String(t || "").trim().toLowerCase().replace(/\s+/g, " "); }
+
+function kompetenzRaster(cls, sub){
+  if(!cls || !sub || !istStufenCat(sub, "kompetenz")) return null;
+  const sem = aktivesSemester();
+  const stufen = stufenListe(sub, "kompetenz");
+  const n = stufen.length;
+  const alle = sub.entries.filter(e => e.type === "stufe" && e.cat === "kompetenz" &&
+    typeof e.stufe === "number" && (sem === "alle" || eintragSemester(e) === sem));
+  if(!alle.length) return null;
+  const zeit = e => (e.date || "") + "|" + String(e.ts || 0).padStart(15, "0");
+  const sortiert = alle.slice().sort((a, b) => zeit(a) < zeit(b) ? -1 : (zeit(a) > zeit(b) ? 1 : 0));
+  const themen = []; const themaIndex = {};
+  let ohneThema = 0;
+  sortiert.forEach(e => {
+    const k = themaSchluessel(e.thema);
+    if(!k){ ohneThema++; return; }
+    if(!(k in themaIndex)){ themaIndex[k] = themen.length; themen.push({ key:k, name:String(e.thema).trim() }); }
+  });
+  /* Angezeigt wird die häufigste Schreibweise, bei Gleichstand die neueste. */
+  themen.forEach(t => {
+    const zaehl = {};
+    sortiert.forEach(e => { if(themaSchluessel(e.thema) === t.key){ const w = String(e.thema).trim().replace(/\s+/g, " "); zaehl[w] = (zaehl[w] || 0) + 1; } });
+    let best = t.name, bestN = -1;
+    Object.keys(zaehl).forEach(w => { if(zaehl[w] >= bestN){ best = w; bestN = zaehl[w]; } });
+    t.name = best;
+  });
+  if(!themen.length) return { themen:[], zeilen:[], stufen:stufen, n:n, ohneThema:ohneThema };
+  const ids = {}; cls.students.forEach(s => ids[s.id] = true);
+  const zeilen = cls.students.map(s => ({ s:s, zellen: themen.map(t => {
+    const liste = sortiert.filter(e => e.studentId === s.id && themaSchluessel(e.thema) === t.key);
+    if(!liste.length) return null;
+    const jetzt = liste[liste.length - 1];
+    const vorher = liste.length > 1 ? liste[liste.length - 2] : null;
+    const st = Math.max(0, Math.min(n - 1, jetzt.stufe));
+    let pfeil = "";
+    if(vorher && typeof vorher.stufe === "number"){
+      if(st < vorher.stufe) pfeil = "\u2197"; else if(st > vorher.stufe) pfeil = "\u2198";
+    }
+    return { stufe:st, pfeil:pfeil, anzahl:liste.length, datum:jetzt.date };
+  }) }));
+  return { themen:themen, zeilen:zeilen, stufen:stufen, n:n, ohneThema:ohneThema };
+}
+
+/* Untere Hälfte der Skala gilt als Förderbedarf: bei vier Stufen also
+   "teilweise" und "noch nicht". */
+function kompetenzFoerder(stufe, n){ return stufe >= Math.ceil(n / 2); }
+function krKlasse(stufe, n){
+  const anteil = n < 2 ? 0.5 : stufe / (n - 1);
+  return "kr-s" + Math.min(3, Math.max(0, Math.round(anteil * 3)));
+}
+
+function renderStatKompetenz(){
+  const cls = getClass(statView.classId);
+  const sub = getSubject(cls, statView.subjectId);
+  if(!cls || !sub) return renderStatList();
+  const r = kompetenzRaster(cls, sub);
+  const kopf = `
+    <div class="header" style="${headerStyle("statistik")}">
+      <span class="back" style="${titleStyle("statistik")}" onclick="goStat('detail')">&lsaquo;</span>
+      <span class="title" style="${titleStyle("statistik")}">Kompetenzraster</span>
+      <div class="sub">${esc(cls.name)} &middot; ${esc(sub.fach)} &middot; ${SEM_LABELS[aktivesSemester()]}</div>
+    </div>
+    ${semesterLeiste("statistik")}`;
+  if(!r || !r.themen.length){
+    return kopf + `<div class="helptext">In diesem Zeitraum gibt es noch keine Kompetenz-Checks mit Thema. Das Thema beim Eintragen ist der Teilbereich im Raster, zum Beispiel „Bruchrechnung“.</div>`;
+  }
+  const n = r.n;
+  const zeichen = i => stufenZeichen("kompetenz", i, n);
+  const farbe = i => stufenFarbe(i, n);
+
+  /* Klassenstand je Teilbereich */
+  const stand = r.themen.map((t, j) => {
+    const zaehl = new Array(n).fill(0);
+    r.zeilen.forEach(z => { const c = z.zellen[j]; if(c) zaehl[c.stufe]++; });
+    const summe = zaehl.reduce((a, b) => a + b, 0);
+    const foerder = zaehl.reduce((a, v, i) => a + (kompetenzFoerder(i, n) ? v : 0), 0);
+    const teile = zaehl.map((v, i) => v ? `<i class="${krKlasse(i, n)}" style="width:${(v * 100 / summe).toFixed(2)}%;" title="${v}\u00d7 ${esc(r.stufen[i])}"></i>` : "").join("");
+    const hoch = summe && foerder / summe >= 0.34;
+    return `<div class="kr-zeile">
+      <div class="kr-thema">${esc(t.name)}</div>
+      <div class="kr-balken" role="img" aria-label="${esc(t.name)}: ${zaehl.map((v, i) => v + " " + r.stufen[i]).join(", ")}">${teile}</div>
+      <div class="kr-foerder${hoch ? " hoch" : ""}">${foerder ? foerder + " mit Förderbedarf" : "kein Förderbedarf"}</div>
+    </div>`;
+  }).join("");
+
+  /* Raster */
+  const kopfZeile = `<tr><th class="kr-n"></th>${r.themen.map(t => `<th title="${esc(t.name)}">${esc(t.name)}</th>`).join("")}</tr>`;
+  const zeilen = r.zeilen.map(z => `<tr>
+      <td class="kr-n" onclick="krSchueler('${cls.id}','${sub.id}','${z.s.id}')">${esc(z.s.name)}</td>
+      ${z.zellen.map((c, j) => c
+        ? `<td class="kr-zelle ${krKlasse(c.stufe, n)}" style="background:${farbe(c.stufe).bg}; color:${farbe(c.stufe).fg};" title="${esc(r.themen[j].name)}: ${esc(r.stufen[c.stufe])}${c.anzahl > 1 ? " (" + c.anzahl + " Checks)" : ""}">${zeichen(c.stufe)}${c.pfeil ? "<small>" + c.pfeil + "</small>" : ""}</td>`
+        : `<td class="kr-zelle kr-leer" title="nicht geschrieben">&middot;</td>`).join("")}
+    </tr>`).join("");
+  const fuss = `<tr class="kr-fuss"><td class="kr-n" style="font-size:11px;">geschrieben</td>${r.themen.map((t, j) =>
+    `<td>${r.zeilen.filter(z => z.zellen[j]).length} / ${r.zeilen.length}</td>`).join("")}</tr>`;
+  const legende = r.stufen.map((t, i) => `<span><b class="${krKlasse(i, n)}" style="background:${farbe(i).bg}; color:${farbe(i).fg};">${zeichen(i)}</b>${esc(t)}</span>`).join("")
+    + `<span><b class="kr-leer">&middot;</b>nicht geschrieben</span><span><b style="background:none;">\u2197</b>besser als beim vorigen Check</span>`;
+
+  return kopf + `
+    <div class="kr-karte">
+      <div class="kr-titel">Klassenstand je Teilbereich <span>${r.zeilen.length} Schüler:innen</span></div>
+      ${stand}
+    </div>
+    <div class="kr-karte">
+      <div class="kr-titel">Raster <span>letzter Stand je Teilbereich</span></div>
+      <div class="kr-scroll"><table class="kr-tab">${kopfZeile}${zeilen}${fuss}</table></div>
+      <div class="kr-legende">${legende}</div>
+    </div>
+    <div class="helptext">Spalten sind die Themen der Kompetenz-Checks, in der Reihenfolge, in der sie geschrieben wurden. Gleich geschriebene Themen gehören zusammen. Zählt nicht in die Note.${
+      r.ohneThema ? " " + r.ohneThema + " Check" + (r.ohneThema > 1 ? "s" : "") + " ohne Thema " + (r.ohneThema > 1 ? "sind" : "ist") + " hier nicht dabei." : ""}</div>
+  `;
+}
+
+function krSchueler(classId, subjectId, studentId){
+  homeView.classId = classId; homeView.subjectId = subjectId; homeView.studentId = studentId;
+  switchTab("home"); homeView.screen = "student"; render();
+}
+
 function renderStatDetail(){
   const cls = getClass(statView.classId);
   const sub = getSubject(cls, statView.subjectId);
@@ -8424,6 +8603,22 @@ function renderStatDetail(){
         istBonusCat(sub, k) ? "wirkt als Bonus" : "zählt nicht"}</span>
     </div>`;
   }).join("");
+
+  /* Kompetenzraster als eigene Kachel (17.15) */
+  const kr = kompetenzRaster(cls, sub);
+  const kompetenzKachel = (!kr || !kr.themen.length) ? "" : (() => {
+    let foerder = 0, gesamt = 0;
+    kr.zeilen.forEach(z => z.zellen.forEach(c => { if(c){ gesamt++; if(kompetenzFoerder(c.stufe, kr.n)) foerder++; } }));
+    return `<div class="label" style="border-top:2px solid #000; color:#6B4FA0;">KOMPETENZEN</div>
+      <div style="padding:0 16px 12px; display:flex;">
+        <div class="kr-kachel" role="button" tabindex="0" onclick="goStat('kompetenz')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goStat('kompetenz');}">
+          <div style="font-size:12px; font-weight:bold;">Kompetenzraster</div>
+          <div style="font-size:22px; font-weight:bold; line-height:1.2;">${kr.themen.length} Teilbereich${kr.themen.length > 1 ? "e" : ""}</div>
+          <div style="font-size:11px;">${foerder ? foerder + " Einstufungen mit Förderbedarf" : "kein Förderbedarf"}</div>
+          <div style="font-size:11px; text-decoration:underline; margin-top:3px;">Raster ansehen</div>
+        </div>
+      </div>`;
+  })();
 
   /* ---------- Jede Arbeit als Kachel, ganz oben ----------
      Bernd hat die Auswertung nicht gefunden, weil sie hinter einer
@@ -8538,6 +8733,7 @@ function renderStatDetail(){
         ? '<div class="stat"><div class="val"><span class="green">' + totalPos + '</span> / <span class="' + (totalNeg > totalPos ? "red" : "") + '">' + totalNeg + '</span></div><div class="lbl">Positiv / Negativ gesamt</div></div>'
         : '<div class="stat"><div class="val ' + (negGesamt ? "red" : "") + '">' + negGesamt + '</div><div class="lbl">Nicht genügend' + (notenGesamt ? " &middot; " + fmtPct((negGesamt * 100) / notenGesamt) + " % aller Noten" : "") + '</div></div>'}
     </div>
+    ${kompetenzKachel}
     ${arbeitKacheln}
     ${klassenVerlauf ? '<div class="label" style="border-top:2px solid #000;">VERLAUF JE BEURTEILUNGSART</div>'
       + '<div class="helptext">Der Klassenschnitt je Beurteilungsart über die Zeit, jede für sich. Oben ist das Gute. Einstufungen tragen ihre eigenen Stufen an der Achse.</div>'

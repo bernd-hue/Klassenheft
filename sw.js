@@ -4,7 +4,7 @@
    Schülerdaten liegen im lokalen Speicher des Browsers und werden hier
    niemals angefasst oder irgendwohin gesendet. */
 
-const CACHE = "klassenheft-v17-14";
+const CACHE = "klassenheft-v17-15";
 const DATEIEN = [
   "./",
   "./index.html",
