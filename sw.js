@@ -4,14 +4,14 @@
    Schülerdaten liegen im lokalen Speicher des Browsers und werden hier
    niemals angefasst oder irgendwohin gesendet. */
 
-const CACHE = "klassenheft-v17-18";
+const CACHE = "klassenheft-v17-19";
 const DATEIEN = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-180.png"
+  "./logo-glas-192.png",
+  "./logo-glas-512.png",
+  "./logo-glas-180.png"
 ];
 
 self.addEventListener("install", function(ev){
