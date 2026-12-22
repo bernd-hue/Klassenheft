@@ -628,6 +628,10 @@
     .kr-tab{min-width:0;}
     .kr-tab th.kr-n, .kr-tab td.kr-n{min-width:130px; max-width:190px;}
   }
+  .kr-zelle.kr-klick{cursor:pointer; transition:transform .08s ease;}
+  .kr-zelle.kr-klick:active{transform:scale(0.94);}
+  .kr-zelle.kr-leer.kr-klick:hover{background:rgba(127,127,127,0.12); opacity:1;}
+  .kr-zelle.kr-nach{box-shadow:inset 0 0 0 1.5px currentColor;}
   .kr-legende{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; margin-top:14px; padding-top:10px; border-top:1px solid var(--kr-linie); color:var(--kr-leise);}
   .kr-legende span{display:inline-flex; align-items:center; gap:5px;}
   .kr-legende .kr-zelle{display:inline-flex; min-width:26px; height:20px; font-size:11px; border-radius:6px;}
@@ -635,6 +639,47 @@
   body.stil-freundlich #frame .kr-kachel{border-radius:16px; border-width:1px;}
   body.farbe-dunkel{ --kr-namegrund:#4A5D69; }
   body.farbe-dunkel #frame .kr-kachel{background:rgba(190,170,240,0.14); border-color:rgba(205,190,245,0.55); color:var(--tinte);}
+  /* Blatt zum Nachtragen (seit 17.17). Es liegt außerhalb von #frame, damit
+     es über allem steht, auch über der Reiterleiste. */
+  #krBlatt{position:fixed; inset:0; z-index:9000; display:flex; align-items:flex-end; justify-content:center;
+    background:rgba(16,24,32,0.42); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    --kb-grund:#FFFFFF; --kb-tinte:#1C1F22; --kb-leise:rgba(60,70,80,0.65); --kb-linie:rgba(60,70,80,0.14); --kb-rot:#A3261D;
+    --kr0-bg:#DCEFD8; --kr0-fg:#24622A; --kr1-bg:#ECF3D6; --kr1-fg:#4D6512; --kr2-bg:#FBEBD0; --kr2-fg:#8A5A0B; --kr3-bg:#F8DCD8; --kr3-fg:#A3261D;}
+  body.farbe-dunkel #krBlatt{--kb-grund:#3E515D; --kb-tinte:#F5EFE2; --kb-leise:rgba(245,239,226,0.65); --kb-linie:rgba(255,255,255,0.12); --kb-rot:#FFB3A8;
+    --kr0-bg:rgba(143,199,136,0.30); --kr0-fg:#CDEFC6; --kr1-bg:rgba(194,214,126,0.22); --kr1-fg:#E2EDB6;
+    --kr2-bg:rgba(227,184,106,0.24); --kr2-fg:#F4D59C; --kr3-bg:rgba(240,138,122,0.28); --kr3-fg:#FFC4BA;}
+  .kb-karte{width:100%; max-width:480px; max-height:88vh; overflow-y:auto; box-sizing:border-box; background:var(--kb-grund); color:var(--kb-tinte);
+    border-radius:22px 22px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,0.25);
+    font-family:inherit;}
+  @media (min-width:700px){ #krBlatt{align-items:center;} .kb-karte{border-radius:22px;} }
+  .kb-kopf{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .kb-kopf h3{margin:0; font-size:18px; font-weight:700;}
+  .kb-kopf div span{display:block; font-size:13px; color:var(--kb-leise); margin-top:3px;}
+  .kb-zu{font:inherit; font-size:14px; font-weight:600; border:none; background:none; color:inherit; padding:4px 2px; cursor:pointer;}
+  .kb-titel{font-size:12px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--kb-leise); margin:18px 0 8px;}
+  .kb-verlauf{border:1px solid var(--kb-linie); border-radius:14px; overflow:hidden;}
+  .kb-zeile{display:flex; align-items:center; gap:10px; padding:9px 12px; border-top:1px solid var(--kb-linie); font-size:14px;}
+  .kb-zeile:first-child{border-top:none;}
+  .kb-zeile .kr-zelle{min-width:34px; height:26px; font-size:13px; flex:none;}
+  .kb-zeile .kb-text{flex:1; min-width:0;}
+  .kb-zeile .kb-text small{display:block; font-size:12px; color:var(--kb-leise);}
+  .kb-zeile.alt{opacity:0.62;}
+  .kb-weg{font:inherit; font-size:12.5px; font-weight:600; border:1px solid currentColor; border-radius:999px; background:none; color:var(--kb-rot);
+    padding:4px 11px; cursor:pointer; flex:none;}
+  .kb-leer{padding:12px; font-size:13.5px; color:var(--kb-leise);}
+  .kb-datum{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; margin-bottom:10px;}
+  .kb-datum input{font:inherit; font-size:14px; padding:6px 8px; border-radius:10px; border:1px solid var(--kb-linie); background:transparent; color:inherit;}
+  .kb-datum button{font:inherit; font-size:12.5px; border:1px solid var(--kb-linie); border-radius:999px; background:none; color:inherit; padding:5px 11px; cursor:pointer;}
+  .kb-datum button.an{border-color:currentColor; font-weight:700;}
+  .kb-stufen{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .kb-stufe{font:inherit; display:flex; align-items:center; gap:10px; padding:12px; border-radius:14px; border:1px solid transparent; cursor:pointer;
+    font-size:14.5px; font-weight:600; text-align:left;}
+  .kb-stufe b{font-size:16px; min-width:22px; text-align:center;}
+  .kb-stufe.kr-s0{background:var(--kr0-bg); color:var(--kr0-fg);} .kb-stufe.kr-s1{background:var(--kr1-bg); color:var(--kr1-fg);}
+  .kb-stufe.kr-s2{background:var(--kr2-bg); color:var(--kr2-fg);} .kb-stufe.kr-s3{background:var(--kr3-bg); color:var(--kr3-fg);}
+  .kb-stufe.jetzt{border-color:currentColor;}
+  .kb-hilfe{font-size:12.5px; color:var(--kb-leise); margin-top:12px; line-height:1.45;}
+  @media print{ #krBlatt{display:none !important;} }
   @media print{ .kr-tab th.kr-n, .kr-tab td.kr-n{position:static;} .kr-knopf{display:none;} }
 
   /* ---------- FARBWELT „SCHIEFER“ (seit 17.11) ----------
@@ -954,7 +999,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.16";
+const APP_FASSUNG = "17.17";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -3806,6 +3851,7 @@ function render(){
   else content.innerHTML = renderSettings();
   renderTabBar();
   schnellFokusAnwenden();
+  krBlattZeigen();
 }
 
 /* ---------- PUNKTE DER REIHE NACH EINTIPPEN (seit 17.10) ----------
@@ -8614,7 +8660,7 @@ function kompetenzRaster(cls, sub){
     if(vorher && typeof vorher.stufe === "number"){
       if(st < vorher.stufe) pfeil = "\u2197"; else if(st > vorher.stufe) pfeil = "\u2198";
     }
-    return { stufe:st, pfeil:pfeil, anzahl:liste.length, datum:jetzt.date };
+    return { stufe:st, pfeil:pfeil, anzahl:liste.length, datum:jetzt.date, nach:!!jetzt.nachgeholt };
   }) }));
   return { themen:themen, zeilen:zeilen, stufen:stufen, n:n, ohneThema:ohneThema };
 }
@@ -8696,6 +8742,118 @@ function krEntfernen(j){
   render();
 }
 
+/* ---------- NACHTRAGEN IM KOMPETENZRASTER (seit 17.17) ----------
+   Wer einen Teilbereich im Unterricht oder im Förderunterricht nachholt,
+   bekommt einen neuen Eintrag mit dem Tag des Nachholens. Er ist als
+   "nachgeholt" markiert und gilt ab dann als Stand. Der ursprüngliche Check
+   bleibt im Verlauf sichtbar, bis man ihn selbst löscht. So bleibt
+   nachvollziehbar, was beim Check war und was danach dazugekommen ist.
+   Auch ein nicht geschriebener Check lässt sich so nachtragen. */
+function krZelleDaten(){
+  const z = statView.krZelle;
+  if(!z) return null;
+  const cls = getClass(statView.classId);
+  const sub = getSubject(cls, statView.subjectId);
+  const r = kompetenzRaster(cls, sub);
+  if(!r) return null;
+  const t = r.themen.find(x => x.key === z.key);
+  const s = cls.students.find(x => x.id === z.sid);
+  if(!t || !s) return null;
+  return { cls:cls, sub:sub, r:r, t:t, s:s, liste: t.eintraege.filter(e => e.studentId === s.id) };
+}
+
+function krZelle(sid, j){
+  const cls = getClass(statView.classId);
+  const sub = getSubject(cls, statView.subjectId);
+  const r = kompetenzRaster(cls, sub);
+  if(!r || !r.themen[j]) return;
+  statView.krZelle = { sid:sid, key:r.themen[j].key, datum:today() };
+  krBlattZeigen();
+}
+
+function krBlattZu(){ statView.krZelle = null; krBlattZeigen(); }
+
+function krBlattDatum(wert){
+  if(!statView.krZelle) return;
+  const neu = datumLesen(wert);
+  if(!neu){ if(String(wert || "").trim()) alert("Das Datum konnte ich nicht lesen."); krBlattZeigen(); return; }
+  statView.krZelle.datum = neu;
+  krBlattZeigen();
+}
+
+function krNachtragen(index){
+  const x = krZelleDaten(); if(!x) return;
+  const datum = statView.krZelle.datum || today();
+  x.sub.entries.push({ id: uid(), studentId: x.s.id, type: "stufe", cat: "kompetenz",
+    stufe: index, label: stufenListe(x.sub, "kompetenz")[index], thema: x.t.name,
+    ts: Date.now(), sem: semesterFuerNeu(), date: datum, nachgeholt: true });
+  if(datum !== today()) x.sub.entries = nachDatum(x.sub.entries);
+  /* Ein Tipp auf die Stufe erledigt es: das Blatt geht von selbst zu,
+     damit man im Raster gleich zur nächsten Person weiter kann. */
+  statView.krZelle = null;
+  save();
+  render();
+}
+
+function krEintragWeg(id){
+  const x = krZelleDaten(); if(!x) return;
+  const e = x.liste.find(y => y.id === id); if(!e) return;
+  const stufen = stufenListe(x.sub, "kompetenz");
+  if(!confirm("Eintrag vom " + (e.date || "?") + " (" + (stufen[e.stufe] || e.label || "") + ") bei " + x.s.name + " löschen?")) return;
+  x.sub.entries = x.sub.entries.filter(y => y.id !== id);
+  save();
+  render();
+}
+
+function krBlattZeigen(){
+  let el = document.getElementById("krBlatt");
+  const offen = tab === "statistik" && statView.screen === "kompetenz" && statView.krZelle;
+  const x = offen ? krZelleDaten() : null;
+  if(!x){
+    if(statView.krZelle && !x) statView.krZelle = null;
+    if(el) el.remove();
+    return;
+  }
+  const n = x.r.n;
+  const stufen = x.r.stufen;
+  const zeichen = i => stufenZeichen("kompetenz", i, n);
+  const letzter = x.liste.length ? x.liste[x.liste.length - 1] : null;
+  const verlauf = x.liste.length ? x.liste.map(e => {
+    const st = Math.max(0, Math.min(n - 1, e.stufe));
+    return `<div class="kb-zeile${e === letzter ? "" : " alt"}">
+      <span class="kr-zelle ${krKlasse(st, n)}${e.nachgeholt ? " kr-nach" : ""}">${zeichen(st)}</span>
+      <span class="kb-text">${esc(stufen[st])}<small>${e.nachgeholt ? "nachgeholt am " : "Check am "}${esc(e.date || "?")}${e === letzter ? " \u00b7 gilt jetzt" : ""}</small></span>
+      <button class="kb-weg" onclick="krEintragWeg('${e.id}')">Löschen</button>
+    </div>`;
+  }).join("") : `<div class="kb-leer">Diesen Check hat ${esc(x.s.name.split(" ").slice(-1)[0])} nicht geschrieben.</div>`;
+  const d = statView.krZelle.datum || today();
+  const kurz = [[today(), "heute"], [tagVersetzt(-1), "gestern"]].map(([w, t]) =>
+    `<button class="${d === w ? "an" : ""}" onclick="krBlattDatum('${w}')">${t}</button>`).join("");
+  const knoepfe = stufen.map((t, i) =>
+    `<button class="kb-stufe ${krKlasse(i, n)}${letzter && letzter.stufe === i ? " jetzt" : ""}" onclick="krNachtragen(${i})"><b>${zeichen(i)}</b>${esc(t)}</button>`).join("");
+  const html = `<div class="kb-karte" role="dialog" aria-modal="true" aria-label="Kompetenz nachtragen" onclick="event.stopPropagation()">
+      <div class="kb-kopf"><div><h3>${esc(x.s.name)}</h3><span>${esc(x.t.name)}</span></div>
+        <button class="kb-zu" onclick="krBlattZu()">Fertig</button></div>
+      <div class="kb-titel">Bisher</div>
+      <div class="kb-verlauf">${verlauf}</div>
+      <div class="kb-titel">${x.liste.length ? "Nachgeholt – neuer Stand" : "Nachtragen"}</div>
+      <div class="kb-datum"><span>am</span><input type="date" value="${datumAlsIso(d)}" onchange="krBlattDatum(this.value)">${kurz}</div>
+      <div class="kb-stufen">${knoepfe}</div>
+      <div class="kb-hilfe">Ein Tipp auf die Stufe trägt sie ein und schließt das Blatt. Der neue Stand ist im Raster umrandet. Der ursprüngliche Check bleibt im Verlauf; war er ein Irrtum, lösch ihn oben.</div>
+    </div>`;
+  if(!el){
+    el = document.createElement("div");
+    el.id = "krBlatt";
+    el.addEventListener("click", krBlattZu);
+    document.body.appendChild(el);
+  }
+  el.innerHTML = html;
+}
+
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape" && document.getElementById("krBlatt")) krBlattZu();
+});
+
 function renderStatKompetenz(){
   const cls = getClass(statView.classId);
   const sub = getSubject(cls, statView.subjectId);
@@ -8703,7 +8861,7 @@ function renderStatKompetenz(){
   const r = kompetenzRaster(cls, sub);
   const kopf = `
     <div class="header" style="${headerStyle("statistik")}">
-      <span class="back" style="${titleStyle("statistik")}" onclick="statView.krBearbeiten=false; goStat('detail')">&lsaquo;</span>
+      <span class="back" style="${titleStyle("statistik")}" onclick="statView.krBearbeiten=false; statView.krZelle=null; goStat('detail')">&lsaquo;</span>
       <span class="title" style="${titleStyle("statistik")}">Kompetenzraster</span>
       <div class="sub">${esc(cls.name)} &middot; ${esc(sub.fach)} &middot; ${SEM_LABELS[aktivesSemester()]}</div>
     </div>
@@ -8749,15 +8907,15 @@ function renderStatKompetenz(){
     return `<tr>
       <td class="kr-n" onclick="krSchueler('${cls.id}','${sub.id}','${z.s.id}')" title="Schüleransicht öffnen">${esc(z.s.name)}</td>
       ${z.zellen.map((c, j) => c
-        ? `<td><div class="kr-zelle ${krKlasse(c.stufe, n)}" title="${esc(r.themen[j].name)}: ${esc(r.stufen[c.stufe])}${c.datum ? ", " + esc(c.datum) : ""}${c.anzahl > 1 ? " (" + c.anzahl + " Checks)" : ""}">${zeichen(c.stufe)}${c.pfeil ? "<sup>" + c.pfeil + "</sup>" : ""}</div></td>`
-        : `<td><div class="kr-zelle kr-leer" title="${esc(r.themen[j].name)}: nicht geschrieben">&middot;</div></td>`).join("")}
+        ? `<td><div class="kr-zelle kr-klick ${krKlasse(c.stufe, n)}${c.nach ? " kr-nach" : ""}" role="button" onclick="krZelle('${z.s.id}',${j})" title="${esc(r.themen[j].name)}: ${esc(r.stufen[c.stufe])}${c.datum ? ", " + (c.nach ? "nachgeholt am " : "") + esc(c.datum) : ""}${c.anzahl > 1 ? " (" + c.anzahl + " Einträge)" : ""}. Tippen zum Ändern.">${zeichen(c.stufe)}${c.pfeil ? "<sup>" + c.pfeil + "</sup>" : ""}</div></td>`
+        : `<td><div class="kr-zelle kr-leer kr-klick" role="button" onclick="krZelle('${z.s.id}',${j})" title="${esc(r.themen[j].name)}: nicht geschrieben. Tippen zum Nachtragen.">&middot;</div></td>`).join("")}
       <td class="kr-f">${foe ? `<span class="kr-fp">${foe}</span>` : ""}</td>
     </tr>`;
   }).join("");
   const fuss = `<tfoot><tr class="kr-fuss"><td class="kr-n">geschrieben</td>${r.themen.map((t, j) =>
     `<td>${r.zeilen.filter(z => z.zellen[j]).length}</td>`).join("")}<td></td></tr></tfoot>`;
   const legende = r.stufen.map((t, i) => `<span><b class="kr-zelle ${krKlasse(i, n)}">${zeichen(i)}</b>${esc(t)}</span>`).join("")
-    + `<span><b class="kr-zelle kr-leer">&middot;</b>nicht geschrieben</span><span>\u2197 \u2198 besser oder schwächer als beim vorigen Check</span>`;
+    + `<span><b class="kr-zelle kr-leer">&middot;</b>nicht geschrieben</span><span><b class="kr-zelle kr-s0 kr-nach">${zeichen(0)}</b>nachgeholt</span><span>\u2197 \u2198 besser oder schwächer als vorher</span>`;
 
   return kopf + `
     <div class="kr-karte">
@@ -8770,7 +8928,7 @@ function renderStatKompetenz(){
       <div class="kr-scroll"><table class="kr-tab">${kopfZeile}<tbody>${zeilen}</tbody>${fuss}</table></div>
       <div class="kr-legende">${legende}</div>
     </div>
-    <div class="helptext">Im Raster stehen nur Kompetenz-Checks. Teilbereich ist das Thema beim Eintragen; gleich geschriebene Themen gehören zusammen. Förderbedarf heißt ${esc(krAufzaehlung(r.stufen.filter((s, i) => kompetenzFoerder(i, n))))}. Zählt nicht in die Note.${
+    <div class="helptext">Im Raster stehen nur Kompetenz-Checks. Teilbereich ist das Thema beim Eintragen; gleich geschriebene Themen gehören zusammen. Förderbedarf heißt ${esc(krAufzaehlung(r.stufen.filter((s, i) => kompetenzFoerder(i, n))))}. Ein Tipp auf ein Feld trägt nach, was jemand später im Unterricht oder Förderunterricht gezeigt hat.${
       r.ohneThema ? " " + r.ohneThema + " Check" + (r.ohneThema > 1 ? "s" : "") + " ohne Thema " + (r.ohneThema > 1 ? "sind" : "ist") + " hier nicht dabei." : ""}</div>
   `;
 }
