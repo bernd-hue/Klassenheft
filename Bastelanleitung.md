@@ -25,15 +25,15 @@ Die entscheidende Grenze verläuft also nicht zwischen alter und neuer Programmf
 
 Die App passt selbst auf:
 
-- Sobald du eine Fassung mit einer neuen Nummer öffnest, legt sie vorher automatisch eine **Sicherheitskopie** im Gerät an. Sie steht unter *Einstellungen* ganz unten und lässt sich mit einem Tipp zurückholen. Zurückholen führt zusammen, es überschreibt nichts. Porträtfotos sind aus Platzgründen nicht in der Kopie.
+- Sobald du eine Fassung mit einer neuen Nummer öffnest, legt sie vorher automatisch eine **Sicherheitskopie** im Gerät an. Sie steht unter *Einstellungen*, *Sicherung*, und lässt sich mit einem Tipp zurückholen. Zurückholen führt zusammen, es überschreibt nichts. Porträtfotos sind aus Platzgründen nicht in der Kopie.
 - Vor *Alles ersetzen* legt sie ebenfalls eine Kopie an.
 - Dazu kommt die Wochensicherung als Word- und JSON-Datei.
 
-Trotzdem die Gewohnheit: **vor jeder Bastelei einmal auf *Jetzt sichern* tippen.** Das dauert fünf Sekunden und die JSON-Datei bringt jeden Stand zurück.
+Trotzdem die Gewohnheit: **vor jeder Bastelei einmal unter *Einstellungen*, *Sicherung*, sichern.** Das dauert fünf Sekunden und die JSON-Datei bringt jeden Stand zurück.
 
 ## Was du ganz ohne Code ändern kannst
 
-Das meiste geht direkt in der App unter *Einstellungen*, Fach auswählen:
+Das meiste geht direkt in der App unter *Einstellungen*, *Fächer*, Fach auswählen:
 
 | Wunsch | Wo |
 |---|---|
@@ -45,15 +45,15 @@ Das meiste geht direkt in der App unter *Einstellungen*, Fach auswählen:
 | Kategorien ein- und ausschalten | Häkchen unter *Kategorien* |
 | Kompetenzenliste ändern | *Kompetenzen* |
 | Notenschlüssel-Stufe der Klasse | *Notenschlüssel* |
-| Schriftgröße | *Einstellungen*, Abschnitt *Darstellung* |
-| Eine Kategorie soll nicht in die Note zählen | *Einstellungen*, Fach, Abschnitt *Benotet oder nur vermerkt*, auf *ohne Note* |
+| Schriftgröße | *Einstellungen*, *Darstellung* |
+| Eine Kategorie soll nicht in die Note zählen | *Einstellungen*, *Fächer*, Fach, *Beurteilungsarten*, Abschnitt *Benotet oder nur vermerkt*, auf *ohne Note* |
 | Mitarbeit oder Hausübung sollen die Note verbessern können | derselbe Abschnitt, Wirkung auf *Bonus* |
 | Der Bonus soll stärker oder schwächer wirken | derselbe Abschnitt, Regler *Bonus höchstens*, 0,25 bis 1,0 Notenstufen |
 | Mitarbeit oder Hausübung sollen wie eine Note zählen | derselbe Abschnitt, Wirkung auf *eigener Anteil* |
 | Kompetenz-Check ohne Note, mit Stufen zum Antippen | derselbe Abschnitt, beim Kompetenz-Check auf *ohne Note* |
 | Andere Bezeichnungen für die Stufen | derselbe Abschnitt, unter der Kategorie auf *benennen*. Gilt je Fach, kostet keine Daten |
 | Eine Stufe mehr oder weniger | dort auf *+ Stufe* bzw. *− Stufe*, zwischen zwei und fünf |
-| Name und Schuljahr auf dem Ausdruck | *Einstellungen*, *Angaben für den Ausdruck* |
+| Name und Schuljahr auf dem Ausdruck | *Einstellungen*, ganz oben auf den Namen tippen |
 
 Wenn dein Wunsch in dieser Tabelle steht, brauchst du den Rest dieser Anleitung nicht.
 
@@ -109,7 +109,7 @@ Die sechs Farbpunkte, die beim Anlegen einer eigenen Beurteilung zur Wahl stehen
 
 1. Datei speichern, **am selben Ort und unter dem gleichen Namen**.
 2. Im Browser die Seite neu laden. Falls die alte Fassung erscheint, mit gedrückter Umschalttaste neu laden, dann wird der Zwischenspeicher übergangen.
-3. Kurz nachsehen, ob deine Klassen noch da sind. Falls nicht: *Einstellungen*, *Sicherheitskopie zurückholen*, oder die letzte JSON-Sicherung über *Sicherung zusammenführen* einspielen.
+3. Kurz nachsehen, ob deine Klassen noch da sind. Falls nicht: *Einstellungen*, *Sicherung*, *Sicherheitskopie zurückholen*, oder die letzte JSON-Sicherung über *Sicherung zusammenführen* einspielen.
 
 ### Wenn nach dem Ändern gar nichts mehr geht
 

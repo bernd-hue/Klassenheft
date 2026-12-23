@@ -63,7 +63,7 @@ Nach der Aufnahme fragt die App, wozu das Foto gehört. **Der Text ist frei** �
 
 Ohne Text speichert die App nicht. Ein Foto, von dem in zwei Monaten niemand mehr weiß, wozu es gehört, ist keine Dokumentation.
 
-Jedes Bild wird **vor dem Speichern verkleinert**, und zwar auf eine Zielgröße statt auf eine feste Qualität: die App probiert so lange, bis die Datei klein genug ist. Unter *Einstellungen*, Abschnitt **FOTOS**, wählst du die Stufe.
+Jedes Bild wird **vor dem Speichern verkleinert**, und zwar auf eine Zielgröße statt auf eine feste Qualität: die App probiert so lange, bis die Datei klein genug ist. Unter *Einstellungen*, **Fotos und Speicher**, wählst du die Stufe.
 
 | Stufe | Kantenlänge | ungefähr | Wofür |
 |---|---|---|---|
@@ -87,7 +87,7 @@ Fotos hängen am Ende des Ausdrucks an, auf einer eigenen Seite, zwei Bilder je 
 
 Seit Version 17.7 liegen die Bilder **in einem eigenen Speicher**, getrennt von den Noten. Das ist der wichtige Teil: Geht dort der Platz aus, kannst du trotzdem weiter Noten eintragen.
 
-Unter *Einstellungen*, Abschnitt **Speicher dieses Geräts**, stehen beide Zahlen getrennt. Der Speicher für Noten und Texte fasst etwa **5 MB**; ein ganzes Schuljahr für mehrere Klassen bleibt weit darunter. Der Bilderspeicher ist um ein Vielfaches größer.
+Unter *Einstellungen*, **Fotos und Speicher**, stehen beide Zahlen getrennt. Der Speicher für Noten und Texte fasst etwa **5 MB**; ein ganzes Schuljahr für mehrere Klassen bleibt weit darunter. Der Bilderspeicher ist um ein Vielfaches größer.
 
 Fotos aus früheren Fassungen werden beim ersten Start von selbst umgelagert. Du musst nichts tun. **Die Sicherung enthält die Fotos weiterhin.**
 
@@ -126,7 +126,7 @@ Zwei Regeln halten das ehrlich: Es braucht **mindestens drei Eintragungen** in d
 
 ## Die Klassenliste ist alphabetisch
 
-Beim Anlegen und bei jedem weiteren Namen wird sofort einsortiert. Unter *Einstellungen*, Abschnitt **REIHENFOLGE DER KLASSENLISTE**, wählst du zwischen *Alphabetisch* (nach dem Namen, wie er dasteht), *Nach Nachname* (nach dem letzten Wort) und *Wie eingegeben*.
+Beim Anlegen und bei jedem weiteren Namen wird sofort einsortiert. Unter *Einstellungen*, **Klassenliste**, wählst du zwischen *Alphabetisch* (nach dem Namen, wie er dasteht), *Nach Nachname* (nach dem letzten Wort) und *Wie eingegeben*.
 
 Die Noten hängen an der Person, nicht an der Position in der Liste. Umsortieren kostet also nichts.
 
@@ -272,7 +272,7 @@ In der Sammelerfassung gilt das Thema für die ganze Runde. Du kannst es auch na
 
 Die Unterscheidung **Standard AHS** und **Standard** gibt es nur in **Deutsch, Mathematik und Englisch**. In den theoretischen Nebengegenständen (Geografie, Geschichte, Biologie, Physik, …) und in den praktischen (Musik, Bildnerische Erziehung, Werken, Bewegung und Sport) gibt es sie nicht — dort gilt **ein** Schlüssel für alle.
 
-Die App schlägt das beim Anlegen selbst vor: Fächer mit Deutsch, Mathematik oder Englisch im Namen bekommen Niveaus, die Nebenfach-Vorlagen nicht. Ändern kannst du es jederzeit unter *Einstellungen*, Fach auswählen, Abschnitt **NOTENSCHLÜSSEL**, Häkchen **Leistungsniveaus in diesem Fach führen**.
+Die App schlägt das beim Anlegen selbst vor: Fächer mit Deutsch, Mathematik oder Englisch im Namen bekommen Niveaus, die Nebenfach-Vorlagen nicht. Ändern kannst du es jederzeit unter *Einstellungen*, **Fächer**, Fach auswählen, Schalter **Leistungsniveaus**.
 
 Ist es ausgeschaltet:
 
@@ -305,13 +305,13 @@ Am Ende eines Semesters trägst du die Note ein, die du vergibst. Ab dann steht 
 
 **Einzeln:** in der Schüleransicht unter dem Notenschnitt.
 
-Ob beide Semester gleich zählen oder das zweite doppelt, stellst du unter *Einstellungen*, Abschnitt **JAHRESWERT NACH EINEM SEMESTERABSCHLUSS**, ein.
+Ob beide Semester gleich zählen oder das zweite doppelt, stellst du unter *Einstellungen*, **Jahresnote**, ein.
 
 Stellst du die Ansicht auf *Ganzes Jahr*, heißt der Knopf *Jahresnote festlegen*. **Aufheben geht jederzeit**, es wird nichts gelöscht.
 
 ## Eigener Notenschlüssel
 
-*Einstellungen*, Fach auswählen, Abschnitt **EIGENER NOTENSCHLÜSSEL**, Knopf **selbst festlegen**.
+*Einstellungen*, **Fächer**, Fach auswählen, **Notenschlüssel**, Abschnitt **Eigener Notenschlüssel**, Knopf **selbst festlegen**.
 
 Dort stehen vier Zahlen: ab wie viel Prozent es eine 1, eine 2, eine 3 und eine 4 gibt. Alles darunter ist eine 5. Führt das Fach Leistungsniveaus, gibt es die vier Zahlen zweimal, einmal je Niveau.
 
@@ -325,7 +325,7 @@ Mit **Wieder die Vorgabe verwenden** kommst du zum voreingestellten Schlüssel z
 
 ## Welcher Notenschlüssel gilt
 
-*Einstellungen*, Klasse und Fach auswählen, Abschnitt **NOTENSCHLÜSSEL**. Dort steht der Schlüssel als Tabelle zum Nachlesen, Note für Note, mit **beiden Leistungsniveaus nebeneinander**:
+*Einstellungen*, **Fächer**, Fach auswählen, **Notenschlüssel**. Dort steht der Schlüssel als Tabelle zum Nachlesen, Note für Note, mit **beiden Leistungsniveaus nebeneinander**:
 
 | Note | | Standard AHS | Standard |
 |---|---|---|---|
@@ -398,7 +398,7 @@ Weil es diese Einstufungen gibt, sind die früheren Knöpfe *Positiv* und *Negat
 
 ### Wo du das einstellst
 
-*Einstellungen*, Fach auswählen, Abschnitt **Benotet oder nur vermerkt**. Dort stehen **alle** Beurteilungsarten, auch die, die in diesem Fach gerade nicht verwendet werden. Die sind abgeblendet und tragen den Vermerk *nicht in Verwendung* mit einem Knopf *einschalten* daneben.
+*Einstellungen*, **Fächer**, Fach auswählen, **Beurteilungsarten**, Abschnitt **Benotet oder nur vermerkt**. Dort stehen **alle** Beurteilungsarten, auch die, die in diesem Fach gerade nicht verwendet werden. Die sind abgeblendet und tragen den Vermerk *aus* mit einem Knopf *einschalten* daneben.
 
 Das ist wichtig zu wissen, weil der **Kompetenz-Check** nur in der Vorlage *Allgemein* von Haus aus dabei ist. In Mathematik, in allen drei Deutsch-Varianten und in den Nebenfach-Vorlagen musst du ihn erst einschalten, dann erscheinen seine Chips.
 
@@ -424,7 +424,7 @@ Die Kurzzeichen passen sich der Anzahl an: bei zwei Stufen + −, bei drei + ~ �
 
 ### Du entscheidest, was in die Note einfließt
 
-Unter *Einstellungen*, Fach auswählen, Abschnitt **Benotet oder nur vermerkt** steht bei jeder Kategorie zuerst *Note* oder *ohne Note*. Bei *ohne Note* wählst du darunter die **Wirkung auf den Notenschnitt**, drei Möglichkeiten:
+Unter *Einstellungen*, **Fächer**, Fach auswählen, **Beurteilungsarten**, Abschnitt **Benotet oder nur vermerkt** steht bei jeder Kategorie zuerst *Note* oder *ohne Note*. Bei *ohne Note* wählst du darunter die **Wirkung auf den Notenschnitt**, drei Möglichkeiten:
 
 | Wirkung | Was passiert |
 |---|---|
@@ -466,7 +466,7 @@ Auf *eigener Anteil* gestellt, bekommen die Stufen stattdessen feste Werte auf d
 
 Das gilt für **jede** Kategorie, auch für Schularbeit, Diktat oder eine selbst angelegte Beurteilung. Du kannst also jede davon auf *ohne Note* stellen oder umgekehrt eine Einstufung mitzählen lassen. Die Einstellung gilt je Fach getrennt.
 
-Ganz oben in den Einstellungen eines Fachs steht unter **Was in die Note einfließt** immer der aktuelle Stand im Klartext: welche Kategorien zählen, welche als Bonus wirken und mit welcher Obergrenze, und welche nur vermerkt werden.
+In den Einstellungen eines Fachs steht unter **Was zählt**, ausführlicher auf der Seite **Beurteilungsarten**, immer der aktuelle Stand im Klartext: welche Kategorien zählen, welche als Bonus wirken und mit welcher Obergrenze, und welche nur vermerkt werden.
 
 Alle Texte in der App richten sich danach. Es wird nirgends behauptet, etwas werde nicht benotet, wenn du es doch mitzählen lässt.
 
@@ -505,13 +505,13 @@ Ein Hinweis dazu, falls es beim Elternsprechtag Nachfragen gibt: Im Modus *Antei
 
 Die Noten liegen nicht in der Programmdatei, sondern im Speicher des Browsers. Eine neue Fassung einzuspielen heißt deshalb nur: die Datei `index.html` bzw. `Klassenheft.html` austauschen. Die Daten bleiben, wo sie sind, und werden von der neuen Fassung wiedergefunden.
 
-Wichtig ist allein, dass die App am selben Ort bleibt. Ein Wechsel von der Datei auf eine Webadresse ist für den Browser eine andere Umgebung, dort ist zunächst nichts da. In dem Fall am alten Weg auf *Jetzt sichern* tippen und am neuen auf *Sicherung zusammenführen*.
+Wichtig ist allein, dass die App am selben Ort bleibt. Ein Wechsel von der Datei auf eine Webadresse ist für den Browser eine andere Umgebung, dort ist zunächst nichts da. In dem Fall am alten Weg sichern und am neuen auf *Sicherung zusammenführen*.
 
-Zusätzlich legt die App bei jeder neuen Fassungsnummer von selbst eine Sicherheitskopie im Gerät an. Sie steht unter *Einstellungen* ganz unten und lässt sich mit einem Tipp zurückholen.
+Zusätzlich legt die App bei jeder neuen Fassungsnummer von selbst eine Sicherheitskopie im Gerät an. Sie steht unter *Einstellungen*, **Sicherung**, und lässt sich mit einem Tipp zurückholen.
 
 ## Wochensicherung
 
-*Einstellungen*, Knopf **Jetzt sichern**. Es entstehen immer **zwei** Dateien:
+*Einstellungen*, **Sicherung**. Den Knopf **gedrückt halten**, bis der Balken ganz grün ist, knapp zwei Sekunden. Danach die Datendatei ablegen. Erst dann erscheint *Gesichert* mit Häkchen. Ist am Rechner ein Sicherungsordner gewählt, geht das Ablegen von selbst. Es entstehen immer **zwei** Dateien:
 
 | Datei | wofür |
 |---|---|
@@ -534,26 +534,26 @@ Es gibt zwei Wege. Beide gehen ohne Cloud und ohne Internet.
 
 1. Am Rechner `Klassenheft_Uebertragung.command` doppelklicken (unter Windows die `.bat`-Datei). Es öffnet sich ein Fenster mit einer Adresse und einem vierstelligen Zahlencode. **Das Fenster offen lassen.**
 2. Am Handy oder iPad die angezeigte Adresse im Browser eingeben, zum Beispiel `http://192.168.0.31:8787`. Die App öffnet sich dort.
-3. Auf beiden Geräten unter *Einstellungen* den Zahlencode eintippen.
+3. Auf beiden Geräten unter *Einstellungen*, **Handy und Rechner**, den Zahlencode eintippen.
 4. Am Gerät mit den neueren Einträgen auf *Daten hier ablegen* tippen.
 5. Am anderen Gerät auf *Daten holen und zusammenführen* tippen.
 6. Fertig. Das Fenster am Rechner kann geschlossen werden, damit ist auch die Ablage gelöscht.
 
-Beide Geräte müssen im selben WLAN sein. Der Abschnitt *Direktübertragung im WLAN* erscheint in den Einstellungen nur, wenn das Programm gerade läuft.
+Beide Geräte müssen im selben WLAN sein. Der Abschnitt *Direktübertragung im WLAN* erscheint unter **Handy und Rechner** nur, wenn das Programm gerade läuft.
 
 Falls beim ersten Doppelklick am Mac eine Warnung kommt: einmal mit der rechten Maustaste auf die Datei klicken und *Öffnen* wählen. Fehlt Python, sagt das Fenster, wie es nachinstalliert wird.
 
 ### Weg 2: über die Sicherungsdatei
 
-1. Am Gerät mit den neueren Einträgen auf *Jetzt sichern* tippen.
+1. Am Gerät mit den neueren Einträgen unter *Einstellungen*, **Sicherung**, den Knopf gedrückt halten.
 2. Die JSON-Datei auf das andere Gerät bringen, per AirDrop, Netzwerkfreigabe, Kabel oder Mail.
-3. Dort unter *Einstellungen* auf *Sicherung zusammenführen* tippen und die Datei wählen.
+3. Dort unter *Einstellungen*, **Handy und Rechner**, auf *Sicherung zusammenführen* tippen und die Datei wählen.
 
 ### Einstellungen festschreiben
 
 Beim Zusammenführen galt bisher immer der neuere Stand der Einstellungen, also Gewichtung, Beurteilungsarten, Notenschlüssel und Leistungsniveaus. Wer die Bewertung fertig eingerichtet hat, will das nicht mehr: dann soll ein Zusammenführen nur noch Noten bringen.
 
-Dafür gibt es unter *Einstellungen* den Abschnitt **Einstellungen festschreiben** mit dem Knopf *Alle Einstellungen festschreiben*. Je Fach steht derselbe Knopf oben in den Fach-Einstellungen.
+Dafür gibt es unter *Einstellungen* die Seite **Festschreiben** mit einem Schalter je Fach und dem Knopf *Alle festschreiben*. Derselbe Schalter steht auch in den Einstellungen des Fachs.
 
 Festgeschrieben heißt:
 
@@ -586,7 +586,7 @@ Unter *Statistik* ein Fach wählen. Dort gibt es *Klassenübersicht drucken* und
 
 **Das Blatt zeigt das Fach, aus dem du druckst.** Druckst du in 2a Mathematik, steht Mathematik darauf und sonst nichts. Bis Version 17.9.2 standen immer alle Fächer der Klasse darauf, auch Bewegung und Sport mit seinem eigenen Bewertungsschema. Brauchst du doch ein Blatt über alle Fächer einer Klasse, etwa weil du dieselbe Klasse in zwei Fächern hast, gibt es dafür in der Statistik den Knopf *Einzelblätter über alle Fächer der Klasse*. Ein einzelnes Blatt gibt es auch direkt bei der Schüler:in über *Elternsprechtag-Blatt*. Im Druckdialog lässt sich das Blatt als PDF sichern und den Eltern mitgeben.
 
-Damit im Kopf des Blattes der richtige Name steht, unter *Einstellungen* einmal *Lehrkraft* und *Schuljahr* eintragen.
+Damit im Kopf des Blattes der richtige Name steht, unter *Einstellungen* ganz oben auf den Namen tippen und einmal *Lehrkraft* und *Schuljahr* eintragen.
 
 ## Datenschutz
 

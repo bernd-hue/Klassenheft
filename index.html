@@ -914,6 +914,192 @@
   .dv-papier .pr-page{page-break-after:auto; border-bottom:2px dashed #C8CCD2; padding-bottom:10mm; margin-bottom:10mm;}
   .dv-papier .pr-page:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
   .dv-fehler{background:#FBEAEA; border:1px solid #B3241C; color:#8E1C16; padding:12px; border-radius:10px; font-size:14px; white-space:pre-wrap;}
+
+  /* ==========================================================================
+     EINSTELLUNGEN MIT UNTERMENÜS UND LEBENDIGE KNÖPFE (seit 17.20)
+     Drei Bereiche mit je einer Farbe: Bewertung, Daten, Dieses Gerät. Die
+     Farbe ist nie der einzige Träger, der Bereich steht immer als Wort dabei.
+     Zuerst die schlichte Fassung für Amtlich-klar, darunter die runde.
+     ========================================================================== */
+  .s-welt{ --g:#FFFFFF; --gt:#FFFFFF; --gh:#000000; --s-tinte:#000000; --s-leise:#333333; --s-linie:#000000; --s-rand:1.5px solid #000000; --s-rund:0; padding:14px 16px 20px; color:var(--s-tinte); }
+  .s-welt button.s-zeile, .s-welt button.s-zurueck, .s-welt button.s-person, .s-welt .s-seg button, .s-welt button.s-schalter{
+    font-family:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .s-titel{ margin:6px 6px 14px; font-size:30px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
+  .s-gruppe{ margin:16px 8px 7px; font-size:13px; font-weight:700; color:var(--gh); }
+  .s-karte{ background:var(--gt); border:var(--s-rand); border-radius:var(--s-rund); overflow:hidden; }
+  .s-block{ margin-top:18px; }
+  .s-block > .s-gruppe{ margin-top:0; color:var(--s-leise); }
+  .s-fuss{ margin:8px 8px 0; font-size:13px; line-height:1.45; color:var(--s-leise); }
+  .s-mehr{ margin:4px 8px 0; font-size:13px; line-height:1.5; color:var(--s-leise); }
+  .s-mehr summary{ cursor:pointer; display:inline-flex; align-items:center; min-height:36px; font-weight:600; color:var(--gh); }
+  .s-mehr summary::-webkit-details-marker{ display:none; }
+  .s-mehr summary::after{ content:" +"; white-space:pre; } .s-mehr[open] summary::after{ content:" −"; }
+  .s-teil{ border-top:1px solid var(--s-linie); } .s-teil:first-child{ border-top:none; }
+  .s-innen{ padding:12px; }
+  .s-innen > button, .s-innen > .halten{ width:100%; box-sizing:border-box; margin:0; }
+  .s-symbol{ flex:none; width:34px; height:34px; box-sizing:border-box; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--g); color:#1E3140; border:1.5px solid #000000; }
+  .s-symbol svg{ width:20px; height:20px; }
+  .s-symbol.gross{ width:54px; height:54px; } .s-symbol.gross svg{ width:30px; height:30px; }
+  .s-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .s-name{ font-size:16px; font-weight:500; overflow-wrap:anywhere; } .s-sub{ font-size:13px; line-height:1.35; color:var(--s-leise); }
+  .s-wert{ flex:0 1 auto; max-width:52%; font-size:14px; text-align:right; color:var(--gh); overflow-wrap:anywhere; }
+  .s-wert.warn{ font-weight:700; }
+  .s-pfeil{ flex:none; width:9px; height:15px; color:var(--gh); transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .s-kopf{ display:flex; align-items:center; gap:14px; }
+  .s-kopf .s-kopfname{ font-size:24px; font-weight:700; letter-spacing:-0.02em; line-height:1.15; margin:0; overflow-wrap:anywhere; }
+  .s-kopf .s-pfad{ font-size:13px; font-weight:600; color:var(--gh); }
+  .s-welt button.s-zurueck{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px 0 12px; font-size:16px; font-weight:600; }
+  .s-zurueck svg{ width:18px; height:16px; color:var(--gh); }
+  .s-welt button.s-zeile, .s-welt div.s-zeile{ width:100%; box-sizing:border-box; min-height:50px; padding:7px 16px; display:flex; align-items:center; gap:12px; border:none; border-radius:0; background:none; box-shadow:none; color:inherit; font-size:16px; font-weight:400; margin:0; }
+  .s-welt button.s-zeile.mit-symbol{ padding-left:10px; }
+  .s-welt button.s-person{ width:100%; box-sizing:border-box; min-height:66px; padding:9px 16px 9px 10px; display:flex; align-items:center; gap:14px; font-size:16px; font-weight:400; }
+  .s-bild{ flex:none; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#F5EFE2; color:#1E3140; font-size:16px; font-weight:700; }
+  .s-punkt{ flex:none; width:28px; height:28px; box-sizing:border-box; border-radius:50%; border:2px solid var(--s-tinte); display:flex; align-items:center; justify-content:center; }
+  .s-punkt svg{ width:18px; height:18px; color:#FFFFFF; transform:scale(0); } .s-punkt.an{ background:#000000; } .s-punkt.an svg{ transform:none; }
+  .s-bahn{ flex:none; position:relative; width:58px; height:34px; box-sizing:border-box; border-radius:17px; border:1.5px solid #000000; background:#FFFFFF; }
+  .s-bahn i{ position:absolute; left:1.5px; top:1.5px; width:28px; height:28px; border-radius:50%; background:#000000; color:#FFFFFF; display:flex; align-items:center; justify-content:center; }
+  .s-bahn svg{ width:18px; height:18px; transform:scale(0); } .s-bahn.an i{ transform:translateX(24px); } .s-bahn.an svg{ transform:none; }
+  .s-seg{ position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); padding:4px; border:1.5px solid #000000; }
+  .s-seg .s-daumen{ position:absolute; left:4px; top:4px; bottom:4px; width:calc((100% - 8px) / var(--n)); background:#000000; transform:translateX(calc(var(--i) * 100%)); }
+  .s-welt .s-seg button{ position:relative; min-height:44px; min-width:0; padding:0 4px; border:none; border-radius:0; background:none; box-shadow:none; color:inherit; font-size:14px; font-weight:600; text-align:center; }
+  .s-welt .s-seg button[aria-pressed=true]{ color:#FFFFFF; }
+  .s-welt .s-feld{ display:flex; align-items:center; gap:12px; min-height:52px; padding:0 16px; font-size:16px; font-weight:500; }
+  .s-welt .s-feld input[type=text]{ flex:1; min-width:0; margin:0; height:44px; border:none; background:none; box-shadow:none; text-align:right; font-size:16px; color:inherit; }
+  .s-welt .s-karte .slider-row{ margin:0; border:none; background:none; }
+  .s-balken{ height:10px; border-radius:5px; overflow:hidden; background:rgba(128,140,150,0.3); } .s-balken span{ display:block; height:100%; border-radius:5px; background:#7FA9D6; }
+  .s-kopfleiste{ margin-top:10px; }
+
+  /* Sichern durch Halten */
+  .halten{ position:relative; display:block; width:100%; height:64px; box-sizing:border-box; overflow:hidden; padding:0; border:2px solid #000000; background:#FFFFFF; color:#000000; font-family:inherit; font-size:17px; font-weight:700; cursor:pointer;
+    touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  .halten span{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 12px; text-align:center; line-height:1.2; pointer-events:none; }
+  .halten .hf{ color:#1E3140; background:#A9CDA4; clip-path:inset(0 100% 0 0); transition:clip-path .35s linear; }
+  .halten.an .hf{ clip-path:inset(0 0 0 0); transition:clip-path var(--haltezeit, 1800ms) linear; }
+  .halten.da .hf{ clip-path:inset(0 0 0 0); transition:none; }
+
+  /* Kurze Bestätigung nach dem Speichern */
+  #meldung{ position:fixed; left:50%; bottom:calc(120px + env(safe-area-inset-bottom, 0px)); z-index:90; transform:translate(-50%, 16px); opacity:0; pointer-events:none;
+    padding:12px 22px; border-radius:26px; background:#A9CDA4; color:#1E3140; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size:16px; font-weight:700; white-space:nowrap; box-shadow:0 14px 28px -12px rgba(8,18,26,0.7); }
+  #meldung.zeigen{ animation:meldung 1.6s ease-out; }
+  @keyframes meldung{ 0%{ opacity:0; transform:translate(-50%,16px) scale(.9);} 14%{ opacity:1; transform:translate(-50%,0) scale(1.04);} 24%,78%{ opacity:1; transform:translate(-50%,0) scale(1);} 100%{ opacity:0; transform:translate(-50%,6px);} }
+  @media print{ #meldung{ display:none !important; } }
+
+  /* Unsichtbarer Schalter unter dem Finger: nur er löst am iPhone den Tick aus */
+  .tick{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0.01; cursor:pointer; }
+  button:disabled .tick{ pointer-events:none; }
+
+  /* Rund und lebendig, für Freundlich und die Tafel-Leiste */
+  body.stil-freundlich .s-welt{ --g:#A9CDA4; --s-tinte:var(--tinte); --s-leise:var(--tinte2); --s-linie:var(--linie); --s-rand:1px solid var(--kante); --s-rund:26px; }
+  body.stil-freundlich .g-bew{ --g:#A9CDA4; --gt:rgba(232,244,230,0.86); --gh:#2C6131; }
+  body.stil-freundlich .g-dat{ --g:#A9C4E6; --gt:rgba(230,238,250,0.86); --gh:#24538A; }
+  body.stil-freundlich .g-ger{ --g:#E8A98B; --gt:rgba(252,238,231,0.88); --gh:#8F431F; }
+  body.farbe-dunkel .g-bew{ --gt:rgba(188,222,183,0.13); --gh:#CFE3CB; }
+  body.farbe-dunkel .g-dat{ --gt:rgba(182,208,242,0.13); --gh:#CDDDF2; }
+  body.farbe-dunkel .g-ger{ --gt:rgba(240,190,165,0.13); --gh:#F2CDBB; }
+  body.stil-freundlich .s-symbol, body.stil-freundlich .s-bild{ border:none; box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 4px 10px -6px rgba(8,18,26,0.6); }
+  body.stil-freundlich #frame .s-welt button.s-zeile{ border:none; border-radius:0; background:none; box-shadow:none; color:var(--s-tinte); font-size:16px; padding:7px 16px; transition:background-color .25s; }
+  body.stil-freundlich #frame .s-welt button.s-zeile.mit-symbol{ padding-left:10px; }
+  body.stil-freundlich #frame .s-welt button.s-zeile:active{ transform:none; background:rgba(128,150,165,0.24); }
+  body.stil-freundlich #frame .s-welt button.s-zeile[aria-current]{ background:rgba(128,150,165,0.30); }
+  body.stil-freundlich .s-zeile:active .s-pfeil{ transform:translateX(5px); }
+  body.stil-freundlich #frame .s-welt button.s-person{ border-radius:33px; padding:9px 16px 9px 10px; font-size:16px; }
+  body.stil-freundlich #frame .s-welt button.s-zurueck{ border-radius:22px; padding:0 18px 0 13px; font-size:16px; font-weight:600; }
+  body.stil-freundlich #frame .s-welt .header.s-kopfleiste{ padding:12px 4px; margin:8px 0 0; border-radius:0; border:none; box-shadow:none; }
+  body.stil-tafel #frame .s-welt .header.s-kopfleiste::before{ -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image:linear-gradient(to bottom, #000 calc(100% - 24px), transparent); inset:0 -10px -14px; }
+  body.stil-freundlich .s-punkt{ border-color:var(--tinte2); transition:background-color .25s; } body.stil-freundlich .s-punkt.an{ background:#A9CDA4; border-color:#A9CDA4; } body.stil-freundlich .s-punkt svg{ color:#1E3140; }
+  body.stil-freundlich .s-bahn{ border:1px solid var(--linie-fest); background:rgba(90,110,125,0.28); } body.farbe-dunkel .s-bahn{ background:rgba(14,28,38,0.4); }
+  body.stil-freundlich .s-bahn.an{ background:#6F9F69; } body.stil-freundlich .s-bahn i{ left:2px; top:2px; background:#F9F6EE; color:#3E6B3B; box-shadow:0 3px 8px rgba(8,18,26,0.45); }
+  body.stil-freundlich .s-seg{ border:none; border-radius:26px; background:rgba(60,80,95,0.14); } body.farbe-dunkel .s-seg{ background:rgba(14,28,38,0.32); }
+  body.stil-freundlich .s-seg .s-daumen{ border-radius:22px; background:linear-gradient(180deg,#C0DCBB,#A0C69B); box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 12px -6px rgba(8,18,26,0.7); }
+  body.farbe-terrakotta .s-seg .s-daumen{ background:linear-gradient(180deg,#F1C2AC,#E3A182); }
+  body.farbe-terrakotta .s-punkt.an{ background:#E8A98B; border-color:#E8A98B; }
+  body.stil-freundlich #frame .s-welt .s-seg button{ border:none; background:none; box-shadow:none; border-radius:22px; padding:0 4px; font-size:14px; color:inherit; }
+  body.stil-freundlich #frame .s-welt .s-seg button[aria-pressed=true]{ color:#1E3140; }
+  body.stil-freundlich #frame .s-welt .s-feld input[type=text]{ border:none; background:none; box-shadow:none; padding:0; border-radius:8px; }
+  body.stil-freundlich #frame .s-welt .slider-row{ margin:0 !important; border-radius:0 !important; background:none; box-shadow:none !important; border-bottom:1px solid var(--linie) !important; }
+  body.stil-freundlich #frame .s-welt .slider-row:last-child{ border-bottom:none !important; }
+  body.stil-freundlich #frame .s-welt .comp-item{ margin:0 !important; border-radius:0 !important; background:none; box-shadow:none !important; }
+  body.stil-freundlich #frame .s-welt .s-karte .chips{ padding:12px 14px; }
+
+  /* Knöpfe in der ganzen App: rund, federnd, mit Lichtstreifen */
+  body.stil-freundlich #frame button:not(.kachel):not(.tabbtn):not(.s-zeile):not(.s-zurueck):not(.s-person):not(.ghost){ border-radius:26px; }
+  body.stil-freundlich #frame button{ transition:transform .4s cubic-bezier(.34,1.56,.64,1), background-color .25s ease, box-shadow .2s ease; }
+  body.stil-freundlich #frame button:not(.s-zeile):not(:disabled):active{ transform:scale(0.955); }
+  body.stil-freundlich #frame button:is(.gross, [type=submit]):not(.red):not(.green){ position:relative; overflow:hidden; min-height:52px; }
+  body.stil-freundlich #frame button:is(.gross, [type=submit]):not(.red):not(.green)::after{ content:""; position:absolute; inset:0; pointer-events:none; transform:translateX(-110%);
+    background:linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.5) 50%, transparent 65%); }
+  body.stil-freundlich #frame button:is(.gross, [type=submit]):not(.red):not(.green):active::after{ animation:s-glanz .7s ease-out; }
+  body.farbe-dunkel #frame button[type=submit]:not(.red):not(.green), body.farbe-dunkel #frame button.gross:not(.red):not(.green){
+    border:none; color:var(--akzent-text); background:linear-gradient(180deg,#C6E0C1,#9CC397); box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 12px 22px -12px rgba(8,18,26,0.75); }
+  body.farbe-dunkel.farbe-terrakotta #frame button[type=submit]:not(.red):not(.green), body.farbe-dunkel.farbe-terrakotta #frame button.gross:not(.red):not(.green){ background:linear-gradient(180deg,#F3C9B5,#E3A182); }
+  body.stil-freundlich #frame :is(.chip, .stufe-btn, .fehlt-btn, .grade-tile, .schnell-tile, .schnell-stufe, .row){ transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease; }
+  body.stil-freundlich #frame :is(.chip, .stufe-btn, .fehlt-btn, .grade-tile, .schnell-tile, .schnell-stufe):active{ transform:scale(0.93); }
+  body.stil-freundlich #frame .chip{ border-radius:22px; }
+  body.stil-freundlich #frame .row, body.stil-freundlich #frame .stats, body.stil-freundlich #frame .zuletzt, body.stil-freundlich #frame .chart, body.stil-freundlich #frame .banner, body.stil-freundlich #frame button.kachel{ border-radius:26px; }
+  body.stil-freundlich #frame :is(.stufe-btn, .fehlt-btn){ border-radius:26px; position:relative; }
+  body.stil-freundlich #frame .grade-tile{ border-radius:50%; aspect-ratio:1; height:auto; max-width:76px; justify-self:center; margin:0 auto; }
+  body.stil-freundlich #frame .schnell-tile{ border-radius:50%; }
+  body.stil-freundlich #frame .schnell-stufe{ border-radius:17px; }
+  body.stil-freundlich #frame .kachel-marke{ border-radius:22px; }
+  body.stil-freundlich #frame :is(input[type=text], input[type=number], input[type=date], select){ border-radius:18px; }
+  body.stil-freundlich #frame input.schnell-punkte{ border-radius:14px; }
+  body.stil-freundlich #frame .halten{ border:none; border-radius:32px; padding:0; font-size:17px; color:var(--tinte); background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.7)); box-shadow:inset 0 0 0 1px var(--linie-fest), 0 10px 20px -12px rgba(8,18,26,0.6); }
+  body.farbe-dunkel #frame .halten{ background:linear-gradient(180deg, rgba(255,255,255,0.24), rgba(255,255,255,0.09)); }
+  body.stil-freundlich .halten .hf{ background:linear-gradient(180deg,#C6E0C1,#93BF8D); }
+  body.stil-freundlich #frame .halten.an{ transform:scale(.965); } body.stil-freundlich .halten.an span{ animation:s-zittern .16s linear infinite; }
+  body.stil-freundlich .halten.da{ animation:s-puls .7s ease-out; }
+  .banner .halten{ margin:8px 0 6px; }
+  @keyframes s-glanz{ to{ transform:translateX(110%); } }
+  @keyframes s-zittern{ 25%{ transform:translateX(.7px); } 75%{ transform:translateX(-.7px); } }
+  @keyframes s-puls{ 0%{ transform:scale(.965); } 45%{ transform:scale(1.03); } 100%{ transform:none; } }
+  @keyframes s-vor{ from{ transform:translateX(56px); opacity:.2; } } @keyframes s-zur{ from{ transform:translateX(-40px); opacity:.2; } }
+  @keyframes s-rutsch{ from{ transform:translateX(calc(var(--von) * 100%)); } }
+  @keyframes s-hin{ from{ transform:translateX(0); } } @keyframes s-her{ from{ transform:translateX(24px); } }
+  @keyframes s-haken{ from{ transform:scale(0); } }
+  body.stil-freundlich .s-vor{ animation:s-vor .38s cubic-bezier(.22,1,.36,1); } body.stil-freundlich .s-zur{ animation:s-zur .38s cubic-bezier(.22,1,.36,1); }
+  body.stil-freundlich .s-seg.frisch .s-daumen{ animation:s-rutsch .5s cubic-bezier(.34,1.45,.64,1); }
+  body.stil-freundlich .s-bahn.frisch.an i{ animation:s-hin .45s cubic-bezier(.34,1.5,.64,1); } body.stil-freundlich .s-bahn.frisch:not(.an) i{ animation:s-her .45s cubic-bezier(.34,1.5,.64,1); }
+  body.stil-freundlich .s-punkt.frisch.an svg{ animation:s-haken .4s cubic-bezier(.34,1.7,.64,1); }
+
+  /* Breiter Bildschirm: Menü links, Inhalt rechts. Darunter immer nur eines. */
+  body.stil-tafel .s-zwei.offen > .s-links, body.stil-tafel .s-zwei:not(.offen) > .s-rechts{ display:none; }
+  @media (min-width:1080px){
+    body.stil-tafel #content:has(.s-zwei){ max-width:1160px; }
+    body.stil-tafel .s-zwei{ display:grid; grid-template-columns:minmax(330px, 400px) minmax(0, 1fr); gap:36px; align-items:start; }
+    body.stil-tafel .s-zwei.offen > .s-links, body.stil-tafel .s-zwei:not(.offen) > .s-rechts{ display:block; }
+    body.stil-tafel .s-zwei > .s-rechts{ max-width:640px; }
+    body.stil-tafel .s-zwei .s-zurueck.nur-schmal{ display:none !important; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    #frame *, #frame *::after, #meldung.zeigen{ animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    #meldung.zeigen{ animation:meldung-ruhig 1.6s linear !important; }
+    @keyframes meldung-ruhig{ 0%,90%{ opacity:1; transform:translate(-50%,0);} 100%{ opacity:0; } }
+  }
+  /* Feinschliff */
+  body.stil-freundlich #frame .s-welt .header.s-kopfleiste::before{ opacity:0; transition:opacity .2s; }
+  body.stil-freundlich.gescrollt #frame .s-welt .header.s-kopfleiste::before{ opacity:1; }
+  body.stil-freundlich:not(.stil-tafel) #frame .s-welt .header.s-kopfleiste{ margin:8px -16px 0; padding:12px 20px; }
+  .s-roh > :first-child{ margin-top:0; } .s-roh{ padding:4px 0; }
+  .s-roh .chips{ border:none !important; }
+  .s-welt a{ color:var(--gh); }
+  .s-welt [style*="solid #E4E2DC"]{ border-bottom-color:var(--s-linie) !important; }
+  body.stil-freundlich #frame .s-welt [style*="solid #000"]{ border-color:var(--linie) !important; }
+  body.stil-freundlich #frame .s-roh button.ghost{ min-height:40px; padding:4px 10px; font-size:14px; }
+  body.stil-freundlich #frame .s-roh > div[style*="flex-wrap"]{ min-height:44px; }
+  body.stil-freundlich #frame input[type=checkbox]:not(.tick){ width:22px; height:22px; accent-color:#6F9F69; flex:none; }
+  body.farbe-dunkel #frame .catdot{ box-shadow:0 0 0 1.5px rgba(245,239,226,0.55); }
+  body.stil-freundlich #frame .stats .stat:last-child{ border-right:none !important; }
+  body.stil-tafel #frame button.tabbtn{ border-radius:26px; }
+  /* Regler: gefüllte Bahn und großer runder Knopf, gut mit dem Finger zu treffen */
+  body.stil-freundlich #frame input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:8px; margin:14px 0 10px; border:none; border-radius:4px;
+    background:linear-gradient(90deg, #8DB987 var(--p, 0%), rgba(60,80,95,0.22) var(--p, 0%)); }
+  body.farbe-dunkel #frame input[type=range]{ background:linear-gradient(90deg, var(--akzent) var(--p, 0%), rgba(14,28,38,0.42) var(--p, 0%)); }
+  body.stil-freundlich #frame input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:30px; height:30px; border:none; border-radius:50%; background:#F9F6EE; box-shadow:0 0 0 1px rgba(16,24,32,0.08), 0 4px 10px rgba(8,18,26,0.45); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+  body.stil-freundlich #frame input[type=range]::-moz-range-thumb{ width:30px; height:30px; border:none; border-radius:50%; background:#F9F6EE; box-shadow:0 4px 10px rgba(8,18,26,0.45); }
+  body.stil-freundlich #frame input[type=range]:active::-webkit-slider-thumb{ transform:scale(1.18); }
+  body.stil-freundlich #frame input[type=range]:focus-visible{ outline:3px solid var(--akzent, #1F4E8C); outline-offset:8px; }
+  /* Beim Hereingleiten darf nichts seitlich überstehen. clip statt hidden, damit die Überschrift haften bleibt. */
+  .s-zwei{ overflow-x:clip; }
 </style>
 <style id="blattStil">
   /* Aussehen der gedruckten Blätter. Eigenes Element, damit dieselben Regeln
@@ -983,7 +1169,7 @@
    ausführliche Anleitung dazu liegt als Bastelanleitung.md daneben.
 
    Drei Regeln, dann kann nichts passieren:
-   1. Vorher in der App auf "Jetzt sichern" tippen.
+   1. Vorher in der App unter Einstellungen, Sicherung, sichern.
    2. Immer nur den Text zwischen den Anführungszeichen ändern, nie die
       Schlüsselwörter davor. Aus  schularbeit: "Schularbeit"  darf
       schularbeit: "Schularbeit neu"  werden, aber niemals
@@ -999,7 +1185,7 @@
 
 /* Die Fassung. Bitte hochzählen, wenn du etwas geändert hast. Die App legt
    dann beim nächsten Start von selbst eine Sicherheitskopie an. */
-const APP_FASSUNG = "17.19";
+const APP_FASSUNG = "17.20";
 
 /* ---------- AUSGABE ----------
    Dieselbe App gibt es in zwei Ausgaben aus derselben Datei. Zwei getrennte
@@ -1227,6 +1413,202 @@ const NIVEAU_LABELS = { ahs: "Standard AHS", standard: "Standard" };
    AB HIER BEGINNT DIE TECHNIK
    Ab dieser Zeile besser nichts mehr ändern, außer du weißt, was du tust.
    ========================================================================== */
+
+/* ---------- SPÜRBARE RÜCKMELDUNG (seit 17.20) ----------
+   Android vibriert über navigator.vibrate. Am iPhone gibt es das nicht. Dort
+   tickt nur ein echter Schalter, den der Finger selbst trifft; deshalb liegt
+   über den Speichern-Knöpfen unsichtbar so ein Schalter und gibt den Tipp an
+   den Knopf weiter. Gemeldet wird nur, was wirklich gespeichert wurde: der
+   Zähler steigt ausschließlich in save(), und zwar erst nach dem Schreiben. */
+let speicherZaehler = 0;
+let letzteSpuer = 0;
+
+function spueren(muster){
+  try{ if(typeof navigator.vibrate === "function") navigator.vibrate(muster); }catch(e){}
+}
+function meldungZeigen(text){
+  let el = document.getElementById("meldung");
+  if(!el){
+    el = document.createElement("div");
+    el.id = "meldung";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = "✓ " + text;
+  el.classList.remove("zeigen");
+  void el.offsetWidth;
+  el.classList.add("zeigen");
+}
+/* Text: erscheint kurz am Bildschirm. Leer: nur spürbar, damit beim Bewerten
+   der ganzen Klasse nicht bei jedem Tipp etwas aufblitzt. */
+const SPUER_WEGE = {
+  createNote: "Eingetragen", createStufe: "Eingetragen", createFehlt: "Eingetragen", createEntry: "Eingetragen",
+  createSubject: "Angelegt", createStudent: "Angelegt", addCustomCat: "Angelegt", addCompetency: "Angelegt",
+  abschlussFragen: "Festgelegt", abschlussVorschlaegeUebernehmen: "Übernommen", alleFestschreiben: "Gespeichert",
+  krNachtragen: "Eingetragen", datumAendern: "Geändert", nameAendern: "Geändert",
+  schnellNote: "", schnellStufe: "", schnellFehlt: "", schnellPunkte: "", schnellAlleNote: "", schnellAlleStufe: "", abschlussKlasseSetzen: ""
+};
+Object.keys(SPUER_WEGE).forEach(name => {
+  const urspruenglich = window[name];
+  if(typeof urspruenglich !== "function") return;
+  window[name] = function(){
+    const vorher = speicherZaehler;
+    const ergebnis = urspruenglich.apply(this, arguments);
+    if(speicherZaehler !== vorher && Date.now() - letzteSpuer > 120){
+      letzteSpuer = Date.now();
+      spueren(SPUER_WEGE[name] ? [20, 40, 30] : 15);
+      if(SPUER_WEGE[name]) meldungZeigen(SPUER_WEGE[name]);
+    }
+    return ergebnis;
+  };
+});
+
+/* Füllt die Bahn der Schieberegler bis zum Knopf */
+function reglerFuellen(el){
+  const min = parseFloat(el.min) || 0, max = parseFloat(el.max);
+  const spanne = (isNaN(max) ? 100 : max) - min;
+  el.style.setProperty("--p", (spanne ? Math.max(0, Math.min(100, (parseFloat(el.value) - min) / spanne * 100)) : 0) + "%");
+}
+document.addEventListener("input", function(ev){
+  if(ev.target && ev.target.type === "range") reglerFuellen(ev.target);
+}, true);
+/* Die Überschrift bekommt ihren Glasgrund erst, wenn etwas darunter durchläuft */
+window.addEventListener("scroll", function(){
+  document.body.classList.toggle("gescrollt", (window.scrollY || 0) > 44);
+}, { passive: true });
+
+function tickMoeglich(){
+  try{ return istIOS() && "switch" in HTMLInputElement.prototype; }catch(e){ return false; }
+}
+function tickAuflegen(){
+  if(!tickMoeglich()) return;
+  document.querySelectorAll("#content button[type=submit], #content .stufe-btn, #content .fehlt-btn").forEach(ziel => {
+    if(ziel.querySelector(".tick")) return;
+    const t = document.createElement("input");
+    t.type = "checkbox";
+    t.setAttribute("switch", "");
+    t.className = "tick";
+    t.tabIndex = -1;
+    t.setAttribute("aria-hidden", "true");
+    let x = 0, y = 0, gewischt = false;
+    t.addEventListener("touchstart", ev => { const p = ev.touches[0]; x = p.clientX; y = p.clientY; gewischt = false; }, { passive: true });
+    const pruefen = ev => { const p = ev.changedTouches[0]; if(p && Math.abs(p.clientX - x) + Math.abs(p.clientY - y) > 14) gewischt = true; };
+    t.addEventListener("touchmove", pruefen, { passive: true });
+    t.addEventListener("touchend", pruefen, { passive: true });
+    t.addEventListener("click", ev => {
+      ev.stopPropagation();
+      /* Wer über den Knopf wischt, will scrollen und nicht speichern. */
+      if(gewischt || ziel.disabled) return;
+      ziel.click();
+    });
+    if(getComputedStyle(ziel).position === "static") ziel.style.position = "relative";
+    ziel.appendChild(t);
+  });
+}
+
+/* ---------- SICHERN DURCH HALTEN (seit 17.20) ----------
+   Der Balken füllt sich, solange der Finger liegen bleibt. Erst wenn er voll
+   ist, wird gesichert. Grün mit Häkchen gibt es nur, wenn die Datendatei
+   wirklich abgelegt wurde. */
+const HALTEZEIT = 1800;
+let haltenLauf = null;      /* laufendes Halten */
+let haltenStand = "";       /* "da" kurz nach einer geglückten Sicherung */
+let haltenUhr = null;
+let renderNachher = false;   /* ein aufgeschobener Neuaufbau */
+
+function halteText(){
+  if(haltenStand === "da") return "✓ Gesichert";
+  if(sicherungBereit && !sicherungBereit.jsonGeholt) return "Fertig, jetzt unten ablegen";
+  return "Zum Sichern gedrückt halten";
+}
+function halteKnopf(){
+  const t = halteText();
+  return `<button type="button" class="halten${haltenStand === "da" ? " da" : ""}" style="--haltezeit:${HALTEZEIT}ms;" aria-label="${t}"><span class="ht">${t}</span><span class="hf" aria-hidden="true">${t}</span></button>`;
+}
+function halteSchrift(knopf, text){
+  knopf.querySelectorAll("span").forEach(el => { el.textContent = text; });
+}
+function haltenStart(knopf, ohneFinger){
+  if(haltenLauf || haltenStand === "da") return;
+  clearTimeout(haltenUhr);
+  knopf.classList.add("an");
+  halteSchrift(knopf, ohneFinger ? "Wird gesichert …" : "Weiter halten …");
+  spueren(10);
+  const uhren = [1, 2, 3].map(i => setTimeout(() => spueren(8), HALTEZEIT * i / 4));
+  uhren.push(setTimeout(haltenVoll, HALTEZEIT));
+  haltenLauf = { knopf: knopf, uhren: uhren };
+}
+function haltenStop(){
+  if(!haltenLauf) return;
+  const knopf = haltenLauf.knopf;
+  haltenLauf.uhren.forEach(clearTimeout);
+  haltenLauf = null;
+  knopf.classList.remove("an");
+  halteSchrift(knopf, "Zu kurz, bitte länger halten");
+  renderNachholen(1800);
+  haltenUhr = setTimeout(() => { if(!haltenLauf && document.body.contains(knopf)) halteSchrift(knopf, halteText()); }, 1800);
+}
+function renderNachholen(ms){
+  if(!renderNachher) return;
+  renderNachher = false;
+  setTimeout(render, ms || 0);
+}
+async function haltenVoll(){
+  const knopf = haltenLauf ? haltenLauf.knopf : null;
+  haltenLauf = null;
+  try{
+    await sicherungErstellen();
+  }catch(e){
+    alert("Die Sicherung konnte nicht erstellt werden.\n\n" + (e && e.message ? e.message : e));
+  }
+  /* Ist die Ansicht dieselbe geblieben (etwa weil Fotos noch laden), muss der
+     Knopf wieder in den Ausgangszustand. */
+  if(knopf && document.body.contains(knopf) && haltenStand !== "da"){
+    knopf.classList.remove("an");
+    halteSchrift(knopf, halteText());
+  }
+  renderNachholen();
+}
+/* Die Datendatei liegt am Ziel. Erst jetzt gilt der Stand als gesichert. */
+function sicherungGeglueckt(){
+  state.settings.lastBackup = new Date().toISOString();
+  save();
+  haltenStand = "da";
+  spueren([25, 50, 45]);
+  clearTimeout(haltenUhr);
+  haltenUhr = setTimeout(() => { haltenStand = ""; if(!haltenLauf) document.querySelectorAll(".halten").forEach(k => { k.classList.remove("da"); halteSchrift(k, halteText()); }); }, 2600);
+}
+document.addEventListener("pointerdown", function(ev){
+  const k = ev.target && ev.target.closest ? ev.target.closest(".halten") : null;
+  if(k && (ev.button === 0 || ev.button === undefined)) haltenStart(k);
+});
+["pointerup", "pointercancel"].forEach(art => document.addEventListener(art, haltenStop));
+document.addEventListener("pointermove", function(ev){
+  if(!haltenLauf) return;
+  const r = haltenLauf.knopf.getBoundingClientRect();
+  if(ev.clientX < r.left - 12 || ev.clientX > r.right + 12 || ev.clientY < r.top - 24 || ev.clientY > r.bottom + 24) haltenStop();
+});
+/* Verhindert Lupe, Markierung und Kontextmenü beim langen Drücken. */
+document.addEventListener("touchstart", function(ev){
+  if(ev.target && ev.target.closest && ev.target.closest(".halten")) ev.preventDefault();
+}, { passive: false });
+document.addEventListener("contextmenu", function(ev){
+  if(ev.target && ev.target.closest && ev.target.closest(".halten")) ev.preventDefault();
+});
+document.addEventListener("keydown", function(ev){
+  const k = ev.target && ev.target.closest ? ev.target.closest(".halten") : null;
+  if(!k || (ev.key !== " " && ev.key !== "Enter")) return;
+  ev.preventDefault();
+  if(!ev.repeat) haltenStart(k);
+});
+document.addEventListener("keyup", function(ev){ if(ev.key === " " || ev.key === "Enter") haltenStop(); });
+/* Bedienungshilfen wie VoiceOver können nicht halten, sie melden einen Klick
+   ohne Zeiger. Dann füllt sich der Balken von selbst. */
+document.addEventListener("click", function(ev){
+  const k = ev.target && ev.target.closest ? ev.target.closest(".halten") : null;
+  if(k && ev.detail === 0) haltenStart(k, true);
+});
+window.addEventListener("blur", haltenStop);
 
 /* ---------- SEMESTER ----------
    Das Schuljahr wird in zwei Zeiträume getrennt. Jeder Eintrag merkt sich,
@@ -2355,9 +2737,6 @@ function alleFestschreiben(an){
   });
   save();
   render();
-  alert(an
-    ? "Festgeschrieben.\n\nDie Einstellungen aller Fächer bleiben beim Zusammenführen jetzt unverändert."
-    : "Festschreibung aufgehoben.");
 }
 
 function setOrdnung(art){
@@ -2567,6 +2946,7 @@ function save(){
   try{
     localStorage.setItem(STORAGE_KEY, text);
     letzterGuterStand = text;
+    speicherZaehler++;
     return true;
   }catch(e){
     let hergestellt = false;
@@ -2582,7 +2962,7 @@ function save(){
     alert("Der Speicher dieses Geräts ist voll.\n\n" +
       (hergestellt ? "Der letzte Eintrag wurde deshalb NICHT übernommen und ist wieder verschwunden.\n\n" : "") +
       "Fotos brauchen den meisten Platz. So schaffst du Luft:\n" +
-      "1. Unter Einstellungen auf Jetzt sichern, damit alles gesichert ist.\n" +
+      "1. Unter Einstellungen, Sicherung, den Sicherungsknopf gedrückt halten.\n" +
       "2. Alte Fotos in den Schüleransichten löschen.\n\n" +
       "Die Sicherung enthält die Fotos weiterhin.");
     if(hergestellt) render();
@@ -2647,7 +3027,7 @@ let homeView = { screen:"list", classId:null, subjectId:null, studentId:null, no
                  thema:null, schnellThema:null, arbeitNr:null, schnellArbeit:null,
                  schnellDatum:null, schnellKorrektur:null, noteDatum:null };
 let statView = { screen:"list", classId:null, subjectId:null, arbeitCat:null, arbeitKennung:null };
-let settingsView = { screen:"list", classId:null, subjectId:null, stufenOffen:null, schluesselOffen:null };
+let settingsView = { screen:"list", seite:null, teil:null, classId:null, subjectId:null, stufenOffen:null, schluesselOffen:null };
 
 /* Fassung, die auf der Adresse liegt, falls sie von der geladenen abweicht.
    Wird von fassungPruefen() ganz am Ende gesetzt. Muss hier oben stehen,
@@ -3845,6 +4225,9 @@ function setSemester(wert){
 }
 
 function render(){
+  /* Während der Finger auf dem Sicherungsknopf liegt, darf ein Neuaufbau im
+     Hintergrund den Knopf nicht unter ihm austauschen. */
+  if(haltenLauf){ renderNachher = true; return; }
   const content = document.getElementById("content");
   if(tab === "home") content.innerHTML = renderHome();
   else if(tab === "statistik") content.innerHTML = renderStat();
@@ -3852,6 +4235,8 @@ function render(){
   renderTabBar();
   schnellFokusAnwenden();
   krBlattZeigen();
+  document.querySelectorAll('#content input[type=range]').forEach(reglerFuellen);
+  tickAuflegen();
 }
 
 /* ---------- PUNKTE DER REIHE NACH EINTIPPEN (seit 17.10) ----------
@@ -5935,6 +6320,7 @@ function zurBewertung(){
   settingsView.wirkung = null;
   settingsView.classId = homeView.classId;
   settingsView.subjectId = homeView.subjectId;
+  settingsView.teil = "arten";
   settingsView.screen = "detail";
   switchTab("einstellungen");
 }
@@ -6846,7 +7232,7 @@ async function sicherungErstellen(){
      noch leer: eine Sicherung aus diesem Augenblick trüge Fotoeinträge ohne
      Bild. Lieber einen Atemzug warten und es sagen. */
   if(typeof fotoBereit !== "undefined" && !fotoBereit && fotoEintraegeDa()){
-    alert("Die Fotos sind noch nicht geladen.\n\nBitte gleich noch einmal auf Jetzt sichern tippen, damit die Bilder in der Sicherung sind.");
+    alert("Die Fotos sind noch nicht geladen.\n\nBitte gleich noch einmal sichern, damit die Bilder in der Sicherung sind.");
     return;
   }
   const stempel = datumsStempel();
@@ -6865,15 +7251,10 @@ async function sicherungErstellen(){
     }catch(e){ imOrdner = false; }
   }
 
-  state.settings.lastBackup = new Date().toISOString();
-  save();
-
   if(imOrdner){
     sicherungBereit = null;
+    sicherungGeglueckt();
     render();
-    alert("Wochensicherung erstellt und in deinen Sicherungsordner gelegt:\n\n"
-      + wordName + " zum Nachlesen und Bearbeiten\n"
-      + jsonName + " zum Zurückspielen in die App");
     return;
   }
 
@@ -6899,7 +7280,7 @@ async function sicherungHolen(welche){
     : await dateiAbgeben(b.wordBlob, b.wordName);
   /* Abgebrochen heißt: nicht gesichert. Dann kein Häkchen. */
   if(ergebnis !== "abgebrochen"){
-    if(welche === "json") b.jsonGeholt = true; else b.wordGeholt = true;
+    if(welche === "json"){ b.jsonGeholt = true; sicherungGeglueckt(); } else b.wordGeholt = true;
   }
   render();
 }
@@ -6961,7 +7342,7 @@ function backupBanner(){
     : "Die letzte Sicherung ist " + tage + " Tage her. Zeit für die Wochensicherung.";
   return `<div class="banner">
     <div class="txt">${text}</div>
-    <button onclick="sicherungErstellen()">Jetzt sichern</button>
+    ${halteKnopf()}
     <button class="ghost" onclick="sicherungSpaeter()">später</button>
   </div>`;
 }
@@ -9140,7 +9521,7 @@ function renderStatDetail(){
     ${rows || '<div class="helptext">Noch keine Schüler:innen.</div>'}
     ${perCat ? '<div class="label" style="border-top:2px solid #000;">JE KATEGORIE</div>' + perCat : ""}
     ${stufenUebersicht ? '<div class="label" style="border-top:2px solid #000;">NUR VERMERKT, OHNE NOTE</div>' +
-      '<div class="helptext">Du entscheidest je Fach, was in die Note einfließt. Umstellen unter Einstellungen, Fach auswählen, Abschnitt Benotet oder nur vermerkt.</div>' +
+      '<div class="helptext">Du entscheidest je Fach, was in die Note einfließt. Umstellen unter Einstellungen, Fächer, Fach auswählen, Beurteilungsarten.</div>' +
       stufenUebersicht : ""}
     <div class="label" style="border-top:2px solid #000;">ELTERNSPRECHTAG</div>
     <div class="helptext">Blatt mit Notenübersicht, Verlauf und Unterschriftenzeile. Im Druckdialog lässt es sich auch als PDF sichern und den Eltern mitgeben.</div>
@@ -9324,6 +9705,7 @@ function gewichtAnsehen(classId, subjectId){
   settingsView.wirkung = null;
   settingsView.classId = classId;
   settingsView.subjectId = subjectId;
+  settingsView.teil = "gewichtung";
   settingsView.screen = "detail";
   /* Nicht über switchTab: steht man schon im Reiter Einstellungen, würde der
      zurück auf die Liste springen statt ins Fach. */
@@ -9331,191 +9713,319 @@ function gewichtAnsehen(classId, subjectId){
   render();
 }
 
-function renderSettings(){
-  return settingsView.screen === "detail" ? renderSettingsDetail() : renderSettingsList();
+/* ---------- EINSTELLUNGEN: AUFBAU (seit 17.20) ----------
+   Ein Hauptmenü mit drei Bereichen, darunter je Thema eine eigene Seite. Am
+   breiten Bildschirm (Tafel-Leiste) steht das Menü links und die Seite rechts.
+   settingsView.screen: "list" Hauptmenü, "seite" eine Themenseite
+   (settingsView.seite), "detail" ein Fach (settingsView.teil = Unterseite). */
+
+const S_SYMBOLE = {
+  faecher: '<path d="M12 7v12M12 7C9.5 5 6 5 3 5.5V18c3-.5 6.500-.5 9 1 2.500-1.500 6-1.500 9-1V5.500C18 5 14.500 5 12 7"/>',
+  liste: '<path d="M3.500 7L5.500 9 9 5M12 7h9M3.500 17L5.500 19 9 15M12 17h9"/>',
+  jahr: '<path d="M12 3v18M4.500 8.500L7 7v10M15.500 9.500c0-3.200 5-3.200 5 0 0 2.500-5 4-5 7.500h5"/>',
+  fest: '<path d="M8.500 4h7M10 4l-.5 6L6 13.500h12L14.500 10 14 4M12 13.500V21"/>',
+  sicherung: '<path d="M4 10.500l5 5L20 4.500M4 20.500h16"/>',
+  geraete: '<path d="M4 8.500h16l-4.500-4.500M20 15.500H4l4.500 4.500"/>',
+  fotos: '<path d="M2.500 19l6.500-9 4.500 6 2.500-3 5.500 6zM17.500 4.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>',
+  darstellung: '<path d="M4 20l1.200-5L16 4l4 4L9 18.800zM13 7l4 4"/>',
+  ueber: '<path d="M7 4v16M18 4L7 14M11.500 10.500L18.500 20"/>',
+  person: '<path d="M2.500 17c3-9 6.500-13 7.500-10s-4.500 10-2 10 4-5.500 6-5.500-1 5 1 5 3-1.500 6-2.500"/>'
+};
+const S_SEITEN = {
+  faecher:     { name: "Fächer", g: "bew" },
+  liste:       { name: "Klassenliste", g: "bew" },
+  jahr:        { name: "Jahresnote", g: "bew" },
+  fest:        { name: "Festschreiben", g: "bew" },
+  sicherung:   { name: "Sicherung", g: "dat" },
+  geraete:     { name: "Handy und Rechner", g: "dat" },
+  fotos:       { name: "Fotos und Speicher", g: "dat" },
+  darstellung: { name: "Darstellung", g: "ger" },
+  ueber:       { name: "Über die App", g: "ger" },
+  person:      { name: "Angaben für Ausdrucke", g: "ger" }
+};
+const S_BEREICHE = { bew: "Bewertung", dat: "Daten", ger: "Dieses Gerät" };
+const S_TEILE = { vorlage: "Vorlage", arten: "Beurteilungsarten", eigene: "Eigene Beurteilungen",
+  gewichtung: "Gewichtung", schluessel: "Notenschlüssel", kompetenzen: "Kompetenzen" };
+
+let sRichtung = "";        /* "vor" oder "zur", nur für den Übergang */
+let sLetzterTipp = null;   /* welcher Schalter gerade bewegt wurde, für die Bewegung */
+
+function sWechsel(richtung){
+  sRichtung = richtung;
+  render();
+  sRichtung = "";
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function goSeite(seite, richtung){
+  settingsView.stufenOffen = null;
+  settingsView.wirkung = null;
+  settingsView.teil = null;
+  settingsView.seite = S_SEITEN[seite] ? seite : null;
+  settingsView.screen = settingsView.seite ? "seite" : "list";
+  tab = "einstellungen";
+  sWechsel(richtung || (settingsView.seite ? "vor" : "zur"));
+}
+function goTeil(teil){
+  settingsView.stufenOffen = null;
+  if(teil !== settingsView.teil) settingsView.wirkung = null;
+  settingsView.teil = S_TEILE[teil] ? teil : null;
+  sWechsel(settingsView.teil ? "vor" : "zur");
+}
+function goFach(classId, subjectId){
+  settingsView.teil = null;
+  sRichtung = "vor";
+  goSettings("detail", classId, subjectId);
+  sRichtung = "";
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+/* Merkt sich, welche Auswahl gerade angetippt wurde und wo sie vorher stand.
+   Die Ansicht wird ja neu aufgebaut; ohne das spränge der Schieber einfach. */
+function sTipp(wer, vorher){
+  sLetzterTipp = { wer: wer, vorher: vorher, zeit: Date.now() };
+}
+function sFrisch(wer){
+  return !!(sLetzterTipp && sLetzterTipp.wer === wer && Date.now() - sLetzterTipp.zeit < 300);
 }
 
-function renderSettingsList(){
-  const rows = allSubjectRows().map(({cls, sub}) => `
-    <div class="row" onclick="goSettings('detail','${cls.id}','${sub.id}')">
-      <div>
-        <div class="name">${esc(cls.name)} &middot; ${esc(sub.fach)}</div>
-        <div class="sub">${SUBJECT_TEMPLATES[sub.template] ? SUBJECT_TEMPLATES[sub.template].label : "eigene Einstellung"}${
-          sub.einstellungenFest ? " &middot; festgeschrieben" : ""}</div>
-      </div>
-      <div class="chev" style="${titleStyle("einstellungen")}">&rsaquo;</div>
-    </div>`).join("");
-  const alleFaecher = allSubjectRows();
-  const festAnzahl = alleFaecher.filter(({sub}) => sub.einstellungenFest).length;
-  const tage = tageSeitSicherung();
-  const standText = !state.settings.lastBackup
-    ? "Noch keine Sicherung erstellt."
-    : (tage === 0 ? "Heute schon gesichert."
-      : (tage === 1 ? "Letzte Sicherung gestern." : "Letzte Sicherung vor " + tage + " Tagen."));
-  const schriftChips = [["klein","Klein"],["normal","Normal"],["gross","Groß"]].map(([k,lbl]) => {
-    const an = (state.settings.schrift || "normal") === k;
-    const style = an ? "background:#000; border-color:#000; color:#fff;" : "background:#fff; border-color:#000; color:#000;";
-    return `<div class="chip" style="${style}" onclick="setSchrift('${k}')">${lbl}</div>`;
-  }).join("");
+const S_HAKEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.800 4.800L19 7.500"/></svg>';
+const S_PFEIL = '<svg class="s-pfeil" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg>';
 
-  const chipReihe = (werte, jetzt, fn) => werte.map(([k, lbl]) => {
+function sSymbol(welches, gross){
+  return `<span class="s-symbol${gross ? " gross" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S_SYMBOLE[welches] || ""}</svg></span>`;
+}
+function sKarte(titel, teile, fuss, mehr){
+  const inhalt = [].concat(teile).filter(Boolean).map(t => `<div class="s-teil">${t}</div>`).join("");
+  return `<section class="s-block">${titel ? `<h3 class="s-gruppe">${titel}</h3>` : ""}
+    ${inhalt ? `<div class="s-karte">${inhalt}</div>` : ""}
+    ${fuss ? `<p class="s-fuss">${fuss}</p>` : ""}
+    ${mehr ? `<details class="s-mehr"><summary>Mehr dazu</summary><div>${mehr}</div></details>` : ""}</section>`;
+}
+/* name, sub und wert kommen fertig maskiert herein */
+function sNav(name, wert, klick, o){
+  o = o || {};
+  return `<button type="button" class="s-zeile${o.symbol ? " mit-symbol" : ""}" ${o.aktiv ? 'aria-current="page"' : ""} onclick="${klick}">
+    ${o.symbol ? sSymbol(o.symbol) : ""}<span class="s-text"><span class="s-name">${name}</span>${o.sub ? `<span class="s-sub">${o.sub}</span>` : ""}</span>
+    ${wert ? `<span class="s-wert${o.warn ? " warn" : ""}">${wert}</span>` : ""}${S_PFEIL}</button>`;
+}
+function sInfo(name, wert){
+  return `<div class="s-zeile"><span class="s-text"><span class="s-name">${name}</span></span><span class="s-wert">${wert}</span></div>`;
+}
+function sOptionen(fn, jetzt, liste){
+  return liste.map(([k, name, sub]) => {
     const an = jetzt === k;
-    const style = an ? "background:#000; border-color:#000; color:#fff;" : "background:#fff; border-color:#000; color:#000;";
-    return `<div class="chip" style="${style}" onclick="${fn}('${k}')">${esc(lbl)}</div>`;
-  }).join("");
+    return `<button type="button" class="s-zeile" aria-pressed="${an}" onclick="sTipp('${fn}',0); ${fn}('${k}')">
+      <span class="s-punkt${an ? " an" : ""}${an && sFrisch(fn) ? " frisch" : ""}">${S_HAKEN}</span>
+      <span class="s-text"><span class="s-name">${name}</span>${sub ? `<span class="s-sub">${sub}</span>` : ""}</span></button>`;
+  });
+}
+function sSchalter(wer, name, sub, an, klick){
+  return `<button type="button" class="s-zeile s-schalter" role="switch" aria-checked="${!!an}" onclick="sTipp('${wer}',0); ${klick}">
+    <span class="s-text"><span class="s-name">${name}</span>${sub ? `<span class="s-sub">${sub}</span>` : ""}</span>
+    <span class="s-bahn${an ? " an" : ""}${sFrisch(wer) ? " frisch" : ""}"><i>${S_HAKEN}</i></span></button>`;
+}
+function sSeg(fn, werte, jetzt){
+  const i = Math.max(0, werte.findIndex(w => w[0] === jetzt));
+  const frisch = sFrisch(fn);
+  return `<div class="s-innen"><div class="s-seg${frisch ? " frisch" : ""}" style="--n:${werte.length}; --i:${i}; --von:${frisch ? sLetzterTipp.vorher : i};">
+    <span class="s-daumen" aria-hidden="true"></span>${werte.map(([k, name], j) =>
+      `<button type="button" aria-pressed="${i === j}" onclick="sTipp('${fn}',${i}); ${fn}(${typeof k === "number" ? k : `'${k}'`})">${name}</button>`).join("")}</div></div>`;
+}
+function sFeld(name, id, wert, platz, feld){
+  return `<label class="s-feld"><span>${name}</span><input type="text" id="${id}" value="${esc(wert)}" placeholder="${platz}" onchange="setSetting('${feld}', this.value)"></label>`;
+}
+function sKnopf(text, klick, klasse){
+  return `<div class="s-innen"><button type="button" class="${klasse || ""}" onclick="${klick}">${text}</button></div>`;
+}
+function sKopf(name, pfad, symbol, zurueckName, zurueckKlick, nurSchmal){
+  return `<button type="button" class="s-zurueck${nurSchmal ? " nur-schmal" : ""}" onclick="${zurueckKlick}"><svg viewBox="0 0 17 16" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8H2M7.500 2.500L2 8l5.500 5.500"/></svg>${zurueckName}</button>
+    <div class="header s-kopfleiste"><div class="s-kopf">${sSymbol(symbol, true)}<div style="min-width:0;"><h2 class="s-kopfname">${name}</h2><span class="s-pfad">${pfad}</span></div></div></div>`;
+}
 
-  const ordnungChips = chipReihe(
-    [["vorname","Alphabetisch"],["nachname","Nach Nachname"],["eingabe","Wie eingegeben"]],
-    ordnungsArt(), "setOrdnung");
+function sSicherungText(){
+  const tage = tageSeitSicherung();
+  if(tage === null) return "Noch keine";
+  return tage <= 0 ? "Heute" : (tage === 1 ? "Gestern" : "Vor " + tage + " Tagen");
+}
+function sWert(seite){
+  const wahl = (liste, k) => (liste.find(x => x[0] === k) || ["", ""])[1];
+  const faecher = allSubjectRows();
+  if(seite === "faecher") return String(faecher.length);
+  if(seite === "liste") return wahl([["vorname","Alphabetisch"],["nachname","Nach Nachname"],["eingabe","Wie eingegeben"]], ordnungsArt());
+  if(seite === "jahr") return state.settings.jahresGewicht === "zweites" ? "2. doppelt" : "Beide gleich";
+  if(seite === "fest") return faecher.filter(({sub}) => sub.einstellungenFest).length + " von " + faecher.length;
+  if(seite === "sicherung") return sSicherungText() + (sicherungFaellig() ? ", fällig" : "");
+  if(seite === "geraete") return esc(state.settings.geraet || "");
+  if(seite === "fotos"){
+    const sp = speicherStand();
+    return sp && sp.anteil >= 70 ? "Wird eng" : wahl([["klein","Klein"],["mittel","Mittel"],["genau","Genau"]], fotoStufe());
+  }
+  if(seite === "darstellung") return stilWirksam() === "amtlich" ? "Amtlich-klar" : wahl([["salbei","Salbei"],["terrakotta","Terrakotta"],["hell","Hell"]], farbeWahl());
+  if(seite === "ueber") return neuereFassung ? "Neue Version" : APP_FASSUNG;
+  return "";
+}
+function sWarnt(seite){
+  if(seite === "sicherung") return sicherungFaellig();
+  if(seite === "ueber") return !!neuereFassung;
+  if(seite === "fotos"){ const sp = speicherStand(); return !!(sp && sp.anteil >= 70); }
+  return false;
+}
 
-  const jahresChips = chipReihe(
-    [["gleich","Beide gleich"],["zweites","2. Semester doppelt"]],
-    (state.settings.jahresGewicht === "zweites") ? "zweites" : "gleich", "setJahresGewicht");
+function renderSettings(){
+  const cls = settingsView.screen === "detail" ? getClass(settingsView.classId) : null;
+  const sub = cls ? getSubject(cls, settingsView.subjectId) : null;
+  /* Das Fach kann nach einem Zusammenführen oder Löschen fehlen. */
+  if(settingsView.screen === "detail" && !sub) settingsView.screen = "list";
+  if(settingsView.screen === "seite" && !S_SEITEN[settingsView.seite]) settingsView.screen = "list";
+  const offen = settingsView.screen !== "list";
+  const breit = istTafel();
+  const bewegung = sRichtung ? " s-" + sRichtung : "";
+  const seite = settingsView.screen === "seite" ? settingsView.seite : "sicherung";
+  const aktiv = settingsView.screen === "detail" ? "faecher" : seite;
+  let rechts = "";
+  if(offen || breit){
+    const g = settingsView.screen === "detail" ? "bew" : S_SEITEN[seite].g;
+    rechts = `<div class="s-rechts s-welt g-${g}${offen ? bewegung : ""}">${
+      settingsView.screen === "detail" ? renderSettingsDetail() : renderSettingsSeite(seite)}</div>`;
+  }
+  const links = (!offen || breit) ? `<div class="s-links s-welt${offen ? "" : bewegung}">${renderSettingsList(breit ? aktiv : "")}</div>` : "";
+  return `<div class="s-zwei${offen ? " offen" : ""}">${links}${rechts}</div>`;
+}
 
-  const fotoChips = chipReihe(
-    [["klein","Klein"],["mittel","Mittel"],["genau","Genau"]],
-    fotoStufe(), "setFotoQualitaet");
+function renderSettingsList(aktiv){
+  const person = state.settings.lehrkraft;
+  const gruppe = g => `<div class="g-${g}"><h2 class="s-gruppe">${S_BEREICHE[g]}</h2><div class="s-karte">${
+    Object.keys(S_SEITEN).filter(k => S_SEITEN[k].g === g && k !== "person").map(k =>
+      `<div class="s-teil">${sNav(S_SEITEN[k].name, sWert(k), `goSeite('${k}')`, { symbol: k, aktiv: aktiv === k, warn: sWarnt(k) })}</div>`).join("")}</div></div>`;
+  return `<h1 class="s-titel">Einstellungen</h1>
+    <div class="g-ger"><button type="button" class="s-person" ${aktiv === "person" ? 'aria-current="page"' : ""} onclick="goSeite('person')">
+      <span class="s-bild">${person ? esc(initials(person)) : sSymbolNackt("person")}</span>
+      <span class="s-text"><span class="s-name" style="font-weight:600;">${person ? esc(person) : "Name eintragen"}</span>
+      <span class="s-sub">${state.settings.schuljahr ? "Schuljahr " + esc(state.settings.schuljahr) + " &middot; " : ""}für Ausdrucke</span></span>${S_PFEIL}</button></div>
+    ${gruppe("bew")}${gruppe("dat")}${gruppe("ger")}`;
+}
+function sSymbolNackt(k){
+  return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S_SYMBOLE[k]}</svg>`;
+}
 
-  const kopie = sicherheitskopieLesen();
-  const kopieText = kopie
-    ? "Die App hat am " + esc(kopieZeitText(kopie)) + " selbst eine Kopie angelegt, Anlass: " + esc(kopie.grund) + ". Sie liegt in diesem Gerät und enthält alles außer den Porträtfotos. Zurückholen führt sie mit dem jetzigen Stand zusammen, es geht nichts verloren."
-    : "Sobald du eine neue Fassung des Programms öffnest oder einen Stand ersetzt, legt die App hier von selbst eine Kopie an. Bisher gibt es noch keine.";
+function festschreibenFach(classId, subjectId, an){
+  const sub = getSubject(getClass(classId), subjectId);
+  if(!sub) return;
+  if(an){ sub.einstellungenFest = true; sub.festSeit = today(); }
+  else { delete sub.einstellungenFest; delete sub.festSeit; }
+  save();
+  render();
+}
 
-  const ordnerText = kannOrdner()
-    ? (ordnerHandle ? "Sicherungsordner ist gemerkt. Die Sicherung landet automatisch dort." : "Noch kein fester Ordner gewählt. Bis dahin landet die Sicherung im Ordner für Downloads.")
-    : (istIOS()
-        ? "<b>Am iPhone und iPad gibt es keinen Knopf für einen Sicherungsordner.</b> Apple erlaubt keiner App im Browser, einen Ordner auszuwählen. Stattdessen öffnet sich beim Sichern das Teilen-Fenster: dort <b>In Dateien sichern</b> tippen, <b>iCloud Drive</b> wählen und beim ersten Mal einen Ordner <b>Klassenheft</b> anlegen. Das iPhone merkt sich den Ordner."
-        : (istSafariAmMac()
-            ? "<b>In Safari gibt es keinen Knopf für einen Sicherungsordner.</b> Das kann nur Google Chrome oder Microsoft Edge. Öffne die App in Chrome, dann steht hier der Knopf <i>Sicherungsordner wählen</i>."
-            : "Dieser Browser kann keinen festen Ordner merken. Die Sicherung landet im Ordner für Downloads und lässt sich von dort ablegen, wo du möchtest."));
+function renderSettingsSeite(seite){
+  const s = S_SEITEN[seite];
+  return sKopf(s.name, S_BEREICHE[s.g], seite, "Einstellungen", "goSeite('')", true) + settingsInhalt(seite);
+}
 
-  return `
-    <div class="header" style="${headerStyle("einstellungen")}">
-      <div class="title" style="${titleStyle("einstellungen")}">Einstellungen</div>
-      <div class="sub">Bewertung je Fach, Sicherung und Geräte</div>
-    </div>
-    ${backupBanner()}
-    ${sicherungBereitBlock()}
-    <div class="label">FÄCHER</div>
-    ${rows || '<div class="helptext">Noch nichts angelegt.</div>'}
+function settingsInhalt(seite){
+  const faecher = allSubjectRows();
+  const fachName = (cls, sub) => esc(cls.name) + " &middot; " + esc(sub.fach);
 
-    <div class="label" style="border-top:2px solid #000;">EINSTELLUNGEN FESTSCHREIBEN</div>
-    <div class="helptext">${alleFaecher.length === 0
-      ? "Sobald ein Fach angelegt ist, kannst du seine Einstellungen hier festschreiben."
-      : (festAnzahl === alleFaecher.length
-        ? "<b>Alle " + alleFaecher.length + " Fächer sind festgeschrieben.</b> Beim Zusammenführen bleiben Gewichtung, Beurteilungsarten, Notenschlüssel und Leistungsniveaus unverändert. Einträge kommen weiterhin dazu. Ändern kannst du jede Einstellung jederzeit selbst, das hebt die Festschreibung nicht auf."
-        : (festAnzahl
-          ? "<b>" + festAnzahl + " von " + alleFaecher.length + " Fächern sind festgeschrieben.</b> Nur dort bleiben die Einstellungen beim Zusammenführen unverändert."
-          : "Solange nichts festgeschrieben ist, gilt beim Zusammenführen der neuere Stand. Wer die Bewertung fertig eingerichtet hat, schreibt sie besser fest: dann ändert kein Zusammenführen mehr etwas daran."))}</div>
-    ${alleFaecher.length ? `<div class="footer">
-      <button onclick="alleFestschreiben(true)">Alle Einstellungen festschreiben</button>
-      ${festAnzahl ? '<button class="ghost" onclick="alleFestschreiben(false)">Festschreibung überall aufheben</button>' : ""}
-    </div>` : ""}
+  if(seite === "person") return sKarte("", [
+      sFeld("Lehrkraft", "lehrkraftInput", state.settings.lehrkraft, "z. B. Bernd Stuhlhofer", "lehrkraft"),
+      sFeld("Schuljahr", "schuljahrInput", state.settings.schuljahr, "z. B. 2026/27", "schuljahr")
+    ], "Erscheint im Kopf der Elternsprechtag-Blätter und in der Wochensicherung.");
 
-    <div class="label" style="border-top:2px solid #000;">ANGABEN FÜR DEN AUSDRUCK</div>
-    <div style="padding:0 16px;">
-      <span class="field-label">Lehrkraft</span>
-      <input type="text" id="lehrkraftInput" value="${esc(state.settings.lehrkraft)}" placeholder="z. B. Bernd Stuhlhofer" onchange="setSetting('lehrkraft', this.value)">
-      <span class="field-label">Schuljahr</span>
-      <input type="text" id="schuljahrInput" value="${esc(state.settings.schuljahr)}" placeholder="z. B. 2026/27" onchange="setSetting('schuljahr', this.value)">
-    </div>
-    <div class="helptext">Erscheint im Kopf der Elternsprechtag-Blätter und in der Wochensicherung.</div>
+  if(seite === "faecher"){
+    if(!faecher.length) return sKarte("", [sInfo("Noch nichts angelegt", "")], "Klassen und Fächer legst du auf der Startseite an.");
+    return sKarte("", faecher.map(({cls, sub}) => sNav(fachName(cls, sub), "", `goFach('${cls.id}','${sub.id}')`,
+      { sub: esc(SUBJECT_TEMPLATES[sub.template] ? SUBJECT_TEMPLATES[sub.template].label : "Eigene Einstellung") + (sub.einstellungenFest ? " &middot; festgeschrieben" : "") })),
+      "Fach antippen, um seine Bewertung einzurichten.");
+  }
 
-    <div class="label" style="border-top:2px solid #000;">WOCHENSICHERUNG</div>
-    <div class="helptext">${standText} Die App erinnert dich alle ${state.settings.intervallTage} Tage. Du bekommst eine Word-Datei zum Nachlesen und Bearbeiten und eine JSON-Datei zum Zurückspielen. ${ordnerText}</div>
-    <div class="footer">
-      <button onclick="sicherungErstellen()">Jetzt sichern</button>
-      ${kannOrdner() ? '<button onclick="ordnerWaehlen()">Sicherungsordner wählen</button>' : ""}
-    </div>
-    <div class="slider-row">
-      <div class="top"><span>Erinnerung alle</span><span id="intervallVal">${state.settings.intervallTage} Tage</span></div>
-      <input type="range" min="3" max="30" step="1" value="${state.settings.intervallTage}" oninput="setIntervall(this.value)">
-    </div>
+  if(seite === "liste") return sKarte("Reihenfolge", sOptionen("setOrdnung", ordnungsArt(), [
+      ["vorname", "Alphabetisch", "Nach dem Namen, wie er dasteht"],
+      ["nachname", "Nach Nachname", "Nach dem letzten Wort im Namen"],
+      ["eingabe", "Wie eingegeben", "Ohne Sortierung"]]),
+      "Gilt sofort, auch für jeden neuen Namen.",
+      "„Nach Nachname“ geht vom letzten Wort im Namen aus. Das passt nur, wenn die Namen als „Sophie Maier“ eingetragen sind. Die Noten hängen an der Person, nicht an der Reihenfolge.");
 
-    ${uebertragungBereich()}
+  if(seite === "jahr") return sKarte("Nach einem Semesterabschluss", sOptionen("setJahresGewicht",
+      state.settings.jahresGewicht === "zweites" ? "zweites" : "gleich",
+      [["gleich", "Beide Semester gleich", ""], ["zweites", "2. Semester doppelt", ""]]),
+      "Ohne Abschluss zählen alle Leistungen beider Semester einzeln.",
+      "Gilt erst, sobald ein 1. Semester abgeschlossen ist. Danach wird das ganze Jahr aus der vergebenen Semesternote und dem 2. Semester gerechnet.");
 
-    <div class="label" style="border-top:2px solid #000;">HANDY UND RECHNER ÜBER EINE DATEI</div>
-    <div class="helptext">Am Gerät mit den neueren Einträgen auf <i>Jetzt sichern</i> tippen und am anderen Gerät auf <i>Sicherung zusammenführen</i>. Es wird nichts überschrieben, fehlende Einträge kommen dazu.<br><br>
-      <b>Am einfachsten über iCloud Drive:</b> Liegt die JSON-Datei in <b>iCloud Drive → Klassenheft</b>, sehen sie iPhone und Mac gleichermaßen, ohne dass du sie verschickst. Beim Zusammenführen öffnet sich die Dateiauswahl, dort iCloud Drive antippen und die neueste Datei wählen. Die Datei liegt dann in deiner eigenen iCloud.<br><br>
-      Ohne iCloud geht es wie bisher über AirDrop, Kabel oder Mail.${uebertragung.da ? "" : " Oder mit dem Übertragungsprogramm im Ordner der App, siehe Anleitung."}</div>
-    <div class="footer">
-      <button onclick="starteImport('merge')">Sicherung zusammenführen</button>
-      <button class="red" onclick="starteImport('ersetzen')">Alles ersetzen</button>
-    </div>
-    <div style="padding:0 16px 8px;">
-      <span class="field-label">Name dieses Geräts</span>
-      <input type="text" id="geraetInput" value="${esc(state.settings.geraet)}" placeholder="z. B. iPad Schule oder MacBook" onchange="setSetting('geraet', this.value)">
-    </div>
+  if(seite === "fest"){
+    if(!faecher.length) return sKarte("", [sInfo("Noch kein Fach angelegt", "")], "Sobald ein Fach angelegt ist, kannst du seine Einstellungen hier festschreiben.");
+    const fest = faecher.filter(({sub}) => sub.einstellungenFest).length;
+    return sKarte("", faecher.map(({cls, sub}) => sSchalter("fest_" + sub.id, fachName(cls, sub), "", sub.einstellungenFest,
+        `festschreibenFach('${cls.id}','${sub.id}',${!sub.einstellungenFest})`)),
+        "Festgeschriebene Fächer behalten ihre Bewertung beim Zusammenführen. Noten kommen weiterhin dazu.",
+        "Geschützt sind Gewichtung, Beurteilungsarten, Notenschlüssel, Leistungsniveaus und Stufentexte. Ist ein Fach nicht festgeschrieben, gilt beim Zusammenführen der neuere Stand, auch wenn er vom anderen Gerät kommt. Du selbst kannst jede Einstellung jederzeit ändern.")
+      + sKarte("", [fest < faecher.length ? sKnopf("Alle festschreiben", "alleFestschreiben(true)", "gross") : "",
+          fest ? sKnopf("Überall aufheben", "alleFestschreiben(false)") : ""]);
+  }
 
-    <div class="label" style="border-top:2px solid #000;">DARSTELLUNG</div>
-    <div class="helptext">Schriftgröße für dieses Gerät. Am Handy meist klein oder normal, am iPad und am Rechner oft groß angenehmer.</div>
-    <div class="chips">${schriftChips}</div>
-    <div class="helptext">Erscheinungsbild. <b>Automatisch</b> nimmt am Handy und am iPad im Hochformat <i>Freundlich</i>, am Rechner und am iPad im Querformat die <i>Tafel-Leiste</i> mit der Seitenleiste links. Ist das Fenster am Rechner sehr schmal, gilt auch dort <i>Freundlich</i>. <b>Amtlich-klar</b> ist schwarz-weiß und dicht, bei direkter Sonne am besten lesbar. Ändert nur das Aussehen, keine Note.</div>
-    <div class="chips">${chipReihe([["auto","Automatisch"],["freundlich","Freundlich"],["tafel","Tafel-Leiste"],["amtlich","Amtlich-klar"]], stilWahl(), "setStil")}</div>
-    <div class="helptext">Farbe. <b>Salbei</b> und <b>Terrakotta</b> sind das dunkle Schiefer-Design mit weichem grünem oder orangem Akzent. <b>Hell</b> ist das bisherige helle Glas. Bei Amtlich-klar gilt immer Schwarz-Weiß.</div>
-    <div class="chips">${chipReihe([["salbei","Salbei"],["terrakotta","Terrakotta"],["hell","Hell"]], farbeWahl(), "setFarbe")}</div>
-    <div class="helptext">Schriftgröße, Erscheinungsbild, Farbe und Gerätename gelten nur für dieses Gerät. Sie bleiben auch beim Übertragen und beim Einspielen einer Sicherung erhalten.</div>
+  if(seite === "sicherung"){
+    const kopie = sicherheitskopieLesen();
+    const ordnerText = kannOrdner()
+      ? (ordnerHandle ? "Die Sicherung landet automatisch in deinem gemerkten Ordner." : "Noch kein fester Ordner gewählt. Bis dahin landet die Sicherung im Ordner für Downloads.")
+      : (istIOS()
+          ? "<b>Am iPhone und iPad gibt es keinen Knopf für einen Sicherungsordner.</b> Apple erlaubt keiner App im Browser, einen Ordner auszuwählen. Stattdessen öffnet sich das Teilen-Fenster: dort <b>In Dateien sichern</b> tippen, <b>iCloud Drive</b> und den Ordner <b>Klassenheft</b> wählen. Beim nächsten Mal schlägt das iPhone den Ordner von selbst vor."
+          : (istSafariAmMac()
+              ? "<b>In Safari gibt es keinen Knopf für einen Sicherungsordner.</b> Das kann nur Google Chrome oder Microsoft Edge. Öffne die App in Chrome, dann steht hier der Knopf <i>Sicherungsordner wählen</i>."
+              : "Dieser Browser kann keinen festen Ordner merken. Die Sicherung landet im Ordner für Downloads und lässt sich von dort ablegen, wo du möchtest."));
+    return sKarte("", [sInfo("Letzte Sicherung", sSicherungText()), `<div class="s-innen">${halteKnopf()}</div>`],
+        sicherungBereit ? "" : "Eine Word-Datei zum Nachlesen und eine Datendatei zum Zurückspielen.", sicherungBereit ? "" : ordnerText)
+      + sicherungBereitBlock()
+      + sKarte("Erinnerung", [`<div class="slider-row">
+          <div class="top"><span>Alle</span><span id="intervallVal">${state.settings.intervallTage} Tage</span></div>
+          <input type="range" min="3" max="30" step="1" value="${state.settings.intervallTage}" aria-label="Erinnerung alle wie viele Tage" oninput="setIntervall(this.value)">
+        </div>`, kannOrdner() ? sKnopf(ordnerHandle ? "Anderen Sicherungsordner wählen" : "Sicherungsordner wählen", "ordnerWaehlen()") : ""])
+      + sKarte("Wiederherstellen", [kopie ? sKnopf("Sicherheitskopie zurückholen", "sicherheitskopieZurueck()") : "",
+          sKnopf("Alles ersetzen", "starteImport('ersetzen')", "red")],
+          kopie ? "Sicherheitskopie vom " + esc(kopieZeitText(kopie)) + ", Anlass: " + esc(kopie.grund) + "."
+                : "„Alles ersetzen“ tauscht den Stand auf diesem Gerät gegen eine Sicherungsdatei.",
+          kopie ? "Die Sicherheitskopie legt die App selbst in diesem Gerät an. Sie enthält alles außer den Porträtfotos. Zurückholen führt sie mit dem jetzigen Stand zusammen, es geht nichts verloren. „Alles ersetzen“ tauscht dagegen den Stand auf diesem Gerät gegen eine Sicherungsdatei."
+                : "Sobald du eine neue Fassung des Programms öffnest oder einen Stand ersetzt, legt die App von selbst eine Sicherheitskopie im Gerät an. Bisher gibt es noch keine.");
+  }
 
-    <div class="label" style="border-top:2px solid #000;">REIHENFOLGE DER KLASSENLISTE</div>
-    <div class="helptext">Wird beim Anlegen und bei jedem weiteren Namen sofort angewendet. „Nach Nachname" geht vom letzten Wort im Namen aus, taugt also nur, wenn die Namen als „Sophie Maier" eingetragen sind.</div>
-    <div class="chips">${ordnungChips}</div>
+  if(seite === "geraete") return sKarte("", [sFeld("Gerätename", "geraetInput", state.settings.geraet, "z. B. MacBook", "geraet")])
+      + sKarte("Über eine Datei", [sKnopf("Sicherung zusammenführen", "starteImport('merge')", "gross")],
+        "Am anderen Gerät sichern, hier zusammenführen. Es wird nichts überschrieben, fehlende Einträge kommen dazu.",
+        "<b>Am einfachsten über iCloud Drive:</b> Liegt die JSON-Datei in <b>iCloud Drive → Klassenheft</b>, sehen sie iPhone und Mac gleichermaßen, ohne dass du sie verschickst. Beim Zusammenführen öffnet sich die Dateiauswahl, dort iCloud Drive antippen und die neueste Datei wählen.<br><br>Ohne iCloud geht es über AirDrop, Kabel oder Mail." + (uebertragung.da ? "" : " Oder mit dem Übertragungsprogramm im Ordner der App, siehe Anleitung."))
+      + uebertragungBereich();
 
-    <div class="label" style="border-top:2px solid #000;">JAHRESWERT NACH EINEM SEMESTERABSCHLUSS</div>
-    <div class="helptext">Gilt erst, sobald ein 1. Semester abgeschlossen ist. Danach wird das ganze Jahr aus der vergebenen Semesternote und dem 2. Semester gerechnet. Ohne Abschluss zählen weiterhin alle Leistungen beider Semester einzeln.</div>
-    <div class="chips">${jahresChips}</div>
+  if(seite === "fotos"){
+    const sp = speicherStand();
+    const eng = sp && sp.anteil >= 70;
+    return sKarte("Genauigkeit", [sSeg("setFotoQualitaet", [["klein","Klein"],["mittel","Mittel"],["genau","Genau"]], fotoStufe())],
+        "Klein reicht für Hefteinträge, Genau für eng beschriebene Schularbeiten.")
+      + (!sp ? "" : sKarte("Speicher", [`<div class="s-innen" style="padding:13px 16px 16px;">
+          <div style="display:flex; justify-content:space-between; gap:12px; margin-bottom:10px;"><span class="s-name">Noten und Texte</span><span class="s-wert${eng ? " warn" : ""}">${fmtPct(sp.anteil)} % belegt</span></div>
+          <div class="s-balken"><span style="width:${Math.max(1, Math.min(100, Math.round(sp.anteil)))}%;${eng ? " background:#D9826F;" : ""}"></span></div></div>`,
+          sp.bilderAusgelagert ? sInfo("Fotos", sp.bilderAnzahl + (sp.bilderAnzahl === 1 ? " Foto, " : " Fotos, ") + Math.round(sp.bilderBytes / 1024) + " KB") : ""],
+          (sp.fotos ? "<b>" + sp.fotos + (sp.fotos === 1 ? " Foto liegt" : " Fotos liegen") + " noch im Datenspeicher</b> und " + (sp.fotos === 1 ? "belegt " : "belegen ") + fmtPct(sp.fotoAnteil) + " % davon. " : "")
+          + (eng ? "<b>Es wird eng.</b> Sichere jetzt und lösche danach alte Einträge, sonst lässt sich irgendwann nichts mehr eintragen. Die Sicherung enthält alles weiterhin."
+                 : "Ein ganzes Schuljahr für mehrere Klassen bleibt weit unter der Grenze."),
+          Math.round(sp.belegt / 1024) + " KB von etwa " + Math.round(sp.grenze / 1024 / 1024) + " MB sind belegt. " + (sp.bilderAusgelagert
+            ? "Die Fotos liegen in der Bilddatenbank des Browsers, getrennt von den Noten. Dort ist der Platz um ein Vielfaches größer."
+            : "Dieses Gerät bietet keine eigene Bilddatenbank. Fotos liegen deshalb im selben Speicher wie die Noten, und der ist eng.")));
+  }
 
-    <div class="label" style="border-top:2px solid #000;">FOTOS</div>
-    <div class="helptext">Wie genau Fotos gespeichert werden. „Klein" reicht für Zeichnungen und Hefteinträge, „Genau" für eng beschriebene Schularbeiten. Die Bilder liegen in einem eigenen Speicher und nehmen den Noten keinen Platz weg.</div>
-    <div class="chips">${fotoChips}</div>
+  if(seite === "darstellung") return sKarte("Schriftgröße", [sSeg("setSchrift", [["klein","Klein"],["normal","Normal"],["gross","Groß"]], state.settings.schrift || "normal")])
+      + sKarte("Farbe", [sSeg("setFarbe", [["salbei","Salbei"],["terrakotta","Terrakotta"],["hell","Hell"]], farbeWahl())],
+        stilWirksam() === "amtlich" ? "Bei Amtlich-klar gilt immer Schwarz-Weiß." : "")
+      + sKarte("Erscheinungsbild", sOptionen("setStil", stilWahl(), [
+          ["auto", "Automatisch", "Passt sich dem Gerät an"],
+          ["freundlich", "Freundlich", "Leiste unten"],
+          ["tafel", "Tafel-Leiste", "Leiste links, für breite Bildschirme"],
+          ["amtlich", "Amtlich-klar", "Schwarz-weiß, für pralle Sonne"]]),
+        "Alles auf dieser Seite gilt nur für dieses Gerät.",
+        "<b>Automatisch</b> nimmt am Handy und am iPad im Hochformat <i>Freundlich</i>, am Rechner und am iPad im Querformat die <i>Tafel-Leiste</i>. Ist das Fenster sehr schmal, gilt auch dort Freundlich. Am Aussehen hängt nie eine Note. Schriftgröße, Erscheinungsbild, Farbe und Gerätename bleiben auch beim Übertragen und beim Einspielen einer Sicherung erhalten.");
 
-    <div class="label" style="border-top:2px solid #000;">SICHERHEITSKOPIE IM GERÄT</div>
-    <div class="helptext">${kopieText}</div>
-    ${kopie ? '<div class="footer"><button onclick="sicherheitskopieZurueck()">Sicherheitskopie zurückholen</button></div>' : ""}
-
-    ${(function(){
-      const sp = speicherStand();
-      if(!sp) return "";
-      const eng = sp.anteil >= 70;
-      const farbe = sp.anteil >= 85 ? "#A8241C" : (eng ? "#96650F" : "#2A6B2E");
-      return `<div class="label" style="border-top:2px solid #000;">SPEICHER DIESES GERÄTS</div>
-        <div style="padding:0 16px 4px;">
-          <div style="display:flex; align-items:baseline; gap:8px;">
-            <span style="font-size:17px; font-weight:bold; color:${farbe};">${fmtPct(sp.anteil)} % belegt</span>
-            <span style="font-size:11px;">${Math.round(sp.belegt / 1024)} KB von etwa ${Math.round(sp.grenze / 1024 / 1024)} MB</span>
-          </div>
-          <div style="height:10px; border:1.5px solid #000; border-radius:5px; margin-top:5px; overflow:hidden;">
-            <div style="height:100%; width:${Math.max(1, Math.round(sp.anteil))}%; background:${farbe};"></div>
-          </div>
-        </div>
-        <div class="helptext">${sp.fotos
-          ? "<b>" + sp.fotos + (sp.fotos === 1 ? " Foto liegt" : " Fotos liegen") + " noch im Datenspeicher</b> und " +
-            (sp.fotos === 1 ? "belegt " : "belegen ") + fmtPct(sp.fotoAnteil) + " % davon. "
-          : ""}${
-          eng
-            ? "<b>Es wird eng.</b> Sichere jetzt und lösche danach alte Einträge, sonst lässt sich irgendwann nichts mehr eintragen. Die Sicherung enthält alles weiterhin."
-            : "Hier stehen nur die Noten und Texte. Ein ganzes Schuljahr für mehrere Klassen bleibt weit unter dieser Grenze."}</div>
-        <div class="helptext" style="padding-top:0;">${sp.bilderAusgelagert
-          ? "<b>Bilder:</b> " + sp.bilderAnzahl + (sp.bilderAnzahl === 1 ? " Foto" : " Fotos") + " mit zusammen "
-            + Math.round(sp.bilderBytes / 1024) + " KB liegen in der Bilddatenbank des Browsers, getrennt von den Noten. Dort ist der Platz um ein Vielfaches größer."
-          : "Dieses Gerät bietet keine eigene Bilddatenbank. Fotos liegen deshalb im selben Speicher wie die Noten, und der ist eng."}</div>`;
-    })()}
-
-    <div class="label" style="border-top:2px solid #000;">FASSUNG</div>
-    <div class="helptext">Geladen ist <b>${esc(APP_NAME)}, Version ${APP_FASSUNG}</b>.${
+  /* ueber */
+  return sKarte("", [sInfo("App", esc(APP_NAME)), sInfo("Version", APP_FASSUNG), sInfo("Speicherort", "Nur auf diesem Gerät"),
+      neuereFassung ? sKnopf("Version " + esc(neuereFassung) + " jetzt laden", "neueFassungHolen()", "gross") : ""],
       neuereFassung
-        ? " Auf der Adresse liegt bereits <b>Version " + esc(neuereFassung) +
-          "</b>. Dein Browser zeigt noch die alte, weil er sie zwischengespeichert hat."
-        : (location.protocol.indexOf("http") === 0
-            ? " Das ist die Fassung, die auch auf der Adresse liegt."
-            : " Geöffnet als Datei, nicht über eine Adresse.")
-    }</div>
-    ${neuereFassung
-      ? '<div class="footer"><button class="gross" onclick="neueFassungHolen()">Version ' + esc(neuereFassung) + ' jetzt laden</button></div>' +
-        '<div class="helptext">Deine Klassen und Noten bleiben dabei erhalten. Sie liegen in einem eigenen Speicher, den das Aktualisieren nicht berührt.</div>'
-      : ""}
-
-    <div class="helptext" style="border-top:2px solid #000;">Testfassung. Alle Daten bleiben lokal auf diesem Gerät, kein Internet und keine Cloud nötig. Vor einem Gerätewechsel oder dem Löschen der Browserdaten unbedingt eine Sicherung erstellen.</div>
-  `;
+        ? "Auf der Adresse liegt bereits <b>Version " + esc(neuereFassung) + "</b>. Dein Browser zeigt noch die alte. Klassen und Noten bleiben beim Aktualisieren erhalten."
+        : (location.protocol.indexOf("http") === 0 ? "Das ist die Fassung, die auch auf der Adresse liegt." : "Geöffnet als Datei, nicht über eine Adresse."))
+    + sKarte("", [], "Testfassung. Alle Daten bleiben lokal auf diesem Gerät, kein Internet und keine Cloud nötig. Vor einem Gerätewechsel oder dem Löschen der Browserdaten unbedingt eine Sicherung erstellen.");
 }
 
 function setSetting(feld, wert){
@@ -9672,7 +10182,7 @@ function setIntervall(wert){
 function renderSettingsDetail(){
   const cls = getClass(settingsView.classId);
   const sub = getSubject(cls, settingsView.subjectId);
-  if(!cls || !sub) return renderSettingsList();
+  if(!cls || !sub) return "";
   const prozent = isProzentMode(sub);
   const cats = activeCats(sub);
 
@@ -9689,7 +10199,7 @@ function renderSettingsDetail(){
   /* Auch hier gehört die Erklärung dazu. Wer eine Vorlage anwendet, ohne zu
      wissen, was sie enthält, stellt danach seine Gewichtung neu ein. */
   const tplNotesEin = (eigeneVorlage
-      ? `<div id="tplNoteEin_eigen" style="display:block;">Die Gewichtung dieses Fachs haben Sie selbst eingestellt. Eine Vorlage anzuwenden überschreibt sie.</div>`
+      ? `<div id="tplNoteEin_eigen" style="display:block;">Die Gewichtung dieses Fachs hast du selbst eingestellt. Eine Vorlage anzuwenden überschreibt sie.</div>`
       : "")
     + vorlagenKeysFuer(sub).map(k =>
     `<div id="tplNoteEin_${k}" style="display:${sub.template === k ? "block" : "none"};">${SUBJECT_TEMPLATES[k].note}</div>`).join("");
@@ -9710,17 +10220,11 @@ function renderSettingsDetail(){
         <span class="catdot" style="background:${c.fg};"></span> ${esc(catLabel(sub,k))}
       </label>
       ${(on && !eigen) ? `<div style="display:flex; gap:6px; align-items:center; padding:4px 0 0 26px;">
-        <span style="font-size:11px;">heißt bei Ihnen</span>
+        <span style="font-size:11px;">heißt bei dir</span>
         <input type="text" value="${esc(catLabel(sub, k))}" style="margin-bottom:0; flex:1; min-width:110px;"
                onchange="setCatName('${k}', this.value)">
       </div>` : ""}
     </div>`;
-  }).join("");
-
-  const modeChips = [["multiplikator","Faktor je Note"],["prozent","Anteil in Prozent"]].map(([k,lbl]) => {
-    const active = (prozent ? "prozent" : "multiplikator") === k;
-    const style = active ? "background:#000; border-color:#000; color:#fff;" : "background:#fff; border-color:#000; color:#000;";
-    return `<div class="chip" style="${style}" onclick="setWeightMode('${k}')">${lbl}</div>`;
   }).join("");
 
   /* Stufen-Kategorien haben kein Gewicht, sie zählen nicht in den Schnitt */
@@ -9744,7 +10248,7 @@ function renderSettingsDetail(){
       return `<div style="padding:8px 16px; border-bottom:1px solid #000000; display:flex; align-items:center; gap:8px; flex-wrap:wrap; opacity:0.55;">
         <span class="catdot" style="background:${c.fg};"></span>
         <span style="flex:1; min-width:120px; font-size:13px;">${esc(catLabel(sub,k))}</span>
-        <span style="font-size:11px;">nicht in Verwendung</span>
+        <span style="font-size:11px;">aus</span>
         <button class="ghost" onclick="toggleCat('${k}', true)">einschalten</button>
       </div>`;
     }
@@ -9844,33 +10348,12 @@ function renderSettingsDetail(){
       <button class="ghost" onclick="removeCompetency(${i})">entfernen</button>
     </div>`).join("");
 
-  return `
-    <div class="header" style="${headerStyle("einstellungen")}">
-      <span class="back" style="${titleStyle("einstellungen")}" onclick="goSettings('list')">&lsaquo;</span>
-      <span class="title" style="${titleStyle("einstellungen")}">${esc(cls.name)} &middot; ${esc(sub.fach)}</span>
-      <div class="sub">${stufeLabel(cls)}</div>
-    </div>
+  const fachTitel = esc(cls.name) + " &middot; " + esc(sub.fach);
+  const teil = S_TEILE[settingsView.teil] ? settingsView.teil : null;
+  const zurFachseite = inhalt => sKopf(S_TEILE[teil], fachTitel, "faecher", fachTitel, "goTeil('')") + inhalt;
 
-    <div class="label">EINSTELLUNGEN DIESES FACHS</div>
-    <div class="helptext">${sub.einstellungenFest
-      ? "<b>Festgeschrieben" + (sub.festSeit ? " am " + esc(sub.festSeit) : "") + ".</b> Beim Zusammenführen mit einem anderen Gerät bleibt hier alles, wie es ist: Gewichtung, Beurteilungsarten, Notenschlüssel, Leistungsniveaus, Stufentexte. Noten und Einträge kommen weiterhin dazu. Du selbst kannst jede Einstellung weiterhin ändern."
-      : "<b>Nicht festgeschrieben.</b> Beim Zusammenführen gilt der neuere Stand, auch wenn er vom anderen Gerät kommt. Sobald du die Bewertung dieses Fachs fertig eingerichtet hast, schreibe sie fest."}</div>
-    <div class="footer">
-      ${sub.einstellungenFest
-        ? '<button class="ghost" onclick="festschreiben(false)">Festschreibung aufheben</button>'
-        : '<button onclick="festschreiben(true)">Einstellungen festschreiben</button>'}
-    </div>
-
-    <div class="label" style="border-top:2px solid #000;">WAS IN DIE NOTE EINFLIESST</div>
-    <div class="helptext">
-      ${zaehlendeListe ? "<b>Zählt in den Notenschnitt:</b> " + esc(zaehlendeListe) + "<br>" : ""}
-      ${bonusListe ? "<b>Wirkt als Bonus, höchstens " + fmtB(bonusMax(sub)) + " Notenstufen:</b> " + esc(bonusListe) + "<br>" : ""}
-      ${nullListe ? "<b>Steht auf Gewicht 0 und zählt deshalb nicht:</b> " + esc(nullListe) + "<br>" : ""}
-      ${nurVermerktListe ? "<b>Nur vermerkt, ohne Wirkung:</b> " + esc(nurVermerktListe) : ""}
-      <br>Ändern kannst du das weiter unten unter <b>Benotet oder nur vermerkt</b>. Die Entscheidung liegt bei dir, in jedem Fach getrennt.
-    </div>
-
-    <div class="label" style="border-top:2px solid #000;">BEWERTUNGSVORLAGE</div>
+  if(teil === "vorlage") return zurFachseite(`
+    <div class="s-karte s-block"><div class="s-roh">
     <div style="padding:0 16px;">
       <select id="tplSelect" onchange="tplNotizZeigen(this.value)">${tplOpts}</select>
     </div>
@@ -9879,20 +10362,17 @@ function renderSettingsDetail(){
       <button onclick="reapplyTemplate()">Vorlage anwenden</button>
     </div>
     <div class="helptext">Setzt Kategorien und Gewichtung neu. Eingetragene Noten bleiben erhalten.</div>
-
-    <div class="label" style="border-top:2px solid #000;">NOTENSCHLÜSSEL</div>
+    </div></div>`);
+  if(teil === "schluessel") return zurFachseite(`
+    <div class="s-karte s-block"><div class="s-roh">
     ${IST_FREI ? "" : `<div class="chips">${stufeChips}</div>
     <div class="helptext">Die Schulstufe gilt für die ganze Klasse ${esc(cls.name)}.</div>`}
 
     ${(cls.stufe || 2) === 1 ? "" : `
     <div class="feinbereich" style="border-top:none;">
-      <label class="comp-check" style="padding:4px 0;">
-        <input type="checkbox" ${hatNiveaus(sub) ? "checked" : ""} onchange="setNiveaus(this.checked)">
-        <span>Leistungsniveaus in diesem Fach führen</span>
-      </label>
       ${hatNiveaus(sub) ? `
       <div style="padding:6px 0 2px;">
-        <div style="font-size:11px; font-weight:bold; padding-bottom:4px;">Wie die beiden Niveaus bei Ihnen heißen</div>
+        <div style="font-size:11px; font-weight:bold; padding-bottom:4px;">Wie die beiden Niveaus bei dir heißen</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" value="${esc(niveauLabel(sub, "ahs"))}" style="margin-bottom:0; flex:1; min-width:120px;"
                  onchange="setNiveauName(0, this.value)">
@@ -9903,23 +10383,33 @@ function renderSettingsDetail(){
           ? '<button class="ghost" style="margin-top:6px;" onclick="niveauNamenZuruecksetzen()">Wieder die Vorgabe verwenden</button>'
           : ""}
       </div>` : ""}
-      ${(!IST_FREI && !hatNiveaus(sub) && niveausVorschlag(sub.fach, sub.template))
-        ? '<div class="helptext" style="padding:4px 0 0; color:#8E1C16;"><b>In ' + esc(sub.fach) + ' werden üblicherweise Leistungsniveaus geführt, hier sind sie ausgeschaltet.</b> Dann gilt für alle derselbe Notenschlüssel, und in der Klassenliste steht bei niemandem Standard AHS oder Standard. Mit dem Häkchen oben schaltest du sie ein.</div>'
-        : ""}
       <div class="helptext" style="padding:4px 0 0;">${IST_FREI
         ? "Zwei Niveaus nebeneinander, jedes mit eigenem Notenschlüssel. Das braucht nur, wer in diesem Fach nach Niveaus differenziert. Die Namen können Sie frei wählen, zum Beispiel Grundkurs und Leistungskurs."
-        : "Die beiden Niveaus gibt es nur in den Hauptgegenständen, also in Deutsch, Mathematik und Englisch. In den theoretischen und praktischen Nebengegenständen gibt es sie nicht; dort gilt <b>ein</b> Schlüssel für alle. An einer höheren Schule können Sie sie umbenennen."}
+        : "Die beiden Niveaus gibt es nur in den Hauptgegenständen, also in Deutsch, Mathematik und Englisch. In den theoretischen und praktischen Nebengegenständen gibt es sie nicht; dort gilt <b>ein</b> Schlüssel für alle. An einer höheren Schule kannst du sie umbenennen."}
         Ausgeschaltet verschwindet die Niveau-Auswahl bei den Schüler:innen und auf den Blättern.</div>
     </div>`}
     ${schluesselBereich(cls, sub)}
     ${schluesselEditor(cls, sub)}
-
-    <div class="label" style="border-top:2px solid #000;">KATEGORIEN</div>
-    <div class="helptext">Nur angehakte Kategorien erscheinen bei der Notenvergabe.${cats.length ? "" :
+    </div></div>`);
+  if(teil === "arten") return zurFachseite(`
+    <h3 class="s-gruppe">Was in die Note einfließt</h3>
+    <div class="s-karte"><div class="s-roh">
+    <div class="helptext">
+      ${zaehlendeListe ? "<b>Zählt in den Notenschnitt:</b> " + esc(zaehlendeListe) + "<br>" : ""}
+      ${bonusListe ? "<b>Wirkt als Bonus, höchstens " + fmtB(bonusMax(sub)) + " Notenstufen:</b> " + esc(bonusListe) + "<br>" : ""}
+      ${nullListe ? "<b>Steht auf Gewicht 0 und zählt deshalb nicht:</b> " + esc(nullListe) + "<br>" : ""}
+      ${nurVermerktListe ? "<b>Nur vermerkt, ohne Wirkung:</b> " + esc(nurVermerktListe) : ""}
+      <br>Ändern kannst du das unter <b>Benotet oder nur vermerkt</b>. Die Entscheidung liegt bei dir, in jedem Fach getrennt.
+    </div>
+    </div></div>
+    <h3 class="s-gruppe">Verwendete Beurteilungsarten</h3>
+    <div class="s-karte"><div class="s-roh">
+    <div class="helptext">Nur angehakte Beurteilungsarten erscheinen bei der Notenvergabe.${cats.length ? "" :
       ' <b style="color:#B3241C;">Gerade ist keine einzige eingeschaltet. Solange das so bleibt, lässt sich in diesem Fach nichts eintragen.</b>'}</div>
     <div style="padding:0 16px 8px;">${catToggles}</div>
-
-    <div class="label" style="border-top:2px solid #000;">BENOTET ODER NUR VERMERKT</div>
+    </div></div>
+    <h3 class="s-gruppe">Benotet oder nur vermerkt</h3>
+    <div class="s-karte"><div class="s-roh">
     <div class="helptext">Hier stehen <b>alle</b> Beurteilungsarten, auch die, die in diesem Fach gerade nicht in Verwendung sind. Die schaltest du mit einem Tipp ein. <b>Note</b> heißt Ziffern von 1 bis 5, <b>ohne Note</b> heißt Stufen wie sehr gute Mitarbeit. Bei »ohne Note« wählst du darunter die Wirkung:
       <b>keine</b> nur vermerken, <b>Bonus</b> verschiebt den Schnitt, höchstens um die Obergrenze weiter unten, <b>eigener Anteil</b> zählt wie eine Note mit eigenem Regler.
       Unter jeder Kategorie steht im Klartext, was gerade gilt.
@@ -9936,8 +10426,9 @@ function renderSettingsDetail(){
         <input type="range" min="0.25" max="1" step="0.25" value="${bonusMax(sub)}" oninput="setBonusMax(this.value)">
       </div>
       <div class="helptext">Damit ist gedeckelt, wie stark der Bonus den Notenschnitt überhaupt bewegen kann. Bei einer halben Notenstufe kann er eine Note kippen, die knapp dazwischen liegt, aber nie mehr.</div>` : ""}
-
-    <div class="label" style="border-top:2px solid #000;">EIGENE BEURTEILUNGEN</div>
+    </div></div>`);
+  if(teil === "eigene") return zurFachseite(`
+    <div class="s-karte s-block"><div class="s-roh">
     <div class="helptext">Fehlt eine Beurteilungsart, legst du sie hier selbst an, zum Beispiel Referat, Portfolio, Lernzielkontrolle oder Mitschrift. Sie erscheint danach wie jede andere Kategorie bei der Notenvergabe und in der Gewichtung.</div>
     ${customRows}
     <form onsubmit="addCustomCat(event)" style="padding:12px 16px;">
@@ -9946,9 +10437,10 @@ function renderSettingsDetail(){
       <div class="swatches">${swatches}</div>
       <button type="submit">+ Beurteilung anlegen</button>
     </form>
-
-    <div class="label" style="border-top:2px solid #000;">GEWICHTUNG</div>
-    <div class="chips">${modeChips}</div>
+    </div></div>`);
+  if(teil === "gewichtung") return zurFachseite(`
+    <div class="s-karte s-block"><div class="s-roh">
+    ${sSeg("setWeightMode", [["multiplikator","Faktor je Note"],["prozent","Anteil in Prozent"]], prozent ? "prozent" : "multiplikator")}
     <div class="helptext">${prozent
       ? "Jede Kategorie hat einen Anteil an der Gesamtnote. Kategorien ohne Note fallen heraus, ihr Anteil verteilt sich auf die übrigen."
       : "Jede Note zählt mit dem Faktor ihrer Kategorie. Verstellst du einen Regler, gilt das sofort für alle Noten dieser Kategorie, auch für die schon eingetragenen. Nur wenn du beim Eintragen einer Note die Gewichtung ausdrücklich anders setzt, behält diese Note ihr eigenes Gewicht."}</div>
@@ -9956,20 +10448,36 @@ function renderSettingsDetail(){
     ${summeBox}
     ${eigeneGewichteBlock(sub)}
     <div id="gewichtWirkung">${wirkungHtml(cls, sub)}</div>
-
-    <div class="label" style="border-top:2px solid #000;">KOMPETENZEN</div>
+    </div></div>`);
+  if(teil === "kompetenzen") return zurFachseite(`
+    <div class="s-karte s-block"><div class="s-roh">
     <div class="helptext">Diese Liste erscheint beim Kompetenz-Check als Checkliste.</div>
     ${compRows}
     <form onsubmit="addCompetency(event)" style="padding:12px 16px; display:flex; gap:8px;">
       <input type="text" id="newCompInput" placeholder="Neue Kompetenz" style="margin-bottom:0;">
       <button type="submit">+</button>
     </form>
+    </div></div>`);
 
-    <div class="footer">
-      <button class="red" onclick="deleteSubject()">Fach löschen</button>
-      <button class="red" onclick="deleteClass()">Ganze Klasse löschen</button>
-    </div>
-  `;
+  const mitNiveaus = (cls.stufe || 2) !== 1;
+  const warnung = !mitNiveaus ? "" : `${(!IST_FREI && !hatNiveaus(sub) && niveausVorschlag(sub.fach, sub.template))
+        ? '<div class="helptext" style="padding:4px 0 0; color:#8E1C16;"><b>In ' + esc(sub.fach) + ' werden üblicherweise Leistungsniveaus geführt, hier sind sie ausgeschaltet.</b> Dann gilt für alle derselbe Notenschlüssel, und in der Klassenliste steht bei niemandem Standard AHS oder Standard. Mit dem Schalter oben schaltest du sie ein.</div>'
+        : ""}`;
+  const kurz = [zaehlendeListe ? "Zählt: " + esc(zaehlendeListe) + "." : "", bonusListe ? "Bonus: " + esc(bonusListe) + "." : "",
+    nullListe ? "Gewicht 0, zählt nicht: " + esc(nullListe) + "." : "", nurVermerktListe ? "Nur vermerkt: " + esc(nurVermerktListe) + "." : ""].filter(Boolean).join(" ");
+  return sKopf(fachTitel, S_BEREICHE.bew + (stufeLabel(cls) ? " &middot; " + stufeLabel(cls) : ""), "faecher", "Fächer", "goSeite('faecher','zur')")
+    + sKarte("Was zählt", [
+        sNav("Vorlage", esc(eigeneVorlage ? "Eigene Einstellung" : SUBJECT_TEMPLATES[sub.template].label), "goTeil('vorlage')"),
+        sNav("Beurteilungsarten", cats.length ? cats.length + " aktiv" : "Keine aktiv", "goTeil('arten')", { warn: !cats.length }),
+        sNav("Eigene Beurteilungen", String(customCats(sub).length), "goTeil('eigene')"),
+        sNav("Gewichtung", prozent ? "Prozent" : "Faktor", "goTeil('gewichtung')")], kurz)
+    + sKarte("Maßstab", [
+        sNav("Notenschlüssel", hatEigenenSchluessel(sub, cls) ? "Eigener" : "Vorgabe", "goTeil('schluessel')"),
+        mitNiveaus ? sSchalter("niveaus", "Leistungsniveaus", esc(niveauLabel(sub, "ahs")) + " und " + esc(niveauLabel(sub, "standard")), hatNiveaus(sub), "setNiveaus(" + !hatNiveaus(sub) + ")") : "",
+        sNav("Kompetenzen", String(sub.competencies.length), "goTeil('kompetenzen')")]) + warnung
+    + sKarte("", [sSchalter("festFach", "Festgeschrieben", sub.einstellungenFest && sub.festSeit ? "Seit " + esc(sub.festSeit) : "", sub.einstellungenFest, "festschreiben(" + !sub.einstellungenFest + ")")],
+        sub.einstellungenFest ? "Zusammenführen ändert nichts an der Bewertung dieses Fachs. Noten kommen weiterhin dazu." : "Nicht festgeschrieben: Beim Zusammenführen gilt der neuere Stand, auch wenn er vom anderen Gerät kommt.")
+    + sKarte("Löschen", [sKnopf("Fach löschen", "deleteSubject()", "red"), sKnopf("Ganze Klasse löschen", "deleteClass()", "red")]);
 }
 
 function updateWeight(cat, value){
@@ -10550,7 +11058,7 @@ function deleteSubject(){
     state.classes = state.classes.filter(x => x.id !== cls.id);
   }
   save();
-  goSettings("list");
+  goSeite('faecher', 'zur');
 }
 
 function deleteClass(){
@@ -10558,7 +11066,7 @@ function deleteClass(){
   if(!confirm("Klasse " + cls.name + " komplett löschen? Alle Fächer, Schüler:innen und Noten gehen verloren.")) return;
   state.classes = state.classes.filter(x => x.id !== cls.id);
   save();
-  goSettings("list");
+  goSeite('faecher', 'zur');
 }
 
 /* ---------- START ---------- */

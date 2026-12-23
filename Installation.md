@@ -33,7 +33,7 @@ Die alten Dateien mit gleichem Namen werden dabei überschrieben, das ist so gew
 
 ## Schritt 2: Nachsehen, ob die neue Fassung da ist
 
-Am MacBook **bernd-hue.github.io/Klassenheft** aufrufen, dann unten auf **Einstellungen** und ganz nach unten scrollen. Dort steht seit Version 17 ein eigener Abschnitt **FASSUNG**.
+Am MacBook **bernd-hue.github.io/Klassenheft** aufrufen, dann unten auf **Einstellungen** und auf **Über die App**. Dort steht die Version.
 
 **Die App sagt dir selbst, woran du bist:**
 
@@ -75,8 +75,8 @@ Die Noten liegen im Speicher des jeweiligen Browsers. Hast du am Mac bisher **Sa
 
 So holst du deinen Stand herüber:
 
-1. In **Safari** die App öffnen, *Einstellungen*, **Jetzt sichern**, die **Datendatei (.json)** antippen
-2. In der **Chrome-App** *Einstellungen*, **Sicherung einspielen**, diese Datei auswählen
+1. In **Safari** die App öffnen, *Einstellungen*, **Sicherung**, den Knopf gedrückt halten, die **Datendatei (.json)** antippen
+2. In der **Chrome-App** *Einstellungen*, **Handy und Rechner**, **Sicherung zusammenführen**, diese Datei auswählen
 
 Danach laufen beide **getrennt weiter**. Entscheide dich am Mac für einen von beiden und bleib dabei, sonst musst du ständig zusammenführen.
 
@@ -112,12 +112,12 @@ Also: installieren, Safari zumachen, und danach immer das Symbol antippen.
 
 Am besten am MacBook, das tippt sich leichter.
 
-1. Unter **Einstellungen**, Abschnitt **Angaben für den Ausdruck**, deinen Namen und das Schuljahr eintragen. Das erscheint später im Kopf der Elternsprechtag-Blätter.
+1. Unter **Einstellungen** ganz oben auf den Namen tippen, deinen Namen und das Schuljahr eintragen. Das erscheint später im Kopf der Elternsprechtag-Blätter.
 2. Unter **Name dieses Geräts** etwas Eindeutiges eintragen, zum Beispiel `MacBook`. Am iPhone dann `iPhone`. Das hilft beim Zusammenführen, damit du weißt, woher die Daten kommen.
 3. Unter **Wochensicherung** einmal auf **Sicherungsordner wählen** und einen Ordner festlegen, zum Beispiel `Bernd/Claude/Sicherungen`. Ab dann landet die Wochensicherung automatisch dort.
 4. Unter **Darstellung** die Schriftgröße wählen, die dir taugt. Am iPhone später eigene Wahl, die Einstellung gilt je Gerät.
 5. Oben eine Klasse mit einem Fach anlegen, zwei Namen eintragen, eine Note vergeben. Dann unter **Statistik** das Fach öffnen und einmal **Alle Einzelblätter drucken** ausprobieren, damit du siehst, wie das Blatt aussieht.
-6. Zum Schluss auf **Jetzt sichern** tippen. Dann weißt du, dass der Weg funktioniert, bevor es ernst wird.
+6. Zum Schluss unter **Einstellungen**, **Sicherung**, einmal sichern. Dann weißt du, dass der Weg funktioniert, bevor es ernst wird.
 
 ---
 
@@ -127,7 +127,7 @@ Erst dann sinnvoll, wenn auf beiden Geräten schon etwas drin ist. Zwei Wege, be
 
 **Der bequeme Weg im WLAN:** Am MacBook im Ordner `Klassenheft_App` die Datei `Klassenheft_Uebertragung.command` doppelklicken. Es öffnet sich ein Fenster mit einer Adresse und einem vierstelligen Code. Am iPhone diese Adresse in Safari eingeben, auf beiden Geräten unter Einstellungen den Code eintippen, am Gerät mit den neueren Einträgen auf **Daten hier ablegen**, am anderen auf **Daten holen und zusammenführen**.
 
-**Der Weg über eine Datei:** Am einen Gerät auf **Jetzt sichern**, die JSON-Datei per AirDrop aufs andere Gerät, dort **Sicherung zusammenführen**.
+**Der Weg über eine Datei:** Am einen Gerät sichern, die JSON-Datei per AirDrop aufs andere Gerät, dort **Sicherung zusammenführen**.
 
 Bei beiden Wegen wird nichts überschrieben. Es kommt nur dazu, was fehlt.
 
@@ -142,7 +142,7 @@ Dann lade ich dir eine neue `index.html`, du lädst sie wie in Schritt 1 bei Git
 ## Kurzfassung zum Abhaken
 
 - [ ] Dateien bei GitHub hochgeladen
-- [ ] Am MacBook unter Einstellungen, Abschnitt FASSUNG, geprüft, dass Version 17.6 geladen ist
+- [ ] Am MacBook unter Einstellungen, Über die App, geprüft, dass Version 17.20 geladen ist
 - [ ] Am MacBook über Chrome installiert und im Dock behalten (Rechtsklick auf das Symbol, Optionen, Im Dock behalten)
 - [ ] Am iPhone in Safari zum Home-Bildschirm hinzugefügt
 - [ ] Am iPhone ab jetzt nur noch das Symbol verwenden
